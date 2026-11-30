@@ -1,0 +1,7 @@
+case,field,reference,parsed,exact_match
+PAR-005,symptoms,"[""confusion"", ""repeated vomiting"", ""seizure""]","[""confusion"", ""vomiting"", ""seizure""]",False
+PAR-005,neurologic_or_severe_symptoms,true,true,True
+PAR-006,symptoms,"[""mild thirst""]","[""mild thirst""]",True
+PAR-006,neurologic_or_severe_symptoms,false,omitted,False
+PAR-009,fluid_intake_exceeds_losses,true,true,True
+PAR-017,serum_sodium_mmol_l,128,128,True

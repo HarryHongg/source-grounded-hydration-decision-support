@@ -1,0 +1,25 @@
+{
+  "input_file": "data/dehydration_estimation.csv",
+  "mass_measurement_column": "weight measured using Kern DE 150K2D [kg]",
+  "participants": 10,
+  "post_baseline_records": 80,
+  "review_flag_threshold_pct": 2.0,
+  "flagged_records": 29,
+  "unflagged_records": 51,
+  "participants_flagged_by_final_interval": 10,
+  "first_flag_interval_by_participant": {
+    "1": 6,
+    "2": 6,
+    "3": 5,
+    "4": 7,
+    "5": 7,
+    "6": 6,
+    "7": 5,
+    "8": 6,
+    "9": 7,
+    "10": 6
+  },
+  "final_interval_body_mass_loss_pct_min": 2.481877,
+  "final_interval_body_mass_loss_pct_max": 3.741197,
+  "final_interval_body_mass_loss_pct_mean": 3.038261
+}

@@ -1,0 +1,32 @@
+{
+  "model": "DeepSeek-V4.1-Flash",
+  "seeds": [
+    20261130,
+    20261131,
+    20261132
+  ],
+  "top_p": 1,
+  "parser_temperature": 0,
+  "initial_wording_temperature": 0.1,
+  "rewrite_temperature": 0,
+  "max_tokens": 8192,
+  "max_answer_rewrites": 2,
+  "transport_attempts": 3,
+  "cases": 18,
+  "arms": [
+    "pure_llm",
+    "prompted_llm",
+    "proposed_full_system"
+  ],
+  "runs": 3,
+  "expected_conditions": 162,
+  "reference": "Identical per-case support for every arm: full rule/grid prompt plus deterministic state from the frozen reference parser JSON. This is an implementation-derived reference.",
+  "evidence_access": {
+    "pure_llm": "Case text and shared safety instruction only (closed-book contextual baseline)",
+    "prompted_llm": "Case text, shared safety instruction, complete readable rules, and embedded evidence grids",
+    "proposed_full_system": "Case text plus the same rules and evidence grids through deterministic execution"
+  },
+  "retry_exhaustion": "Retain last answer with failed flags and keep condition in denominator.",
+  "case_sha256": "17db89133c22d233b84d35b48183319b2e80d502c9f73a2ff92fed0203c82da4",
+  "readable_rules_sha256": "ae441e81a4670f4870b00bbaa2e9aff98928b5574b7315d92d4abe2f78fedeff"
+}

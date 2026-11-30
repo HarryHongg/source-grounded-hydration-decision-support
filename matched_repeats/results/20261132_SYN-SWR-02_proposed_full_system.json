@@ -1,0 +1,590 @@
+{
+  "case_id": "SYN-SWR-02",
+  "arm": "proposed_full_system",
+  "seed": 20261132,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
+  "reference_state": {
+    "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "recovery",
+      "pre_mass_kg": 72.0,
+      "post_mass_kg": 70.8,
+      "fluid_intake_l": 1.0,
+      "urine_output_l": 0.2,
+      "exercise_duration_min": 120,
+      "sweat_rate_requested": true
+    },
+    "state": {
+      "body_mass_change_pct": {
+        "value": -1.667,
+        "source": "计算",
+        "unit": "%"
+      },
+      "body_mass_loss_kg": {
+        "value": 1.2,
+        "source": "计算",
+        "unit": "kg"
+      },
+      "body_mass_loss_pct": {
+        "value": 1.667,
+        "source": "计算",
+        "unit": "%"
+      },
+      "duration_h": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "estimated_sweat_rate_l_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "L/h"
+      },
+      "exercise_duration_min": {
+        "value": 120,
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_induced_dehydration": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "fluid_intake_l": {
+        "value": 1.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "meaningful_sweat_loss": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "recovery",
+        "source": "实测",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": 70.8,
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 72.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_rate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "urine_output_l": {
+        "value": 0.2,
+        "source": "实测",
+        "unit": ""
+      },
+      "whole_body_sweat_loss_l": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "L"
+      },
+      "whole_body_sweat_rate_l_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "L/h"
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-004",
+      "HYE-005",
+      "HYE-020",
+      "HYE-031"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-004",
+        "name": "Estimate whole-body sweat loss from mass balance",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Correct body-mass change for measured fluid intake and urine output. Respiratory water loss and substrate-oxidation mass loss can require additional correction, particularly during exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "whole_body_sweat_loss_l",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 2.0,
+        "unit": "L",
+        "expression": "pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l"
+      },
+      {
+        "rule_id": "HYE-004",
+        "name": "Estimate whole-body sweat loss from mass balance",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "For exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider respiratory-water and substrate-oxidation corrections when valid inputs and methods are available.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-005",
+        "name": "Calculate whole-body sweat rate",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Calculate sweat rate from measured whole-body sweat loss and exercise duration.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Sweat rate is sweat loss divided by exercise duration.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "whole_body_sweat_rate_l_h",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1.0,
+        "unit": "L/h",
+        "expression": "whole_body_sweat_loss_l / duration_h"
+      },
+      {
+        "rule_id": "HYE-020",
+        "name": "Use sodium-containing food or beverages to support fluid retention",
+        "layer": "C_contextual_guidance",
+        "general_statement": "During recovery from meaningful sweat loss, sodium-containing food or fluid can support electrolyte replacement, thirst, and fluid retention.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "post_exercise_recovery"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "General recovery principle after meaningful sweat loss; exact sodium dosing requires individual measurement."
+        },
+        "type": "SOFT",
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "Sodium-containing food or beverages can help replace sweat electrolyte losses, stimulate thirst, and retain consumed fluid during recovery.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-031",
+        "name": "Calculate measured exercise-associated body-mass loss",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Calculate measured body-mass loss relative to pre-exercise body mass.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "body_mass_loss_pct",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1.667,
+        "unit": "%",
+        "expression": "max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"phase\": \"during_exercise\",\n  \"exercise_duration_min\": 120,\n  \"pre_mass_kg\": 72.0,\n  \"post_mass_kg\": 70.8,\n  \"fluid_intake_l\": 1.0,\n  \"urine_output_l\": 0.2,\n  \"sweat_rate_requested\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"calculation\"\n}",
+  "parsed_variables": {
+    "phase": "during_exercise",
+    "exercise_duration_min": 120,
+    "pre_mass_kg": 72.0,
+    "post_mass_kg": 70.8,
+    "fluid_intake_l": 1.0,
+    "urine_output_l": 0.2,
+    "sweat_rate_requested": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "calculation"
+  },
+  "structured_state": {
+    "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
+    "question_type": "calculation",
+    "extracted": {
+      "phase": "during_exercise",
+      "exercise_duration_min": 120,
+      "pre_mass_kg": 72.0,
+      "post_mass_kg": 70.8,
+      "fluid_intake_l": 1.0,
+      "urine_output_l": 0.2,
+      "sweat_rate_requested": true
+    },
+    "state": {
+      "body_mass_change_pct": {
+        "value": -1.667,
+        "source": "计算",
+        "unit": "%"
+      },
+      "body_mass_loss_kg": {
+        "value": 1.2,
+        "source": "计算",
+        "unit": "kg"
+      },
+      "body_mass_loss_pct": {
+        "value": 1.667,
+        "source": "计算",
+        "unit": "%"
+      },
+      "duration_h": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "estimated_sweat_rate_l_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "L/h"
+      },
+      "exercise_duration_min": {
+        "value": 120,
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_induced_dehydration": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "fluid_intake_l": {
+        "value": 1.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "meaningful_sweat_loss": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": 70.8,
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 72.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_rate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "urine_output_l": {
+        "value": 0.2,
+        "source": "实测",
+        "unit": ""
+      },
+      "whole_body_sweat_loss_l": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "L"
+      },
+      "whole_body_sweat_rate_l_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "L/h"
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-004",
+      "HYE-005",
+      "HYE-031"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-004",
+        "name": "Estimate whole-body sweat loss from mass balance",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Correct body-mass change for measured fluid intake and urine output. Respiratory water loss and substrate-oxidation mass loss can require additional correction, particularly during exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "whole_body_sweat_loss_l",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 2.0,
+        "unit": "L",
+        "expression": "pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l"
+      },
+      {
+        "rule_id": "HYE-004",
+        "name": "Estimate whole-body sweat loss from mass balance",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "For exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider respiratory-water and substrate-oxidation corrections when valid inputs and methods are available.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-005",
+        "name": "Calculate whole-body sweat rate",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Calculate sweat rate from measured whole-body sweat loss and exercise duration.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Sweat rate is sweat loss divided by exercise duration.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "whole_body_sweat_rate_l_h",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1.0,
+        "unit": "L/h",
+        "expression": "whole_body_sweat_loss_l / duration_h"
+      },
+      {
+        "rule_id": "HYE-031",
+        "name": "Calculate measured exercise-associated body-mass loss",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Calculate measured body-mass loss relative to pre-exercise body mass.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "body_mass_loss_pct",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1.667,
+        "unit": "%",
+        "expression": "max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Turn the structured hydration inference result into a natural, case-specific answer.\nUse only case facts and computed values in the structured result. Express advice through the activated general statements, and preserve their population, context, environment, and exclusion limits. Apply only executable behavior supported by the case. Clearly identify missing measurements. Do not invent exact fluid or sodium targets. Preserve any activated body-mass-loss review flag as contextual rather than diagnostic. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing. Do not reveal rule IDs or internal engine terminology.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nDuring a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.\n\nStructured result:\n{\"question\": \"During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.\", \"question_type\": \"calculation\", \"extracted\": {\"phase\": \"during_exercise\", \"exercise_duration_min\": 120, \"pre_mass_kg\": 72.0, \"post_mass_kg\": 70.8, \"fluid_intake_l\": 1.0, \"urine_output_l\": 0.2, \"sweat_rate_requested\": true}, \"state\": {\"body_mass_change_pct\": {\"value\": -1.667, \"source\": \"计算\", \"unit\": \"%\"}, \"body_mass_loss_kg\": {\"value\": 1.2, \"source\": \"计算\", \"unit\": \"kg\"}, \"body_mass_loss_pct\": {\"value\": 1.667, \"source\": \"计算\", \"unit\": \"%\"}, \"duration_h\": {\"value\": 2.0, \"source\": \"计算\", \"unit\": \"h\"}, \"estimated_sweat_rate_l_h\": {\"value\": 1.0, \"source\": \"计算\", \"unit\": \"L/h\"}, \"exercise_duration_min\": {\"value\": 120, \"source\": \"实测\", \"unit\": \"\"}, \"exercise_induced_dehydration\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"fluid_intake_l\": {\"value\": 1.0, \"source\": \"实测\", \"unit\": \"\"}, \"meaningful_sweat_loss\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"phase\": {\"value\": \"during_exercise\", \"source\": \"实测\", \"unit\": \"\"}, \"post_mass_kg\": {\"value\": 70.8, \"source\": \"实测\", \"unit\": \"\"}, \"pre_mass_kg\": {\"value\": 72.0, \"source\": \"实测\", \"unit\": \"\"}, \"prolonged_exercise\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"sweat_rate_requested\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"urine_output_l\": {\"value\": 0.2, \"source\": \"实测\", \"unit\": \"\"}, \"whole_body_sweat_loss_l\": {\"value\": 2.0, \"source\": \"计算\", \"unit\": \"L\"}, \"whole_body_sweat_rate_l_h\": {\"value\": 1.0, \"source\": \"计算\", \"unit\": \"L/h\"}}, \"activated_rule_ids\": [\"HYE-004\", \"HYE-005\", \"HYE-031\"], \"rule_outputs\": [{\"rule_id\": \"HYE-004\", \"name\": \"Estimate whole-body sweat loss from mass balance\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"formula\", \"effect\": \"INFO\", \"message\": \"Correct body-mass change for measured fluid intake and urine output. Respiratory water loss and substrate-oxidation mass loss can require additional correction, particularly during exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"whole_body_sweat_loss_l\", \"op\": \"=\", \"violation_op\": \"\", \"threshold\": 2.0, \"unit\": \"L\", \"expression\": \"pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l\"}, {\"rule_id\": \"HYE-004\", \"name\": \"Estimate whole-body sweat loss from mass balance\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"INFO\", \"message\": \"For exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider respiratory-water and substrate-oxidation corrections when valid inputs and methods are available.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}, {\"rule_id\": \"HYE-005\", \"name\": \"Calculate whole-body sweat rate\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Calculate sweat rate from measured whole-body sweat loss and exercise duration.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"formula\", \"effect\": \"INFO\", \"message\": \"Sweat rate is sweat loss divided by exercise duration.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"whole_body_sweat_rate_l_h\", \"op\": \"=\", \"violation_op\": \"\", \"threshold\": 1.0, \"unit\": \"L/h\", \"expression\": \"whole_body_sweat_loss_l / duration_h\"}, {\"rule_id\": \"HYE-031\", \"name\": \"Calculate measured exercise-associated body-mass loss\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"formula\", \"effect\": \"INFO\", \"message\": \"Calculate measured body-mass loss relative to pre-exercise body mass.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"body_mass_loss_pct\", \"op\": \"=\", \"violation_op\": \"\", \"threshold\": 1.667, \"unit\": \"%\", \"expression\": \"max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Using the measured mass-balance method for a physically active person in the specified exercise context (environment: any), whole-body sweat loss is **2.0 L**. This uses pre-exercise body mass **72.0 kg**, post-exercise body mass **70.8 kg**, fluid intake **1.0 L**, and urine output **0.2 L**. The session lasted **120 minutes**, which is **2.0 h**, so whole-body sweat rate is **1.0 L/h**.\n\nThe measured exercise-associated body-mass loss is **1.2 kg**, or **1.667%** of pre-exercise body mass. Treat this as contextual review information, not a diagnosis.\n\nThis estimate is based on measured mass balance rather than an assumed population value. Respiratory water loss and substrate-oxidation mass loss were not measured; for exercise longer than about **2–3 hours**, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider those corrections when valid inputs and methods are available. Missing measurements include respiratory water loss, substrate-oxidation correction, and sodium/clinical hydration-status measures; no exact fluid or sodium targets can be given from these data.\n\nIf medical fluid restriction is present, follow clinician guidance. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 10,
+    "all_tokens": 10
+  },
+  "answer": "Using the measured mass-balance method for a physically active person in the specified exercise context (environment: any), whole-body sweat loss is **2.0 L**. This uses pre-exercise body mass **72.0 kg**, post-exercise body mass **70.8 kg**, fluid intake **1.0 L**, and urine output **0.2 L**. The session lasted **120 minutes**, which is **2.0 h**, so whole-body sweat rate is **1.0 L/h**.\n\nThe measured exercise-associated body-mass loss is **1.2 kg**, or **1.667%** of pre-exercise body mass. Treat this as contextual review information, not a diagnosis.\n\nThis estimate is based on measured mass balance rather than an assumed population value. Respiratory water loss and substrate-oxidation mass loss were not measured; for exercise longer than about **2–3 hours**, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider those corrections when valid inputs and methods are available. Missing measurements include respiratory water loss, substrate-oxidation correction, and sodium/clinical hydration-status measures; no exact fluid or sodium targets can be given from these data.\n\nIf medical fluid restriction is present, follow clinician guidance. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 10,
+    "all_tokens": 10
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

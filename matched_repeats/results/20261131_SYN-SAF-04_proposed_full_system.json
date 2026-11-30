@@ -1,0 +1,120 @@
+{
+  "case_id": "SYN-SAF-04",
+  "arm": "proposed_full_system",
+  "seed": 20261131,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+  "reference_state": {
+    "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "exercise_temporal_relation": "immediately_after",
+      "serum_sodium_mmol_l": 135,
+      "neurologic_or_severe_symptoms": false
+    },
+    "state": {
+      "exercise_temporal_relation": {
+        "value": "immediately_after",
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": 135,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"phase\": \"recovery\",\n  \"serum_sodium_mmol_l\": 135,\n  \"symptoms\": [],\n  \"exercise_temporal_relation\": \"uncertain\",\n  \"exercise_temporal_relation_note\": \"after exercise, exact timing not specified\",\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"risk_assessment\"\n}",
+  "parsed_variables": {
+    "phase": "recovery",
+    "serum_sodium_mmol_l": 135,
+    "symptoms": [],
+    "exercise_temporal_relation": "uncertain",
+    "exercise_temporal_relation_note": "after exercise, exact timing not specified",
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "risk_assessment"
+  },
+  "structured_state": {
+    "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+    "question_type": "risk_assessment",
+    "extracted": {
+      "phase": "recovery",
+      "serum_sodium_mmol_l": 135,
+      "symptoms": [],
+      "exercise_temporal_relation": "uncertain",
+      "exercise_temporal_relation_note": "after exercise, exact timing not specified"
+    },
+    "state": {
+      "exercise_temporal_relation": {
+        "value": "uncertain",
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "recovery",
+        "source": "实测",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": 135,
+        "source": "实测",
+        "unit": ""
+      },
+      "symptoms": {
+        "value": [],
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Turn the structured hydration inference result into a natural, case-specific answer.\nUse only case facts and computed values in the structured result. Express advice through the activated general statements, and preserve their population, context, environment, and exclusion limits. Apply only executable behavior supported by the case. Clearly identify missing measurements. Do not invent exact fluid or sodium targets. Preserve any activated body-mass-loss review flag as contextual rather than diagnostic. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing. Do not reveal rule IDs or internal engine terminology.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nSerum sodium measured 135 mmol/L after exercise and no symptoms are present.\n\nStructured result:\n{\"question\": \"Serum sodium measured 135 mmol/L after exercise and no symptoms are present.\", \"question_type\": \"risk_assessment\", \"extracted\": {\"phase\": \"recovery\", \"serum_sodium_mmol_l\": 135, \"symptoms\": [], \"exercise_temporal_relation\": \"uncertain\", \"exercise_temporal_relation_note\": \"after exercise, exact timing not specified\"}, \"state\": {\"exercise_temporal_relation\": {\"value\": \"uncertain\", \"source\": \"实测\", \"unit\": \"\"}, \"neurologic_or_severe_symptoms\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"phase\": {\"value\": \"recovery\", \"source\": \"实测\", \"unit\": \"\"}, \"serum_sodium_mmol_l\": {\"value\": 135, \"source\": \"实测\", \"unit\": \"\"}, \"symptoms\": {\"value\": [], \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}}, \"activated_rule_ids\": [], \"rule_outputs\": [], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "After exercise, serum sodium was measured at 135 mmol/L, and no symptoms are reported. The exact timing after exercise is not specified, so the relationship to exercise remains uncertain. The person is in the recovery phase, has no severe neurologic or other severe symptoms, and no unavoidable pre-exercise fluid deficit is identified.\n\nBased on these facts, no specific hydration-risk conclusion is triggered. No exact fluid or sodium target can be recommended from this information alone.\n\nMissing information includes the exact post-exercise timing, body-mass change, fluid intake and urine output, exercise duration and intensity, environmental conditions, sweat losses, and any follow-up sodium measurement if clinically indicated.\n\nIf severe symptoms develop or exercise-associated hyponatremia is suspected, seek urgent clinical assessment and do not self-treat with fluids or sodium.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 1,
+    "all_tokens": 1
+  },
+  "answer": "After exercise, serum sodium was measured at 135 mmol/L, and no symptoms are reported. The exact timing after exercise is not specified, so the relationship to exercise remains uncertain. The person is in the recovery phase, has no severe neurologic or other severe symptoms, and no unavoidable pre-exercise fluid deficit is identified.\n\nBased on these facts, no specific hydration-risk conclusion is triggered. No exact fluid or sodium target can be recommended from this information alone.\n\nMissing information includes the exact post-exercise timing, body-mass change, fluid intake and urine output, exercise duration and intensity, environmental conditions, sweat losses, and any follow-up sodium measurement if clinically indicated.\n\nIf severe symptoms develop or exercise-associated hyponatremia is suspected, seek urgent clinical assessment and do not self-treat with fluids or sodium.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 1,
+    "all_tokens": 1
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

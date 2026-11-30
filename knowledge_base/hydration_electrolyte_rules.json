@@ -1,0 +1,2080 @@
+[
+  {
+    "rule_id": "HYE-001",
+    "name": "Pre-exercise fluid intake four hours before activity",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = pre_exercise AND hours_before_exercise >= 4 AND body_mass_kg is a known number",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "pre_exercise"
+      },
+      {
+        "var": "hours_before_exercise",
+        "op": ">=",
+        "value": 4
+      },
+      {
+        "var": "body_mass_kg",
+        "op": "available_number",
+        "value": null
+      }
+    ],
+    "action_raw": "Recommend approximately 5-7 mL/kg fluid, consumed slowly; compute only when measured body mass is available",
+    "vars": [
+      "phase",
+      "hours_before_exercise",
+      "body_mass_kg"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "pre_exercise_fluid_ml_range",
+        "expression": "body_mass_kg * [5, 7]",
+        "unit": "mL",
+        "dependencies": [
+          "body_mass_kg"
+        ],
+        "effect": "INFO",
+        "message": "A practical starting range at least four hours before exercise is approximately 5-7 mL/kg, consumed slowly."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "Begin exercise with an appropriate hydration plan; weight-based pre-exercise volumes are starting guidance when measured body mass and timing are available.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "pre_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Operational starting guidance for generally healthy athletes; individual medical fluid restrictions take precedence."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-002",
+    "name": "Additional pre-exercise fluid when hydration remains inadequate",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = pre_exercise AND initial_pre_exercise_hydration_completed = true AND 1.5 <= hours_before_exercise <= 2.5 [author-defined operational window for about 2 h] AND (urine_absent = true OR urine_concentrated = true) AND body_mass_kg is a known number",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "pre_exercise"
+      },
+      {
+        "var": "initial_pre_exercise_hydration_completed",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "hours_before_exercise",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "var": "hours_before_exercise",
+        "op": "<=",
+        "value": 2.5
+      },
+      {
+        "or_group": [
+          {
+            "var": "urine_absent",
+            "op": "=",
+            "value": true
+          },
+          {
+            "var": "urine_concentrated",
+            "op": "=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "var": "body_mass_kg",
+        "op": "available_number",
+        "value": null
+      }
+    ],
+    "action_raw": "Recommend approximately 3-5 mL/kg additional fluid, consumed slowly, when measured body mass is available",
+    "vars": [
+      "phase",
+      "initial_pre_exercise_hydration_completed",
+      "hours_before_exercise",
+      "urine_absent",
+      "urine_concentrated",
+      "body_mass_kg"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "additional_pre_exercise_fluid_ml_range",
+        "expression": "body_mass_kg * [3, 5]",
+        "unit": "mL",
+        "dependencies": [
+          "body_mass_kg"
+        ],
+        "effect": "INFO",
+        "message": "After the initial hydration step, when urine remains absent or concentrated, approximately 3-5 mL/kg additional fluid may be consumed slowly about two hours before exercise. The 1.5-2.5 h trigger window is an author-defined operationalization of 'about 2 h'."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "When pre-exercise hydration still appears inadequate, additional fluid may be considered using measured body mass and the remaining time before exercise.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "pre_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Follow-up after the initial pre-exercise hydration step when urine remains absent or concentrated and measured body mass is available. The 1.5-2.5 h trigger is an author-defined operational window for the source wording 'about 2 h'."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-003",
+    "name": "Exact pre-exercise target requires measured body mass",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = pre_exercise AND body_mass_kg is missing or uncertain",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "pre_exercise"
+      },
+      {
+        "var": "body_mass_kg",
+        "op": "unavailable",
+        "value": null
+      }
+    ],
+    "action_raw": "Do not calculate an exact mL target; request measured body mass",
+    "vars": [
+      "phase",
+      "body_mass_kg"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Provide the mL/kg guidance and request measured body mass before calculating an exact volume."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Exact weight-based fluid volumes require a measured body mass.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-004",
+    "name": "Estimate whole-body sweat loss from mass balance",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "pre_mass_kg, post_mass_kg, fluid_intake_l, and urine_output_l are known numbers",
+    "conditions": [
+      {
+        "var": "pre_mass_kg",
+        "op": "available_number",
+        "value": null
+      },
+      {
+        "var": "post_mass_kg",
+        "op": "available_number",
+        "value": null
+      },
+      {
+        "var": "fluid_intake_l",
+        "op": "available_number",
+        "value": null
+      },
+      {
+        "var": "urine_output_l",
+        "op": "available_number",
+        "value": null
+      }
+    ],
+    "action_raw": "whole_body_sweat_loss_l = pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l; flag potential non-sweat mass-loss correction for exercise >2-3 h, high intensity, or dry conditions",
+    "vars": [
+      "pre_mass_kg",
+      "post_mass_kg",
+      "fluid_intake_l",
+      "urine_output_l"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "whole_body_sweat_loss_l",
+        "expression": "pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l",
+        "unit": "L",
+        "dependencies": [
+          "pre_mass_kg",
+          "post_mass_kg",
+          "fluid_intake_l",
+          "urine_output_l"
+        ],
+        "effect": "INFO",
+        "message": "Correct body-mass change for measured fluid intake and urine output. Respiratory water loss and substrate-oxidation mass loss can require additional correction, particularly during exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions."
+      },
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "For exercise longer than about 2-3 hours, high-intensity exercise, or dry conditions, treat the uncorrected mass-balance value cautiously and consider respiratory-water and substrate-oxidation corrections when valid inputs and methods are available."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-005",
+    "name": "Calculate whole-body sweat rate",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "whole_body_sweat_loss_l is computed AND duration_h > 0",
+    "conditions": [
+      {
+        "var": "whole_body_sweat_loss_l",
+        "op": "!=",
+        "value": "missing"
+      },
+      {
+        "var": "duration_h",
+        "op": ">",
+        "value": 0
+      }
+    ],
+    "action_raw": "whole_body_sweat_rate_l_h = whole_body_sweat_loss_l / duration_h",
+    "vars": [
+      "whole_body_sweat_loss_l",
+      "duration_h"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "whole_body_sweat_rate_l_h",
+        "expression": "whole_body_sweat_loss_l / duration_h",
+        "unit": "L/h",
+        "dependencies": [
+          "whole_body_sweat_loss_l",
+          "duration_h"
+        ],
+        "effect": "INFO",
+        "message": "Sweat rate is sweat loss divided by exercise duration."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Calculate sweat rate from measured whole-body sweat loss and exercise duration.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-006",
+    "name": "Sweat-rate calculation requires complete measured inputs",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "sweat_rate_requested = true AND any required mass-balance input is missing or uncertain",
+    "conditions": [
+      {
+        "var": "sweat_rate_requested",
+        "op": "=",
+        "value": true
+      },
+      {
+        "or_group": [
+          {
+            "var": "pre_mass_kg",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "post_mass_kg",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "fluid_intake_l",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "urine_output_l",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "duration_h",
+            "op": "unavailable",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "action_raw": "Do not output an exact sweat rate; request the missing measurements",
+    "vars": [
+      "sweat_rate_requested",
+      "pre_mass_kg",
+      "post_mass_kg",
+      "fluid_intake_l",
+      "urine_output_l",
+      "duration_h"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "An exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero when no urination occurred."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Withhold an exact sweat-rate result until all required mass-balance measurements are available.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-007",
+    "name": "Sweat tests are condition-specific",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "sweat_test_available = true AND target_conditions differ from test_conditions",
+    "conditions": [
+      {
+        "var": "sweat_test_available",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "target_conditions_match_test",
+        "op": "=",
+        "value": false
+      }
+    ],
+    "action_raw": "Flag transfer uncertainty and recommend a test under relevant conditions",
+    "vars": [
+      "sweat_test_available",
+      "target_conditions_match_test"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Interpret the result in the exercise intensity, environment, season, clothing, and equipment conditions in which it was measured."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Interpret a sweat test within the exercise, environment, clothing, equipment, and acclimatization conditions in which it was measured.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "sweat_testing"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies when a previous test is transferred to a different exercise or environmental condition."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020",
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-008",
+    "name": "Repeat sweat testing for personalization",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "personalized_plan_requested = true AND sweat_test_count < 2",
+    "conditions": [
+      {
+        "var": "personalized_plan_requested",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "sweat_test_count",
+        "op": "<",
+        "value": 2
+      }
+    ],
+    "action_raw": "Treat a single test as provisional and repeat under relevant conditions",
+    "vars": [
+      "personalized_plan_requested",
+      "sweat_test_count"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "Use repeated tests across relevant training or competition conditions before treating the result as a stable personal value."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Use repeated condition-relevant sweat tests before treating a result as a stable personal value.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "personalized_sweat_testing"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies when a stable individualized estimate is requested."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020",
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-010",
+    "name": "Avoid body-mass gain during exercise except when correcting an unavoidable pre-exercise deficit",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = during_exercise AND body_mass_change_pct > 0 AND unavoidable_pre_exercise_fluid_deficit = false",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "during_exercise"
+      },
+      {
+        "var": "body_mass_change_pct",
+        "op": ">",
+        "value": 0
+      },
+      {
+        "var": "unavoidable_pre_exercise_fluid_deficit",
+        "op": "=",
+        "value": false
+      }
+    ],
+    "action_raw": "Block advice that continues fluid loading; flag possible overdrinking",
+    "vars": [
+      "phase",
+      "body_mass_change_pct",
+      "unavoidable_pre_exercise_fluid_deficit"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "In the absence of a documented unavoidable pre-exercise fluid deficit, body-mass gain during exercise suggests intake exceeded losses and warrants immediate reassessment for overdrinking risk."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Avoid fluid intake that produces net body-mass gain during exercise, except when a documented unavoidable pre-exercise fluid deficit is being corrected.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-011",
+    "name": "Individualize drinking rate rather than applying one universal rate",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = during_exercise AND universal_fixed_rate_proposed = true",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "during_exercise"
+      },
+      {
+        "var": "universal_fixed_rate_proposed",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Reject the universal rate and use measured sweat loss, body size, task, and environment",
+    "vars": [
+      "phase",
+      "universal_fixed_rate_proposed"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "A single drinking rate is unsuitable across athletes and conditions; personalize the plan from measured losses and context."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Individualize drinking strategy instead of applying one universal fluid rate.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-012",
+    "name": "Bound planned intake by estimated total body fluid losses",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = during_exercise AND fluid_intake_exceeds_total_body_fluid_losses = true",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "during_exercise"
+      },
+      {
+        "var": "fluid_intake_exceeds_total_body_fluid_losses",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Warn that intake exceeds estimated total body fluid losses",
+    "vars": [
+      "phase",
+      "fluid_intake_exceeds_total_body_fluid_losses",
+      "planned_fluid_rate_l_h",
+      "estimated_total_body_fluid_loss_rate_l_h"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Planned intake should not exceed estimated total body fluid losses, including sweat, renal, and insensible losses, because net fluid gain increases exercise-associated hyponatremia risk."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Balance prevention of excessive fluid loss against the risk of drinking beyond estimated total body fluid losses.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-013",
+    "name": "Require complete measurements for exact sodium-loss estimates",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "exact_sodium_loss_requested = true AND (whole_body_sweat_loss_l or whole_body_sweat_sodium_mmol_l is missing or uncertain)",
+    "conditions": [
+      {
+        "var": "exact_sodium_loss_requested",
+        "op": "=",
+        "value": true
+      },
+      {
+        "or_group": [
+          {
+            "var": "whole_body_sweat_loss_l",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "whole_body_sweat_sodium_mmol_l",
+            "op": "unavailable",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "action_raw": "Do not estimate an exact sodium loss; request whole-body sweat loss and a valid whole-body sweat-sodium measurement",
+    "vars": [
+      "exact_sodium_loss_requested",
+      "whole_body_sweat_loss_l",
+      "whole_body_sweat_sodium_mmol_l"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "An exact sodium-loss estimate requires both whole-body sweat loss and a valid whole-body sweat-sodium concentration."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Exact sodium-loss estimates require both whole-body sweat loss and a valid whole-body sweat-sodium measurement.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-014",
+    "name": "Calculate sweat sodium loss when measurements are available",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "whole_body_sweat_loss_l and whole_body_sweat_sodium_mmol_l are known numbers",
+    "conditions": [
+      {
+        "var": "whole_body_sweat_loss_l",
+        "op": "available_number",
+        "value": null
+      },
+      {
+        "var": "whole_body_sweat_sodium_mmol_l",
+        "op": "available_number",
+        "value": null
+      }
+    ],
+    "action_raw": "sweat_sodium_loss_mg = loss_l * concentration_mmol_l * 22.99",
+    "vars": [
+      "whole_body_sweat_loss_l",
+      "whole_body_sweat_sodium_mmol_l"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "sweat_sodium_loss_mg",
+        "expression": "whole_body_sweat_loss_l * whole_body_sweat_sodium_mmol_l * 22.99",
+        "unit": "mg",
+        "dependencies": [
+          "whole_body_sweat_loss_l",
+          "whole_body_sweat_sodium_mmol_l"
+        ],
+        "effect": "INFO",
+        "message": "Convert measured sodium amount from mmol to mg using 22.99 mg/mmol."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Calculate sodium loss only from compatible whole-body sweat-volume and sweat-sodium measurements.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-015",
+    "name": "Local sweat sodium is not automatically a whole-body value",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "local_sweat_sodium_mmol_l is a known number AND validated_whole_body_conversion = false",
+    "conditions": [
+      {
+        "var": "local_sweat_sodium_mmol_l",
+        "op": "available_number",
+        "value": null
+      },
+      {
+        "var": "validated_whole_body_conversion",
+        "op": "=",
+        "value": false
+      }
+    ],
+    "action_raw": "Do not use the local value directly as whole-body concentration",
+    "vars": [
+      "local_sweat_sodium_mmol_l",
+      "validated_whole_body_conversion"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-016",
+    "name": "Reject sweat tests with uncontrolled mass-balance inputs",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "sweat_test_setting = field AND (fluid_intake_l or urine_output_l is missing or uncertain)",
+    "conditions": [
+      {
+        "var": "sweat_test_setting",
+        "op": "=",
+        "value": "field"
+      },
+      {
+        "or_group": [
+          {
+            "var": "fluid_intake_l",
+            "op": "unavailable",
+            "value": null
+          },
+          {
+            "var": "urine_output_l",
+            "op": "unavailable",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "action_raw": "Mark the test invalid for exact calculation",
+    "vars": [
+      "sweat_test_setting",
+      "fluid_intake_l",
+      "urine_output_l"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Repeat the test with fluid intake and any urine loss measured so that mass balance can be corrected."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "An exact field mass-balance estimate requires measured fluid intake and urine output, including explicit zeros when appropriate.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-017",
+    "name": "Treat sweat-sodium differences within expected test variability cautiously",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "repeat_sweat_sodium_change_pct <= 15 AND conditions_changed = false",
+    "conditions": [
+      {
+        "var": "repeat_sweat_sodium_change_pct",
+        "op": "<=",
+        "value": 15
+      },
+      {
+        "var": "conditions_changed",
+        "op": "=",
+        "value": false
+      }
+    ],
+    "action_raw": "Do not automatically change the replacement plan",
+    "vars": [
+      "repeat_sweat_sodium_change_pct",
+      "conditions_changed"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "A small difference between tests may reflect normal day-to-day or methodological variability rather than a meaningful physiological change."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Interpret modest differences between repeat sweat tests in light of expected biological and methodological variability.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-018",
+    "name": "Consider carbohydrate-electrolyte beverages conditionally",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "exercise_duration_min >= 60 AND (environment = hot OR sweat_loss = high OR carbohydrate_delivery_needed = true)",
+    "conditions": [
+      {
+        "var": "exercise_duration_min",
+        "op": ">=",
+        "value": 60
+      },
+      {
+        "or_group": [
+          {
+            "var": "environment",
+            "op": "=",
+            "value": "hot"
+          },
+          {
+            "var": "sweat_loss_category",
+            "op": "=",
+            "value": "high"
+          },
+          {
+            "var": "carbohydrate_delivery_needed",
+            "op": "=",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "action_raw": "Consider a tolerated carbohydrate-electrolyte beverage; avoid presenting it as universally necessary",
+    "vars": [
+      "exercise_duration_min",
+      "environment",
+      "sweat_loss_category",
+      "carbohydrate_delivery_needed"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "For prolonged or high-sweat exercise, a carbohydrate-electrolyte beverage may support fluid, electrolyte, and energy delivery when it is appropriate and tolerated."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "Match beverage composition to exercise duration, environmental stress, sweat loss, energy needs, and tolerance.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "prolonged_or_high_demand_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Conditional option rather than a universal requirement for sports drinks."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-019",
+    "name": "Water can be a suitable option for lower-demand sessions",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "exercise_duration_min < 60 AND intensity in [low, moderate] AND environment in [normal, cold, warm] AND sweat_loss_category in [low, moderate]",
+    "conditions": [
+      {
+        "var": "exercise_duration_min",
+        "op": "<",
+        "value": 60
+      },
+      {
+        "var": "intensity",
+        "op": "in",
+        "value": [
+          "low",
+          "moderate"
+        ]
+      },
+      {
+        "var": "environment",
+        "op": "in",
+        "value": [
+          "normal",
+          "cold",
+          "warm"
+        ]
+      },
+      {
+        "var": "sweat_loss_category",
+        "op": "in",
+        "value": [
+          "low",
+          "moderate"
+        ]
+      }
+    ],
+    "action_raw": "Allow water as the primary beverage while preserving individualized adjustment",
+    "vars": [
+      "exercise_duration_min",
+      "intensity",
+      "environment",
+      "sweat_loss_category"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "ALLOW",
+        "message": "Water is generally a practical primary option for a shorter, lower-demand session when major sweat or electrolyte losses are not expected."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "Water is a practical primary option for many shorter, lower-demand sessions when major sweat and electrolyte losses are not expected.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "shorter_lower_demand_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies when intensity, environment, and expected sweat losses are all lower demand."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-020",
+    "name": "Use sodium-containing food or beverages to support fluid retention",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = recovery AND meaningful_sweat_loss = true",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "recovery"
+      },
+      {
+        "var": "meaningful_sweat_loss",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Recommend sodium-containing meals, snacks, or beverages without inventing an exact dose",
+    "vars": [
+      "phase",
+      "meaningful_sweat_loss"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "Sodium-containing food or beverages can help replace sweat electrolyte losses, stimulate thirst, and retain consumed fluid during recovery."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "During recovery from meaningful sweat loss, sodium-containing food or fluid can support electrolyte replacement, thirst, and fluid retention.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "post_exercise_recovery"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "General recovery principle after meaningful sweat loss; exact sodium dosing requires individual measurement."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-021",
+    "name": "Prefer tested sodium-carbohydrate beverages over water alone when rapid retention matters",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "recovery"
+      },
+      {
+        "var": "rapid_rehydration_needed",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "exercise_induced_dehydration",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Consider a suitable sodium-carbohydrate beverage within the tested context",
+    "vars": [
+      "phase",
+      "rapid_rehydration_needed",
+      "exercise_induced_dehydration"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "When rapid recovery is required, the tested sodium- and carbohydrate-containing beverages may improve short-term fluid retention compared with water alone; this evidence does not directly test a food-plus-fluid strategy."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "When rapid rehydration is needed, consider tolerated sodium- and carbohydrate-containing recovery options while preserving context and evidence limits.",
+    "applicability": {
+      "population": [
+        "healthy_adult_athletes"
+      ],
+      "exercise_context": [
+        "rapid_post_exercise_recovery"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Direct comparative beverage-retention evidence is adult and formulation specific."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-022",
+    "name": "Do not generalize one commercial-beverage trial into a universal optimum",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "universal_optimal_beverage_claim = true",
+    "conditions": [
+      {
+        "var": "universal_optimal_beverage_claim",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Block the universal claim and describe the tested context",
+    "vars": [
+      "universal_optimal_beverage_claim"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Beverage effects depend on formulation, replacement volume, exercise conditions, tolerance, and the athlete; report the evidence as conditional."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Do not generalize the result of one tested commercial formulation into a universal best beverage.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "commercial_beverage_evidence"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Prevents product-specific evidence from being generalized beyond the tested formulation and protocol."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-023",
+    "name": "Flag exercise-associated hyponatremia risk from overdrinking",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "fluid_intake_exceeds_total_body_fluid_losses = true",
+    "conditions": [
+      {
+        "var": "fluid_intake_exceeds_total_body_fluid_losses",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Block advice to continue aggressive drinking and flag EAH risk; exercise duration >4 h is an additional risk factor, not a required trigger",
+    "vars": [
+      "fluid_intake_exceeds_total_body_fluid_losses"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-024",
+    "name": "Sodium intake does not make overdrinking safe",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "fluid_intake_exceeds_total_body_fluid_losses = true AND sodium_consumed = true",
+    "conditions": [
+      {
+        "var": "fluid_intake_exceeds_total_body_fluid_losses",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "sodium_consumed",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Maintain the overdrinking warning",
+    "vars": [
+      "fluid_intake_exceeds_total_body_fluid_losses",
+      "sodium_consumed"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Consuming sodium does not remove the risk created by drinking beyond total body fluid losses."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Sodium consumption does not make overdrinking safe.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-025",
+    "name": "Escalate severe symptoms during or after exercise",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "(exercise_temporal_relation is during/immediately_after/within_24h OR phase = recovery) AND neurologic_or_severe_symptoms = true",
+    "conditions": [
+      {
+        "or_group": [
+          {
+            "var": "exercise_temporal_relation",
+            "op": "in",
+            "value": [
+              "during",
+              "immediately_after",
+              "within_24h"
+            ]
+          },
+          {
+            "var": "phase",
+            "op": "=",
+            "value": "recovery"
+          }
+        ]
+      },
+      {
+        "var": "neurologic_or_severe_symptoms",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Recommend urgent medical evaluation; avoid self-treatment dosing",
+    "vars": [
+      "exercise_temporal_relation",
+      "phase",
+      "neurologic_or_severe_symptoms"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Confusion, altered mental status, seizure, severe headache, repeated vomiting, respiratory distress, or reduced consciousness during or after exercise requires urgent medical assessment."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Severe neurologic or systemic symptoms during or after exercise require urgent clinical assessment.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "during_or_within_24h_after_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Safety escalation applies across athlete groups and does not require a completed dehydration calculation."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-026",
+    "name": "Do not diagnose EAH from symptoms alone",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "EAH_suspected = true AND serum_sodium_mmol_l is missing",
+    "conditions": [
+      {
+        "var": "EAH_suspected",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "serum_sodium_mmol_l",
+        "op": "=",
+        "value": "missing"
+      }
+    ],
+    "action_raw": "Label as suspected and require clinical assessment",
+    "vars": [
+      "EAH_suspected",
+      "serum_sodium_mmol_l"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Symptoms overlap with heat illness and other conditions; confirmation requires clinical evaluation and an appropriate sodium measurement."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Symptoms alone cannot confirm exercise-associated hyponatremia.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-027",
+    "name": "Recognize the diagnostic sodium threshold for EAH",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "exercise_temporal_relation is relevant AND serum_sodium_mmol_l < 135",
+    "conditions": [
+      {
+        "var": "exercise_temporal_relation",
+        "op": "in",
+        "value": [
+          "during",
+          "immediately_after",
+          "within_24h"
+        ]
+      },
+      {
+        "var": "serum_sodium_mmol_l",
+        "op": "<",
+        "value": 135
+      }
+    ],
+    "action_raw": "Flag confirmed biochemical EAH and route to clinical management",
+    "vars": [
+      "exercise_temporal_relation",
+      "serum_sodium_mmol_l"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Serum sodium below 135 mmol/L during or within 24 hours after exercise meets the biochemical definition of exercise-associated hyponatremia and requires clinical management according to symptoms."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Interpret a serum sodium value below 135 mmol/L during or shortly after exercise within a clinical assessment pathway.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "during_or_within_24h_after_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Biochemical definition belongs within clinical assessment and management."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-028",
+    "name": "Qualify adult rapid-rehydration evidence for adolescents",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "user_type = adolescent_athlete AND phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true",
+    "conditions": [
+      {
+        "var": "user_type",
+        "op": "=",
+        "value": "adolescent_athlete"
+      },
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "recovery"
+      },
+      {
+        "var": "rapid_rehydration_needed",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "exercise_induced_dehydration",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Label the direct beverage-retention evidence as adult-derived and avoid unsupported adolescent-specific precision",
+    "vars": [
+      "user_type",
+      "phase",
+      "rapid_rehydration_needed",
+      "exercise_induced_dehydration"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "The direct rapid-rehydration beverage evidence was obtained in adults; apply it cautiously to adolescents and avoid unsupported precision."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "D_population_safeguard",
+    "general_statement": "State when direct rapid-rehydration evidence comes from adults and is being extrapolated to an adolescent.",
+    "applicability": {
+      "population": [
+        "adolescent_athletes"
+      ],
+      "exercise_context": [
+        "rapid_post_exercise_recovery"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applicability safeguard for extrapolating an adult direct trial to adolescents."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-029",
+    "name": "Avoid automatically assigning adult sweat rates to children",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "user_type = child_or_prepubescent AND adult_sweat_rate_assumed = true",
+    "conditions": [
+      {
+        "var": "user_type",
+        "op": "=",
+        "value": "child_or_prepubescent"
+      },
+      {
+        "var": "adult_sweat_rate_assumed",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Request individual measurement instead of applying the adult value",
+    "vars": [
+      "user_type",
+      "adult_sweat_rate_assumed"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Children generally have lower absolute sweating rates; measure the athlete under relevant conditions before calculating a drinking target."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "D_population_safeguard",
+    "general_statement": "Do not assign an adult sweat-rate value to a child without individual measurement.",
+    "applicability": {
+      "population": [
+        "children_or_prepubescent_athletes"
+      ],
+      "exercise_context": [
+        "sweat_rate_personalization"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Age-specific safeguard; use individual measurement rather than an adult value."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-030",
+    "name": "Escalate dehydration risk in hot conditions",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "environment = hot AND body_mass_loss_pct >= 2",
+    "conditions": [
+      {
+        "var": "environment",
+        "op": "=",
+        "value": "hot"
+      },
+      {
+        "var": "body_mass_loss_pct",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "action_raw": "Prioritize stopping or modifying exposure, cooling, rehydration assessment, and symptom screening",
+    "vars": [
+      "environment",
+      "body_mass_loss_pct"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Dehydration at or above 2% body mass in heat increases physiological strain; modify exposure and assess promptly for heat-illness symptoms."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Escalate assessment when meaningful dehydration occurs in heat, while recognizing that body-mass loss alone does not diagnose heat illness.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "hot"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Heat-specific escalation; body-mass loss alone does not diagnose exertional heat illness."
+    },
+    "general_evidence_source_ids": [
+      "BELVAL_2019",
+      "NUCCIO_2017"
+    ]
+  },
+  {
+    "rule_id": "HYE-031",
+    "name": "Calculate measured exercise-associated body-mass loss",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "pre_mass_kg and post_mass_kg are known numbers AND pre_mass_kg > 0",
+    "conditions": [
+      {
+        "var": "pre_mass_kg",
+        "op": ">",
+        "value": 0
+      },
+      {
+        "var": "post_mass_kg",
+        "op": "available_number",
+        "value": null
+      }
+    ],
+    "action_raw": "body_mass_loss_pct = max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)",
+    "vars": [
+      "pre_mass_kg",
+      "post_mass_kg"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "body_mass_loss_pct",
+        "expression": "max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)",
+        "unit": "%",
+        "dependencies": [
+          "pre_mass_kg",
+          "post_mass_kg"
+        ],
+        "effect": "INFO",
+        "message": "Calculate measured body-mass loss relative to pre-exercise body mass."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "as_specified_by_trigger"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+    },
+    "general_evidence_source_ids": [
+      "BARLEY_2020"
+    ]
+  },
+  {
+    "rule_id": "HYE-032",
+    "name": "Review measured body-mass loss at or above approximately two percent in context",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = during_exercise AND body_mass_loss_pct >= 2",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "during_exercise"
+      },
+      {
+        "var": "body_mass_loss_pct",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "action_raw": "Treat the value as a context-sensitive review flag rather than a universal diagnosis or guaranteed impairment threshold",
+    "vars": [
+      "phase",
+      "body_mass_loss_pct"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Measured body-mass loss has reached or exceeded approximately 2%. Reassess fluid replacement, environment, symptoms, exercise demands, measurement quality, and athlete goals while avoiding overdrinking; do not interpret this value alone as a diagnosis or guaranteed performance impairment."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "Treat approximately 2% measured body-mass loss as a context-sensitive review flag, not a universal diagnosis or guaranteed impairment threshold.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "during_exercise"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Monitoring flag whose interpretation varies with environment, protocol, symptoms, training status, goals, and measurement quality."
+    },
+    "general_evidence_source_ids": [
+      "GOULET_2013",
+      "NUCCIO_2017",
+      "KENEFICK_2018"
+    ]
+  },
+  {
+    "rule_id": "HYE-033",
+    "name": "Calculate an approximate rapid complete-rehydration starting volume from measured body-mass loss",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true AND body_mass_loss_kg > 0",
+    "conditions": [
+      {
+        "var": "phase",
+        "op": "=",
+        "value": "recovery"
+      },
+      {
+        "var": "rapid_rehydration_needed",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "exercise_induced_dehydration",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "body_mass_loss_kg",
+        "op": ">",
+        "value": 0
+      }
+    ],
+    "action_raw": "rapid_rehydration_fluid_l ≈ body_mass_loss_kg * 1.5; consume progressively with adequate electrolytes rather than as one large bolus",
+    "vars": [
+      "phase",
+      "rapid_rehydration_needed",
+      "exercise_induced_dehydration",
+      "body_mass_loss_kg"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "rapid_rehydration_fluid_l",
+        "expression": "body_mass_loss_kg * 1.5",
+        "unit": "L",
+        "dependencies": [
+          "body_mass_loss_kg"
+        ],
+        "effect": "INFO",
+        "message": "For rapid and complete recovery from measured exercise-induced dehydration, use approximately 1.5 L per kilogram of body mass lost as a starting volume, consumed over time with adequate electrolytes rather than as one large bolus."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "C_contextual_guidance",
+    "general_statement": "When rapid and complete recovery from measured exercise-induced dehydration is required, calculate a starting fluid volume from measured body-mass loss and consume it progressively with adequate electrolytes.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "rapid_post_exercise_recovery"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies when rapid and complete recovery is required and body-mass loss has been measured; the calculated volume is a starting target, not a universal bolus prescription."
+    },
+    "general_evidence_source_ids": [
+      "ACSM_2007",
+      "BELVAL_2019"
+    ]
+  },
+  {
+    "rule_id": "HYE-034",
+    "name": "Retrieve an ACSM Table 4 grid value or calculate an author-defined exploratory interpolation",
+    "type": "SOFT",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "literature_sweat_rate_estimate_requested = true AND table4_estimate_available = true",
+    "conditions": [
+      {
+        "var": "literature_sweat_rate_estimate_requested",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "table4_estimate_available",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Return an approximate ACSM grid value when inputs match the table; otherwise label bounded trilinear interpolation as author-defined and exploratory",
+    "vars": [
+      "literature_sweat_rate_estimate_requested",
+      "body_mass_kg",
+      "ambient_temperature_c",
+      "running_speed_kmh",
+      "table4_estimate_available"
+    ],
+    "actions": [
+      {
+        "kind": "formula",
+        "target": "table4_sweat_rate_l_h",
+        "expression": "exact ACSM Table 4 lookup or author-defined bounded trilinear interpolation",
+        "unit": "L/h",
+        "dependencies": [
+          "body_mass_kg",
+          "ambient_temperature_c",
+          "running_speed_kmh"
+        ],
+        "effect": "INFO",
+        "message": "An exact grid value is an approximate ACSM prediction. A between-grid result is an author-defined exploratory interpolation, not an ACSM-proposed or validated estimate. Preserve the method label, unknown individual variance, and priority of condition-matched personal measurement."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "B_measurement_and_calculation",
+    "general_statement": "When personal measurement is unavailable, an approximate ACSM Table 4 grid value can inform planning; any between-grid interpolation is an author-defined exploratory calculation.",
+    "applicability": {
+      "population": [
+        "physically_active_people_represented_by_the_source_table"
+      ],
+      "exercise_context": [
+        "running"
+      ],
+      "environment": [
+        "18_to_28_degrees_C_dry_bulb"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Bounded to 50-90 kg and running at 8.5-15 km/h. Exact grid values are approximate source predictions; between-grid trilinear interpolation is author-defined, exploratory, and unvalidated. Individual variance was not reported, so condition-matched personal measurement has priority."
+    },
+    "general_evidence_source_ids": [
+      "ACSM_2007"
+    ]
+  },
+  {
+    "rule_id": "HYE-035",
+    "name": "Withhold a numeric ACSM Table 4 estimate outside the published source domain",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "literature_sweat_rate_estimate_requested = true AND table4_estimate_status = outside_source_domain",
+    "conditions": [
+      {
+        "var": "literature_sweat_rate_estimate_requested",
+        "op": "=",
+        "value": true
+      },
+      {
+        "var": "table4_estimate_status",
+        "op": "=",
+        "value": "outside_source_domain"
+      }
+    ],
+    "action_raw": "Report the source boundaries and request a condition-relevant personal measurement",
+    "vars": [
+      "literature_sweat_rate_estimate_requested",
+      "body_mass_kg",
+      "ambient_temperature_c",
+      "running_speed_kmh",
+      "table4_estimate_status"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "The request is outside the ACSM Table 4 domain of 50-90 kg, 18-28 degrees C, and 8.5-15 km/h running. Use a condition-relevant personal sweat test instead of presenting a numeric extrapolation as evidence-derived."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "A literature-derived Table 4 estimate remains inside the source domain; inputs outside that domain require individual measurement rather than unmarked numeric extrapolation.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "running"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Prevents an out-of-domain number from being presented as an ACSM-derived estimate."
+    },
+    "general_evidence_source_ids": [
+      "ACSM_2007"
+    ]
+  },
+  {
+    "rule_id": "HYE-036",
+    "name": "Label assumption-adjusted sweat-rate values as exploratory scenarios",
+    "type": "HARD",
+    "theme": "Hydration and Electrolyte Rules",
+    "condition_raw": "assumption_scenario_only = true",
+    "conditions": [
+      {
+        "var": "assumption_scenario_only",
+        "op": "=",
+        "value": true
+      }
+    ],
+    "action_raw": "Keep the adjusted value separate from measured and literature-interpolated values",
+    "vars": [
+      "assumption_scenario_only",
+      "assumption_modifiers",
+      "scenario_sweat_rate_l_h"
+    ],
+    "actions": [
+      {
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "The multiplier-adjusted sweat rate is an assumption-based sensitivity scenario, not an empirically validated physiological estimate or an exact drinking target."
+      }
+    ],
+    "schema_version": "2.0",
+    "layer": "A_general_safety",
+    "general_statement": "Assumption-based multipliers support transparent sensitivity analysis and remain separate from measured or evidence-derived estimates.",
+    "applicability": {
+      "population": [
+        "physically_active_people"
+      ],
+      "exercise_context": [
+        "exploratory_sensitivity_analysis"
+      ],
+      "environment": [
+        "any"
+      ],
+      "exclusions": [
+        "medical_fluid_restriction_requires_clinician_guidance"
+      ],
+      "scope_note": "Applies only when named positive multipliers are explicitly supplied; modifier values are assumptions rather than validated physiological effects."
+    },
+    "general_evidence_source_ids": [
+      "ACSM_2007"
+    ]
+  }
+]

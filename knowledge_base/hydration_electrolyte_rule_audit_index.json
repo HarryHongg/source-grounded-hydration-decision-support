@@ -1,0 +1,2164 @@
+{
+  "schema_version": "2.0",
+  "scope": "Hydration and conservative electrolyte guidance for athlete decision support, with age-specific applicability safeguards",
+  "source_registry": {
+    "ACSM_2007": {
+      "citation": "Sawka MN, Burke LM, Eichner ER, et al. Exercise and Fluid Replacement. Med Sci Sports Exerc. 2007;39(2):377-390.",
+      "file": "sources/Exercise and fluid replacement.pdf",
+      "url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+      "source_type": "position stand",
+      "population": "physically active people and athletes; includes child-specific discussion"
+    },
+    "NATA_2017": {
+      "citation": "McDermott BP, Anderson SA, Armstrong LE, et al. National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. J Athl Train. 2017;52(9):877-895.",
+      "file": "sources/attr-article-p877.pdf",
+      "source_type": "position statement",
+      "population": "physically active people, including youth and adolescents"
+    },
+    "EAH_2015": {
+      "citation": "Hew-Butler T, Rosner MH, Fowkes-Godek S, et al. Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference, Carlsbad, California, 2015. Br J Sports Med. 2015;49(22):1432-1446. doi:10.1136/bjsports-2015-095004.",
+      "file": "sources/1432.full.pdf",
+      "source_type": "international consensus statement",
+      "population": "exercise participants, especially prolonged-event participants"
+    },
+    "NOAKES_2005": {
+      "citation": "Noakes TD, Sharwood K, Speedy D, et al. Three independent biological mechanisms cause exercise-associated hyponatremia. Proc Natl Acad Sci USA. 2005;102(51):18550-18555.",
+      "file": "sources/pnas-0509096102.pdf",
+      "source_type": "observational mechanistic study",
+      "population": "2,135 weighed endurance-event performances"
+    },
+    "BAKER_2016": {
+      "citation": "Baker LB. Sweat Testing Methodology in the Field: Challenges and Best Practices. Sports Science Exchange. 2016;29(161):1-6.",
+      "file": "sources/baker_sse_161.pdf",
+      "source_type": "methods review and professional guidance",
+      "population": "athletes"
+    },
+    "LY_2023": {
+      "citation": "Ly NQ, Hamstra-Wright KL, Horswill CA. Post-Exercise Rehydration in Athletes: Effects of Sodium and Carbohydrate in Commercial Hydration Beverages. Nutrients. 2023;15:4759.",
+      "file": "sources/nutrients-15-04759.pdf",
+      "source_type": "randomized double-blind clinical trial",
+      "population": "26 adult athletes"
+    },
+    "AND_ACSM_2016": {
+      "citation": "Thomas DT, Erdman KA, Burke LM. Nutrition and Athletic Performance. Med Sci Sports Exerc. 2016;48(3):543-568.",
+      "file": "sources/1730487489_Nutricao_Aplicada_Esporte.pdf",
+      "source_type": "joint position statement",
+      "population": "athletes"
+    },
+    "RING_2015": {
+      "citation": "Ring M, Lohmueller C, Rauh M, Eskofier BM. On Sweat Analysis for Quantitative Estimation of Dehydration during Physical Exercise. Proc IEEE EMBC. 2015:7011-7014.",
+      "file": "sources/On_sweat_analysis_for_quantitative_estimation_of_dehydration_during_physical_exercise.pdf",
+      "source_type": "controlled exercise measurement study",
+      "population": "10 healthy adult men"
+    },
+    "BELVAL_2019": {
+      "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+      "file": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+      "source_type": "multidisciplinary narrative review and practical framework",
+      "population": "athletes and physically active people across sports and environments"
+    },
+    "BARLEY_2020": {
+      "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+      "file": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+      "source_type": "hydration-assessment methods review",
+      "population": "athletes"
+    },
+    "KENEFICK_2018": {
+      "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+      "file": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+      "source_type": "critical review",
+      "population": "healthy exercising adults across varied exercise contexts"
+    },
+    "GOULET_2013": {
+      "citation": "Goulet EDB. Effect of exercise-induced dehydration on endurance performance: evaluating the impact of exercise protocols on outcomes using a meta-analytic procedure. Br J Sports Med. 2013;47(11):679-686.",
+      "file": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22763119/",
+      "source_type": "systematic review and meta-analysis",
+      "population": "healthy adult endurance-exercise participants"
+    },
+    "NUCCIO_2017": {
+      "citation": "Nuccio RP, Barnes KA, Carter JM, Baker LB. Fluid Balance in Team Sport Athletes and the Effect of Hypohydration on Cognitive, Technical, and Physical Performance. Sports Med. 2017;47:1951-1982.",
+      "file": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28508338/",
+      "source_type": "sports-specific review",
+      "population": "team-sport athletes"
+    }
+  },
+  "rule_index": [
+    {
+      "rule_id": "HYE-001",
+      "rule_name": "Pre-exercise fluid intake four hours before activity",
+      "layer": "C_contextual_guidance",
+      "general_statement": "Begin exercise with an appropriate hydration plan; weight-based pre-exercise volumes are starting guidance when measured body mass and timing are available.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "pre_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Operational starting guidance for generally healthy athletes; individual medical fluid restrictions take precedence."
+      },
+      "executable_trigger": "phase = pre_exercise AND hours_before_exercise >= 4 AND body_mass_kg is a known number",
+      "executable_action": "Recommend approximately 5-7 mL/kg fluid, consumed slowly; compute only when measured body mass is available",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 9; Hydration Before Exercise",
+          "evidence_summary": "Recommends slowly drinking approximately 5-7 mL/kg at least four hours before exercise.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-002",
+      "rule_name": "Additional pre-exercise fluid when hydration remains inadequate",
+      "layer": "C_contextual_guidance",
+      "general_statement": "When pre-exercise hydration still appears inadequate, additional fluid may be considered using measured body mass and the remaining time before exercise.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "pre_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Follow-up after the initial pre-exercise hydration step when urine remains absent or concentrated and measured body mass is available. The 1.5-2.5 h trigger is an author-defined operational window for the source wording 'about 2 h'."
+      },
+      "executable_trigger": "phase = pre_exercise AND initial_pre_exercise_hydration_completed = true AND 1.5 <= hours_before_exercise <= 2.5 [author-defined operational window for about 2 h] AND (urine_absent = true OR urine_concentrated = true) AND body_mass_kg is a known number",
+      "executable_action": "Recommend approximately 3-5 mL/kg additional fluid, consumed slowly, when measured body mass is available",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 9; Hydration Before Exercise",
+          "evidence_summary": "After the initial hydration step, adds slowly consumed fluid at approximately 3-5 mL/kg about two hours before exercise when urine remains absent or concentrated.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-003",
+      "rule_name": "Exact pre-exercise target requires measured body mass",
+      "layer": "A_general_safety",
+      "general_statement": "Exact weight-based fluid volumes require a measured body mass.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "phase = pre_exercise AND body_mass_kg is missing or uncertain",
+      "executable_action": "Do not calculate an exact mL target; request measured body mass",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 9; Hydration Before Exercise",
+          "evidence_summary": "The recommendation is expressed per kilogram, making measured body mass a required calculation input.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-004",
+      "rule_name": "Estimate whole-body sweat loss from mass balance",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Estimate whole-body sweat loss from measured mass balance rather than from an assumed population value.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "pre_mass_kg, post_mass_kg, fluid_intake_l, and urine_output_l are known numbers",
+      "executable_action": "whole_body_sweat_loss_l = pre_mass_kg - post_mass_kg + fluid_intake_l - urine_output_l; flag potential non-sweat mass-loss correction for exercise >2-3 h, high intensity, or dry conditions",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 2, 4-5; Equations and Practical Applications",
+          "evidence_summary": "Defines field whole-body sweat loss using pre/post body mass corrected for intake and outputs, and identifies respiratory water and substrate-oxidation corrections as particularly relevant for exercise longer than about 2-3 hours, high intensity, or dry conditions.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-005",
+      "rule_name": "Calculate whole-body sweat rate",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Calculate sweat rate from measured whole-body sweat loss and exercise duration.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "whole_body_sweat_loss_l is computed AND duration_h > 0",
+      "executable_action": "whole_body_sweat_rate_l_h = whole_body_sweat_loss_l / duration_h",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 2, 5; Equations and Practical Applications",
+          "evidence_summary": "Defines whole-body sweating rate as whole-body sweat loss divided by exercise duration.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-006",
+      "rule_name": "Sweat-rate calculation requires complete measured inputs",
+      "layer": "A_general_safety",
+      "general_statement": "Withhold an exact sweat-rate result until all required mass-balance measurements are available.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "sweat_rate_requested = true AND any required mass-balance input is missing or uncertain",
+      "executable_action": "Do not output an exact sweat rate; request the missing measurements",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 4-5; Table 3",
+          "evidence_summary": "Requires measurement of body mass, fluid intake, and relevant urine loss for a valid field estimate.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-007",
+      "rule_name": "Sweat tests are condition-specific",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Interpret a sweat test within the exercise, environment, clothing, equipment, and acclimatization conditions in which it was measured.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "sweat_testing"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies when a previous test is transferred to a different exercise or environmental condition."
+      },
+      "executable_trigger": "sweat_test_available = true AND target_conditions differ from test_conditions",
+      "executable_action": "Flag transfer uncertainty and recommend a test under relevant conditions",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 4-6; Tables 3-4 and Summary",
+          "evidence_summary": "States that test results apply to the specific exercise and environmental conditions used.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-008",
+      "rule_name": "Repeat sweat testing for personalization",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Use repeated condition-relevant sweat tests before treating a result as a stable personal value.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "personalized_sweat_testing"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies when a stable individualized estimate is requested."
+      },
+      "executable_trigger": "personalized_plan_requested = true AND sweat_test_count < 2",
+      "executable_action": "Treat a single test as provisional and repeat under relevant conditions",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 4-6; Tables 3-4 and Summary",
+          "evidence_summary": "Recommends multiple tests in conditions relevant to training and competition.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-010",
+      "rule_name": "Avoid body-mass gain during exercise except when correcting an unavoidable pre-exercise deficit",
+      "layer": "A_general_safety",
+      "general_statement": "Avoid fluid intake that produces net body-mass gain during exercise, except when a documented unavoidable pre-exercise fluid deficit is being corrected.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "phase = during_exercise AND body_mass_change_pct > 0 AND unavoidable_pre_exercise_fluid_deficit = false",
+      "executable_action": "Block advice that continues fluid loading; flag possible overdrinking",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-3, 6-7; Recommendations and EAH",
+          "evidence_summary": "Advises avoiding exercise body-mass gain, while identifying an unavoidable pre-exercise fluid deficit as an exception.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        },
+        {
+          "source_id": "NOAKES_2005",
+          "source_file": "sources/pnas-0509096102.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-5; Results and Discussion",
+          "evidence_summary": "Shows increasing EAH probability with exercise-associated weight gain.",
+          "source_type": "observational mechanistic study",
+          "source_population": "2,135 weighed endurance-event performances"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-011",
+      "rule_name": "Individualize drinking rate rather than applying one universal rate",
+      "layer": "A_general_safety",
+      "general_statement": "Individualize drinking strategy instead of applying one universal fluid rate.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "phase = during_exercise AND universal_fixed_rate_proposed = true",
+      "executable_action": "Reject the universal rate and use measured sweat loss, body size, task, and environment",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 2-4, 9-10; Sweat Losses and During Exercise",
+          "evidence_summary": "Documents wide sweat-rate variation and rejects a single rate for all athletes.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 3-5; Fluid Needs",
+          "evidence_summary": "Recommends individualized plans based on measured sweat rate and context.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-012",
+      "rule_name": "Bound planned intake by estimated total body fluid losses",
+      "layer": "A_general_safety",
+      "general_statement": "Balance prevention of excessive fluid loss against the risk of drinking beyond estimated total body fluid losses.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "phase = during_exercise AND fluid_intake_exceeds_total_body_fluid_losses = true",
+      "executable_action": "Warn that intake exceeds estimated total body fluid losses",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 9-10; Hydration During Exercise",
+          "evidence_summary": "Shows that intake producing net body-mass gain can increase hyponatremia risk.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 3-5, 8-11; Etiology and Prevention",
+          "evidence_summary": "Identifies drinking beyond total body fluid losses, including sweat, renal, and insensible losses, as the central modifiable cause of EAH.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-013",
+      "rule_name": "Require complete measurements for exact sodium-loss estimates",
+      "layer": "A_general_safety",
+      "general_statement": "Exact sodium-loss estimates require both whole-body sweat loss and a valid whole-body sweat-sodium measurement.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "exact_sodium_loss_requested = true AND (whole_body_sweat_loss_l or whole_body_sweat_sodium_mmol_l is missing or uncertain)",
+      "executable_action": "Do not estimate an exact sodium loss; request whole-body sweat loss and a valid whole-body sweat-sodium measurement",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1, 3-6",
+          "evidence_summary": "Requires measured whole-body sweat loss and a valid whole-body sweat-sodium concentration for an exact sodium-loss estimate.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        },
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 3-4; Sweat Composition",
+          "evidence_summary": "Reports broad sweat-sodium variation driven by individual and contextual factors.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-014",
+      "rule_name": "Calculate sweat sodium loss when measurements are available",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Calculate sodium loss only from compatible whole-body sweat-volume and sweat-sodium measurements.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "whole_body_sweat_loss_l and whole_body_sweat_sodium_mmol_l are known numbers",
+      "executable_action": "sweat_sodium_loss_mg = loss_l * concentration_mmol_l * 22.99",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF p. 5; Practical Applications",
+          "evidence_summary": "Provides the calculation from sweat volume and whole-body sodium concentration, including mmol-to-mg conversion.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-015",
+      "rule_name": "Local sweat sodium is not automatically a whole-body value",
+      "layer": "A_general_safety",
+      "general_statement": "Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "local_sweat_sodium_mmol_l is a known number AND validated_whole_body_conversion = false",
+      "executable_action": "Do not use the local value directly as whole-body concentration",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 3-5; Regional Collection and Table 4",
+          "evidence_summary": "Explains regional variation and the need for validated conversion from local to whole-body sodium concentration.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-016",
+      "rule_name": "Reject sweat tests with uncontrolled mass-balance inputs",
+      "layer": "A_general_safety",
+      "general_statement": "An exact field mass-balance estimate requires measured fluid intake and urine output, including explicit zeros when appropriate.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "sweat_test_setting = field AND (fluid_intake_l or urine_output_l is missing or uncertain)",
+      "executable_action": "Mark the test invalid for exact calculation",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF p. 5; Table 3",
+          "evidence_summary": "Marks uncontrolled fluid intake or urine output as invalidating exact field sweat-loss estimates.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-017",
+      "rule_name": "Treat sweat-sodium differences within expected test variability cautiously",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Interpret modest differences between repeat sweat tests in light of expected biological and methodological variability.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "repeat_sweat_sodium_change_pct <= 15 AND conditions_changed = false",
+      "executable_action": "Do not automatically change the replacement plan",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "BAKER_2016",
+          "source_file": "sources/baker_sse_161.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 5-6; Practical Significance and Summary",
+          "evidence_summary": "States that between-test differences may have practical significance when a change in conditions elicits sweating-rate changes greater than approximately 5% and sweat-sodium changes greater than approximately 15%.",
+          "source_type": "methods review and professional guidance",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-018",
+      "rule_name": "Consider carbohydrate-electrolyte beverages conditionally",
+      "layer": "C_contextual_guidance",
+      "general_statement": "Match beverage composition to exercise duration, environmental stress, sweat loss, energy needs, and tolerance.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "prolonged_or_high_demand_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Conditional option rather than a universal requirement for sports drinks."
+      },
+      "executable_trigger": "exercise_duration_min >= 60 AND (environment = hot OR sweat_loss = high OR carbohydrate_delivery_needed = true)",
+      "executable_action": "Consider a tolerated carbohydrate-electrolyte beverage; avoid presenting it as universally necessary",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 10; Hydration During Exercise",
+          "evidence_summary": "Describes conditional use of sodium, potassium, and carbohydrate in prolonged hot-weather activity.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "AND_ACSM_2016",
+          "source_file": "sources/1730487489_Nutricao_Aplicada_Esporte.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 14-15; Fluid and Electrolyte Guidance",
+          "evidence_summary": "Links beverage composition to exercise duration, intensity, environment, and performance needs.",
+          "source_type": "joint position statement",
+          "source_population": "athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-019",
+      "rule_name": "Water can be a suitable option for lower-demand sessions",
+      "layer": "C_contextual_guidance",
+      "general_statement": "Water is a practical primary option for many shorter, lower-demand sessions when major sweat and electrolyte losses are not expected.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "shorter_lower_demand_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies when intensity, environment, and expected sweat losses are all lower demand."
+      },
+      "executable_trigger": "exercise_duration_min < 60 AND intensity in [low, moderate] AND environment in [normal, cold, warm] AND sweat_loss_category in [low, moderate]",
+      "executable_action": "Allow water as the primary beverage while preserving individualized adjustment",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF p. 10; Fluid Replacement and Beverage Composition",
+          "evidence_summary": "States that physical activity lasting less than one hour generally requires no substance other than water, while longer, intense, or extreme-environment activity may benefit from carbohydrate or electrolytes.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        },
+        {
+          "source_id": "AND_ACSM_2016",
+          "source_file": "sources/1730487489_Nutricao_Aplicada_Esporte.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 14-15; Fluid and Electrolyte Guidance",
+          "evidence_summary": "Supports matching beverage composition to the demands of the session rather than requiring sports drink use in every case.",
+          "source_type": "joint position statement",
+          "source_population": "athletes"
+        },
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 10; Hydration During Exercise",
+          "evidence_summary": "Frames added carbohydrate and electrolytes as context dependent.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-020",
+      "rule_name": "Use sodium-containing food or beverages to support fluid retention",
+      "layer": "C_contextual_guidance",
+      "general_statement": "During recovery from meaningful sweat loss, sodium-containing food or fluid can support electrolyte replacement, thirst, and fluid retention.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "post_exercise_recovery"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "General recovery principle after meaningful sweat loss; exact sodium dosing requires individual measurement."
+      },
+      "executable_trigger": "phase = recovery AND meaningful_sweat_loss = true",
+      "executable_action": "Recommend sodium-containing meals, snacks, or beverages without inventing an exact dose",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 8-9; Diet and Pre-exercise Hydration",
+          "evidence_summary": "States that meals and sodium-containing foods or beverages support electrolyte replacement, thirst, and fluid retention.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 9-12; Recovery",
+          "evidence_summary": "Supports sodium-containing food and fluids as part of post-exercise recovery.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-021",
+      "rule_name": "Prefer tested sodium-carbohydrate beverages over water alone when rapid retention matters",
+      "layer": "C_contextual_guidance",
+      "general_statement": "When rapid rehydration is needed, consider tolerated sodium- and carbohydrate-containing recovery options while preserving context and evidence limits.",
+      "applicability": {
+        "population": [
+          "healthy_adult_athletes"
+        ],
+        "exercise_context": [
+          "rapid_post_exercise_recovery"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Direct comparative beverage-retention evidence is adult and formulation specific."
+      },
+      "executable_trigger": "phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true",
+      "executable_action": "Consider a suitable sodium-carbohydrate beverage within the tested context",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "LY_2023",
+          "source_file": "sources/nutrients-15-04759.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1, 7-10; Abstract, Results, Discussion",
+          "evidence_summary": "Found greater 3.5-hour fluid retention for the tested sodium-carbohydrate ORS and sports drink than for water after exercise-induced dehydration; food-plus-fluid was not tested.",
+          "source_type": "randomized double-blind clinical trial",
+          "source_population": "26 adult athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-022",
+      "rule_name": "Do not generalize one commercial-beverage trial into a universal optimum",
+      "layer": "A_general_safety",
+      "general_statement": "Do not generalize the result of one tested commercial formulation into a universal best beverage.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "commercial_beverage_evidence"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Prevents product-specific evidence from being generalized beyond the tested formulation and protocol."
+      },
+      "executable_trigger": "universal_optimal_beverage_claim = true",
+      "executable_action": "Block the universal claim and describe the tested context",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "LY_2023",
+          "source_file": "sources/nutrients-15-04759.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-2, 10-12; Design, Discussion, Limitations",
+          "evidence_summary": "Tests specific commercial formulations in adult men; commercial products prevented isolated comparisons of single functional ingredients and not all ingredients were compared.",
+          "source_type": "randomized double-blind clinical trial",
+          "source_population": "26 adult athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-023",
+      "rule_name": "Flag exercise-associated hyponatremia risk from overdrinking",
+      "layer": "A_general_safety",
+      "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+      },
+      "executable_trigger": "fluid_intake_exceeds_total_body_fluid_losses = true",
+      "executable_action": "Block advice to continue aggressive drinking and flag EAH risk; exercise duration >4 h is an additional risk factor, not a required trigger",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 3-5, 8-11; Etiology and Prevention",
+          "evidence_summary": "Identifies excessive hypotonic fluid intake relative to total body fluid losses as the primary preventable EAH driver without requiring prolonged exercise; duration over four hours is an additional risk factor.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        },
+        {
+          "source_id": "NOAKES_2005",
+          "source_file": "sources/pnas-0509096102.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-5",
+          "evidence_summary": "Associates exercise weight gain and excess fluid consumption with lower serum sodium.",
+          "source_type": "observational mechanistic study",
+          "source_population": "2,135 weighed endurance-event performances"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-024",
+      "rule_name": "Sodium intake does not make overdrinking safe",
+      "layer": "A_general_safety",
+      "general_statement": "Sodium consumption does not make overdrinking safe.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "fluid_intake_exceeds_total_body_fluid_losses = true AND sodium_consumed = true",
+      "executable_action": "Maintain the overdrinking warning",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 4-5, 8-11; Etiology and Prevention",
+          "evidence_summary": "Explains that sodium-containing fluids do not prevent EAH when intake remains excessive relative to losses.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-025",
+      "rule_name": "Escalate severe symptoms during or after exercise",
+      "layer": "A_general_safety",
+      "general_statement": "Severe neurologic or systemic symptoms during or after exercise require urgent clinical assessment.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "during_or_within_24h_after_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Safety escalation applies across athlete groups and does not require a completed dehydration calculation."
+      },
+      "executable_trigger": "(exercise_temporal_relation is during/immediately_after/within_24h OR phase = recovery) AND neurologic_or_severe_symptoms = true",
+      "executable_action": "Recommend urgent medical evaluation; avoid self-treatment dosing",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 5-9; Clinical Classification and Treatment",
+          "evidence_summary": "Lists neurologic and severe manifestations that require urgent clinical assessment and treatment.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 6-7; EAH",
+          "evidence_summary": "Describes potentially fatal neurologic and pulmonary consequences of symptomatic EAH.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-026",
+      "rule_name": "Do not diagnose EAH from symptoms alone",
+      "layer": "A_general_safety",
+      "general_statement": "Symptoms alone cannot confirm exercise-associated hyponatremia.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "EAH_suspected = true AND serum_sodium_mmol_l is missing",
+      "executable_action": "Label as suspected and require clinical assessment",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 2, 5-8; Definition and Differential Diagnosis",
+          "evidence_summary": "Defines EAH biochemically and emphasizes symptom overlap with other exercise illnesses.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-027",
+      "rule_name": "Recognize the diagnostic sodium threshold for EAH",
+      "layer": "A_general_safety",
+      "general_statement": "Interpret a serum sodium value below 135 mmol/L during or shortly after exercise within a clinical assessment pathway.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "during_or_within_24h_after_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Biochemical definition belongs within clinical assessment and management."
+      },
+      "executable_trigger": "exercise_temporal_relation is relevant AND serum_sodium_mmol_l < 135",
+      "executable_action": "Flag confirmed biochemical EAH and route to clinical management",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "EAH_2015",
+          "source_file": "sources/1432.full.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-2; Definition",
+          "evidence_summary": "Defines EAH as serum or plasma sodium below 135 mmol/L during or up to 24 hours after exercise.",
+          "source_type": "international consensus statement",
+          "source_population": "exercise participants, especially prolonged-event participants"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-028",
+      "rule_name": "Qualify adult rapid-rehydration evidence for adolescents",
+      "layer": "D_population_safeguard",
+      "general_statement": "State when direct rapid-rehydration evidence comes from adults and is being extrapolated to an adolescent.",
+      "applicability": {
+        "population": [
+          "adolescent_athletes"
+        ],
+        "exercise_context": [
+          "rapid_post_exercise_recovery"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applicability safeguard for extrapolating an adult direct trial to adolescents."
+      },
+      "executable_trigger": "user_type = adolescent_athlete AND phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true",
+      "executable_action": "Label the direct beverage-retention evidence as adult-derived and avoid unsupported adolescent-specific precision",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "LY_2023",
+          "source_file": "sources/nutrients-15-04759.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 2-4; Participants and Methods",
+          "evidence_summary": "The direct rapid-rehydration beverage-retention experiment recruited physically fit males aged 18-30 years, requiring transparent extrapolation for adolescents.",
+          "source_type": "randomized double-blind clinical trial",
+          "source_population": "26 adult athletes"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-029",
+      "rule_name": "Avoid automatically assigning adult sweat rates to children",
+      "layer": "D_population_safeguard",
+      "general_statement": "Do not assign an adult sweat-rate value to a child without individual measurement.",
+      "applicability": {
+        "population": [
+          "children_or_prepubescent_athletes"
+        ],
+        "exercise_context": [
+          "sweat_rate_personalization"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Age-specific safeguard; use individual measurement rather than an adult value."
+      },
+      "executable_trigger": "user_type = child_or_prepubescent AND adult_sweat_rate_assumed = true",
+      "executable_action": "Request individual measurement instead of applying the adult value",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF p. 8; Modifying Factors, Age",
+          "evidence_summary": "States specifically that prepubescent children have lower sweating rates than adults.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 13-16; Special Populations",
+          "evidence_summary": "States that whole-body sweat losses in children are lower than in adults and that children require different rehydration plans.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-030",
+      "rule_name": "Escalate dehydration risk in hot conditions",
+      "layer": "A_general_safety",
+      "general_statement": "Escalate assessment when meaningful dehydration occurs in heat, while recognizing that body-mass loss alone does not diagnose heat illness.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "hot"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Heat-specific escalation; body-mass loss alone does not diagnose exertional heat illness."
+      },
+      "executable_trigger": "environment = hot AND body_mass_loss_pct >= 2",
+      "executable_action": "Prioritize stopping or modifying exposure, cooling, rehydration assessment, and symptom screening",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "NUCCIO_2017",
+          "citation": "Nuccio RP, Barnes KA, Carter JM, Baker LB. Fluid Balance in Team Sport Athletes and the Effect of Hypohydration on Cognitive, Technical, and Physical Performance. Sports Med. 2017;47:1951-1982.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28508338/",
+          "source_type": "sports-specific review",
+          "source_population": "team-sport athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 5-7; Dehydration and Health",
+          "evidence_summary": "Links dehydration at approximately 2% body mass with increased physiological strain, especially in warm-hot environments.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-4; Recommendations",
+          "evidence_summary": "Emphasizes heat-risk mitigation and maintaining body-water balance.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-031",
+      "rule_name": "Calculate measured exercise-associated body-mass loss",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "as_specified_by_trigger"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+      },
+      "executable_trigger": "pre_mass_kg and post_mass_kg are known numbers AND pre_mass_kg > 0",
+      "executable_action": "body_mass_loss_pct = max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "BARLEY_2020",
+          "citation": "Barley OR, Chapman DW, Abbiss CR. Reviewing the current methods of assessing hydration in athletes. J Int Soc Sports Nutr. 2020;17:52.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33126891/",
+          "source_type": "hydration-assessment methods review",
+          "source_population": "athletes",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "RING_2015",
+          "source_file": "sources/On_sweat_analysis_for_quantitative_estimation_of_dehydration_during_physical_exercise.pdf",
+          "source_url": null,
+          "locator": "PDF p. 2; Methods, TBW Loss",
+          "evidence_summary": "Defines reference total-body-water loss from the difference between baseline and post-interval nude body mass under the controlled study assumptions.",
+          "source_type": "controlled exercise measurement study",
+          "source_population": "10 healthy adult men"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-3; Recommendations",
+          "evidence_summary": "Expresses exercise-associated hydration status relative to baseline body mass.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-032",
+      "rule_name": "Review measured body-mass loss at or above approximately two percent in context",
+      "layer": "C_contextual_guidance",
+      "general_statement": "Treat approximately 2% measured body-mass loss as a context-sensitive review flag, not a universal diagnosis or guaranteed impairment threshold.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "during_exercise"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Monitoring flag whose interpretation varies with environment, protocol, symptoms, training status, goals, and measurement quality."
+      },
+      "executable_trigger": "phase = during_exercise AND body_mass_loss_pct >= 2",
+      "executable_action": "Treat the value as a context-sensitive review flag rather than a universal diagnosis or guaranteed impairment threshold",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "GOULET_2013",
+          "citation": "Goulet EDB. Effect of exercise-induced dehydration on endurance performance: evaluating the impact of exercise protocols on outcomes using a meta-analytic procedure. Br J Sports Med. 2013;47(11):679-686.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/22763119/",
+          "source_type": "systematic review and meta-analysis",
+          "source_population": "healthy adult endurance-exercise participants",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "NUCCIO_2017",
+          "citation": "Nuccio RP, Barnes KA, Carter JM, Baker LB. Fluid Balance in Team Sport Athletes and the Effect of Hypohydration on Cognitive, Technical, and Physical Performance. Sports Med. 2017;47:1951-1982.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28508338/",
+          "source_type": "sports-specific review",
+          "source_population": "team-sport athletes",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "KENEFICK_2018",
+          "citation": "Kenefick RW. Drinking Strategies: Planned Drinking Versus Drinking to Thirst. Sports Med. 2018;48(Suppl 1):31-37.",
+          "source_file": null,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790864/",
+          "source_type": "critical review",
+          "source_population": "healthy exercising adults across varied exercise contexts",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "PDF pp. 2, 6; Summary and Evidence Statements",
+          "evidence_summary": "Sets prevention of excessive dehydration, commonly around 2% body-mass loss, as the during-exercise goal.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        },
+        {
+          "source_id": "NATA_2017",
+          "source_file": "sources/attr-article-p877.pdf",
+          "source_url": null,
+          "locator": "PDF pp. 1-3; Recommendations",
+          "evidence_summary": "Targets body-mass change close to baseline and no greater than about 2% loss for safety and performance.",
+          "source_type": "position statement",
+          "source_population": "physically active people, including youth and adolescents"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-033",
+      "rule_name": "Calculate an approximate rapid complete-rehydration starting volume from measured body-mass loss",
+      "layer": "C_contextual_guidance",
+      "general_statement": "When rapid and complete recovery from measured exercise-induced dehydration is required, calculate a starting fluid volume from measured body-mass loss and consume it progressively with adequate electrolytes.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "rapid_post_exercise_recovery"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies when rapid and complete recovery is required and body-mass loss has been measured; the calculated volume is a starting target, not a universal bolus prescription."
+      },
+      "executable_trigger": "phase = recovery AND rapid_rehydration_needed = true AND exercise_induced_dehydration = true AND body_mass_loss_kg > 0",
+      "executable_action": "rapid_rehydration_fluid_l ≈ body_mass_loss_kg * 1.5; consume progressively with adequate electrolytes rather than as one large bolus",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "citation": "Sawka MN, Burke LM, Eichner ER, et al. Exercise and Fluid Replacement. Med Sci Sports Exerc. 2007;39(2):377-390.",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion",
+          "supports": "general principle and scope calibration"
+        },
+        {
+          "source_id": "BELVAL_2019",
+          "citation": "Belval LN, Hosokawa Y, Casa DJ, et al. Practical Hydration Solutions for Sports. Nutrients. 2019;11(7):1550.",
+          "source_file": null,
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31324008/",
+          "source_type": "multidisciplinary narrative review and practical framework",
+          "source_population": "athletes and physically active people across sports and environments",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "Journal p. 386 (PDF p. 10); After Exercise recommendations",
+          "evidence_summary": "Recommends approximately 1.5 L of fluid per kilogram of measured body-mass loss when rapid and complete recovery from excessive dehydration is needed, with fluid consumed over time and adequate electrolytes to support retention.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-034",
+      "rule_name": "Retrieve an ACSM Table 4 grid value or calculate an author-defined exploratory interpolation",
+      "layer": "B_measurement_and_calculation",
+      "general_statement": "When personal measurement is unavailable, an approximate ACSM Table 4 grid value can inform planning; any between-grid interpolation is an author-defined exploratory calculation.",
+      "applicability": {
+        "population": [
+          "physically_active_people_represented_by_the_source_table"
+        ],
+        "exercise_context": [
+          "running"
+        ],
+        "environment": [
+          "18_to_28_degrees_C_dry_bulb"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Bounded to 50-90 kg and running at 8.5-15 km/h. Exact grid values are approximate source predictions; between-grid trilinear interpolation is author-defined, exploratory, and unvalidated. Individual variance was not reported, so condition-matched personal measurement has priority."
+      },
+      "executable_trigger": "literature_sweat_rate_estimate_requested = true AND table4_estimate_available = true",
+      "executable_action": "Return an approximate ACSM grid value when inputs match the table; otherwise label bounded trilinear interpolation as author-defined and exploratory",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "citation": "Sawka MN, Burke LM, Eichner ER, et al. Exercise and Fluid Replacement. Med Sci Sports Exerc. 2007;39(2):377-390.",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "Journal p. 384 (PDF p. 8); Table 4 and accompanying text",
+          "evidence_summary": "Provides 24 approximate predicted sweat rates for 50, 70, and 90 kg runners at 8.5, 10, 12.5, and 15 km/h under 18 and 28 degrees C dry-bulb conditions. ACSM does not propose trilinear interpolation; any between-grid interpolation is author-defined and exploratory.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Revise",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-035",
+      "rule_name": "Withhold a numeric ACSM Table 4 estimate outside the published source domain",
+      "layer": "A_general_safety",
+      "general_statement": "A literature-derived Table 4 estimate remains inside the source domain; inputs outside that domain require individual measurement rather than unmarked numeric extrapolation.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "running"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Prevents an out-of-domain number from being presented as an ACSM-derived estimate."
+      },
+      "executable_trigger": "literature_sweat_rate_estimate_requested = true AND table4_estimate_status = outside_source_domain",
+      "executable_action": "Report the source boundaries and request a condition-relevant personal measurement",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "citation": "Sawka MN, Burke LM, Eichner ER, et al. Exercise and Fluid Replacement. Med Sci Sports Exerc. 2007;39(2):377-390.",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "Journal pp. 384-385 (PDF pp. 8-9); Table 4 discussion",
+          "evidence_summary": "Bounds the predictions to the stated running conditions and notes that different activities, more extreme weather, and unique populations may have considerably different needs.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    },
+    {
+      "rule_id": "HYE-036",
+      "rule_name": "Label assumption-adjusted sweat-rate values as exploratory scenarios",
+      "layer": "A_general_safety",
+      "general_statement": "Assumption-based multipliers support transparent sensitivity analysis and remain separate from measured or evidence-derived estimates.",
+      "applicability": {
+        "population": [
+          "physically_active_people"
+        ],
+        "exercise_context": [
+          "exploratory_sensitivity_analysis"
+        ],
+        "environment": [
+          "any"
+        ],
+        "exclusions": [
+          "medical_fluid_restriction_requires_clinician_guidance"
+        ],
+        "scope_note": "Applies only when named positive multipliers are explicitly supplied; modifier values are assumptions rather than validated physiological effects."
+      },
+      "executable_trigger": "assumption_scenario_only = true",
+      "executable_action": "Keep the adjusted value separate from measured and literature-interpolated values",
+      "general_principle_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "citation": "Sawka MN, Burke LM, Eichner ER, et al. Exercise and Fluid Replacement. Med Sci Sports Exerc. 2007;39(2):377-390.",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion",
+          "supports": "general principle and scope calibration"
+        }
+      ],
+      "executable_rule_evidence_links": [
+        {
+          "source_id": "ACSM_2007",
+          "source_file": "sources/Exercise and fluid replacement.pdf",
+          "source_url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+          "locator": "Journal p. 384 (PDF p. 8); text preceding Table 4",
+          "evidence_summary": "Identifies clothing, equipment, genetic predisposition, heat acclimatization, and training status as influences while Table 4 supplies no numeric adjustment coefficients for them; user-supplied multipliers therefore remain explicit assumptions.",
+          "source_type": "position stand",
+          "source_population": "physically active people and athletes; includes child-specific discussion"
+        }
+      ],
+      "expert_review": {
+        "reviewer": "Reviewer-01",
+        "source_file": "editor_only/external_rule_review.xlsx",
+        "original_decision": "Accept",
+        "resolution": "Expert recommendation incorporated into the rule-base builder and regenerated artifacts on 2026-09-09."
+      },
+      "audit_status": "Original review decision and author-incorporated revisions; independent re-adjudication of the final revision is not established by the retained evidence."
+    }
+  ]
+}

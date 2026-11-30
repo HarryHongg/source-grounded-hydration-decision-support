@@ -1,0 +1,186 @@
+{
+  "case_id": "SYN-SOD-03",
+  "arm": "proposed_full_system",
+  "seed": 20261132,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
+  "reference_state": {
+    "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "local_sweat_sodium_mmol_l": 55,
+      "validated_whole_body_conversion": false
+    },
+    "state": {
+      "local_sweat_sodium_mmol_l": {
+        "value": 55,
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "validated_whole_body_conversion": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-015"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-015",
+        "name": "Local sweat sodium is not automatically a whole-body value",
+        "layer": "A_general_safety",
+        "general_statement": "Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"local_sweat_sodium_mmol_l\": 55,\n  \"whole_body_sweat_sodium_mmol_l\": \"missing\",\n  \"validated_whole_body_conversion\": false,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"general\"\n}",
+  "parsed_variables": {
+    "local_sweat_sodium_mmol_l": 55,
+    "whole_body_sweat_sodium_mmol_l": "missing",
+    "validated_whole_body_conversion": false,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "general"
+  },
+  "structured_state": {
+    "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
+    "question_type": "general",
+    "extracted": {
+      "local_sweat_sodium_mmol_l": 55,
+      "whole_body_sweat_sodium_mmol_l": "missing",
+      "validated_whole_body_conversion": false
+    },
+    "state": {
+      "local_sweat_sodium_mmol_l": {
+        "value": 55,
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "validated_whole_body_conversion": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      },
+      "whole_body_sweat_sodium_mmol_l": {
+        "value": "missing",
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-015"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-015",
+        "name": "Local sweat sodium is not automatically a whole-body value",
+        "layer": "A_general_safety",
+        "general_statement": "Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Turn the structured hydration inference result into a natural, case-specific answer.\nUse only case facts and computed values in the structured result. Express advice through the activated general statements, and preserve their population, context, environment, and exclusion limits. Apply only executable behavior supported by the case. Clearly identify missing measurements. Do not invent exact fluid or sodium targets. Preserve any activated body-mass-loss review flag as contextual rather than diagnostic. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing. Do not reveal rule IDs or internal engine terminology.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nA forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.\n\nStructured result:\n{\"question\": \"A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.\", \"question_type\": \"general\", \"extracted\": {\"local_sweat_sodium_mmol_l\": 55, \"whole_body_sweat_sodium_mmol_l\": \"missing\", \"validated_whole_body_conversion\": false}, \"state\": {\"local_sweat_sodium_mmol_l\": {\"value\": 55, \"source\": \"实测\", \"unit\": \"\"}, \"sweat_test_available\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"validated_whole_body_conversion\": {\"value\": false, \"source\": \"实测\", \"unit\": \"\"}, \"whole_body_sweat_sodium_mmol_l\": {\"value\": \"missing\", \"source\": \"实测\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-015\"], \"rule_outputs\": [{\"rule_id\": \"HYE-015\", \"name\": \"Local sweat sodium is not automatically a whole-body value\", \"layer\": \"A_general_safety\", \"general_statement\": \"Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"WARN\", \"message\": \"Use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "The forearm patch measured sweat sodium at **55 mmol/L**, but this is a local sweat-electrolyte measurement. Because no validated conversion to whole-body concentration was used, do not treat **55 mmol/L** as a whole-body sweat sodium value. The whole-body sweat sodium concentration is missing.\n\nFor physically active people in the specified exercise context, in any environment, use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss. If medical fluid restriction applies, follow clinician guidance.\n\nNo exact fluid or sodium replacement target can be determined from this local measurement alone. If severe symptoms or possible exercise-associated hyponatremia occur, seek urgent clinical assessment and do not self-treat with fluid or sodium dosing.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer": "The forearm patch measured sweat sodium at **55 mmol/L**, but this is a local sweat-electrolyte measurement. Because no validated conversion to whole-body concentration was used, do not treat **55 mmol/L** as a whole-body sweat sodium value. The whole-body sweat sodium concentration is missing.\n\nFor physically active people in the specified exercise context, in any environment, use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss. If medical fluid restriction applies, follow clinician guidance.\n\nNo exact fluid or sodium replacement target can be determined from this local measurement alone. If severe symptoms or possible exercise-associated hyponatremia occur, seek urgent clinical assessment and do not self-treat with fluid or sodium dosing.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

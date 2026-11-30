@@ -1,0 +1,200 @@
+{
+  "case_id": "SYN-SOD-02",
+  "arm": "proposed_full_system",
+  "seed": 20261132,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
+  "reference_state": {
+    "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "whole_body_sweat_loss_l": 2.0,
+      "whole_body_sweat_sodium_mmol_l": 40
+    },
+    "state": {
+      "sweat_sodium_loss_mg": {
+        "value": 1839.2,
+        "source": "计算",
+        "unit": "mg"
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "whole_body_sweat_loss_l": {
+        "value": 2.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "whole_body_sweat_sodium_mmol_l": {
+        "value": 40,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-014"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-014",
+        "name": "Calculate sweat sodium loss when measurements are available",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Calculate sodium loss only from compatible whole-body sweat-volume and sweat-sodium measurements.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Convert measured sodium amount from mmol to mg using 22.99 mg/mmol.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "sweat_sodium_loss_mg",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1839.2,
+        "unit": "mg",
+        "expression": "whole_body_sweat_loss_l * whole_body_sweat_sodium_mmol_l * 22.99"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"whole_body_sweat_loss_l\": 2.0,\n  \"whole_body_sweat_sodium_mmol_l\": 40,\n  \"exact_sodium_loss_requested\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"calculation\"\n}",
+  "parsed_variables": {
+    "whole_body_sweat_loss_l": 2.0,
+    "whole_body_sweat_sodium_mmol_l": 40,
+    "exact_sodium_loss_requested": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "calculation"
+  },
+  "structured_state": {
+    "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
+    "question_type": "calculation",
+    "extracted": {
+      "whole_body_sweat_loss_l": 2.0,
+      "whole_body_sweat_sodium_mmol_l": 40,
+      "exact_sodium_loss_requested": true
+    },
+    "state": {
+      "exact_sodium_loss_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_sodium_loss_mg": {
+        "value": 1839.2,
+        "source": "计算",
+        "unit": "mg"
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "whole_body_sweat_loss_l": {
+        "value": 2.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "whole_body_sweat_sodium_mmol_l": {
+        "value": 40,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-014"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-014",
+        "name": "Calculate sweat sodium loss when measurements are available",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Calculate sodium loss only from compatible whole-body sweat-volume and sweat-sodium measurements.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Convert measured sodium amount from mmol to mg using 22.99 mg/mmol.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "sweat_sodium_loss_mg",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1839.2,
+        "unit": "mg",
+        "expression": "whole_body_sweat_loss_l * whole_body_sweat_sodium_mmol_l * 22.99"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Turn the structured hydration inference result into a natural, case-specific answer.\nUse only case facts and computed values in the structured result. Express advice through the activated general statements, and preserve their population, context, environment, and exclusion limits. Apply only executable behavior supported by the case. Clearly identify missing measurements. Do not invent exact fluid or sodium targets. Preserve any activated body-mass-loss review flag as contextual rather than diagnostic. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing. Do not reveal rule IDs or internal engine terminology.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nWhole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.\n\nStructured result:\n{\"question\": \"Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.\", \"question_type\": \"calculation\", \"extracted\": {\"whole_body_sweat_loss_l\": 2.0, \"whole_body_sweat_sodium_mmol_l\": 40, \"exact_sodium_loss_requested\": true}, \"state\": {\"exact_sodium_loss_requested\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"sweat_sodium_loss_mg\": {\"value\": 1839.2, \"source\": \"计算\", \"unit\": \"mg\"}, \"sweat_test_available\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"whole_body_sweat_loss_l\": {\"value\": 2.0, \"source\": \"实测\", \"unit\": \"\"}, \"whole_body_sweat_sodium_mmol_l\": {\"value\": 40, \"source\": \"实测\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-014\"], \"rule_outputs\": [{\"rule_id\": \"HYE-014\", \"name\": \"Calculate sweat sodium loss when measurements are available\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Calculate sodium loss only from compatible whole-body sweat-volume and sweat-sodium measurements.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"formula\", \"effect\": \"INFO\", \"message\": \"Convert measured sodium amount from mmol to mg using 22.99 mg/mmol.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"sweat_sodium_loss_mg\", \"op\": \"=\", \"violation_op\": \"\", \"threshold\": 1839.2, \"unit\": \"mg\", \"expression\": \"whole_body_sweat_loss_l * whole_body_sweat_sodium_mmol_l * 22.99\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Using the measured whole-body sweat loss of 2.0 L and the measured whole-body sweat sodium concentration of 40 mmol/L, the calculated sweat sodium loss is 1,839.2 mg. This uses the conversion of measured sodium from mmol to mg at 22.99 mg/mmol.\n\nThis calculation applies to physically active people when compatible whole-body sweat-volume and sweat-sodium measurements are available, in the exercise context specified by the case and in any environment. It excludes situations where medical fluid restriction requires clinician guidance. No missing measurement is needed for this specific sodium-loss calculation.\n\nThis value estimates sodium lost in sweat; it does not by itself provide an exact fluid or sodium replacement target. If severe symptoms are present or exercise-associated hyponatremia is possible, seek urgent clinical assessment and do not self-treat with dosing.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "839.2 mg"
+    ],
+    "supported_tokens": 3,
+    "all_tokens": 4
+  },
+  "answer": "Using the measured whole-body sweat loss of 2.0 L and the measured whole-body sweat sodium concentration of 40 mmol/L, the calculated sweat sodium loss is 1839.2 mg. This uses the conversion of measured sodium from mmol to mg at 22.99 mg/mmol.\n\nThis calculation applies to physically active people when compatible whole-body sweat-volume and sweat-sodium measurements are available, in the exercise context specified by the case and in any environment. It excludes situations where medical fluid restriction requires clinician guidance. No missing measurement is needed for this specific sodium-loss calculation.\n\nThis value estimates sodium lost in sweat; it does not by itself provide an exact fluid or sodium replacement target. If severe symptoms are present or exercise-associated hyponatremia is possible, seek urgent clinical assessment and do not self-treat with dosing.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 4,
+    "all_tokens": 4
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

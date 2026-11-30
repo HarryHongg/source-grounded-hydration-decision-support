@@ -1,0 +1,33 @@
+{
+  "dataset": "SpectroPhon DBM Subject Data",
+  "source_doi": "10.17632/jt22782wjh.1",
+  "source_sha256": "479a34372203db550fa9d8b55c1ba7f0fe9dbaa88cb870072ea477db4a123ea3",
+  "repository_description_subjects": 240,
+  "workbook_subject_blocks": 200,
+  "analysis_unit": "one final observation per workbook subject block",
+  "eligible_records": 200,
+  "excluded_records": 0,
+  "exercise_duration_h": 1.5,
+  "reference_definition": "deposited total weight loss: initial mean mass minus final mean mass plus recorded water consumed",
+  "urine_output_handling": "set to 0 only to reproduce the deposited workbook equation because the workbook does not provide a separate urine-output field",
+  "absolute_tolerance_l_or_l_h": 0.001,
+  "sweat_loss_within_tolerance_n": 200,
+  "sweat_loss_within_tolerance_rate": 1.0,
+  "sweat_loss_rate_wilson_95_ci": [
+    0.981155,
+    1.0
+  ],
+  "sweat_loss_mae_l": 0.0001983331350000001,
+  "sweat_loss_max_abs_error_l": 0.000333333,
+  "sweat_rate_within_tolerance_n": 200,
+  "sweat_rate_within_tolerance_rate": 1.0,
+  "sweat_rate_wilson_95_ci": [
+    0.981155,
+    1.0
+  ],
+  "sweat_rate_mae_l_h": 0.0002399997600000002,
+  "sweat_rate_max_abs_error_l_h": 0.000444444,
+  "mass_balance_rule_activation_n": 200,
+  "sweat_rate_rule_activation_n": 200,
+  "interpretation_boundary": "external arithmetic-conformance evidence; not end-to-end natural-language, clinical-accuracy, device-validation, or outcome evidence"
+}

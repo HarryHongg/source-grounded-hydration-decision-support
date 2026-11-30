@@ -1,0 +1,177 @@
+{
+  "expected": 162,
+  "completed": 162,
+  "failed": 0,
+  "not_run": 0,
+  "model": "DeepSeek-V4.1-Flash",
+  "seeds": [
+    20261130,
+    20261131,
+    20261132
+  ],
+  "systems": {
+    "pure_llm": {
+      "conditions": 54,
+      "initial_pass": 28,
+      "final_pass": 54,
+      "initial_wilson95": [
+        0.3885170019812708,
+        0.6460602725338812
+      ],
+      "final_wilson95": [
+        0.9335864119091037,
+        1
+      ],
+      "per_run": [
+        {
+          "seed": 20261130,
+          "completed": 18,
+          "initial_pass": 10,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 8
+        },
+        {
+          "seed": 20261131,
+          "completed": 18,
+          "initial_pass": 10,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 8
+        },
+        {
+          "seed": 20261132,
+          "completed": 18,
+          "initial_pass": 8,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 10
+        }
+      ],
+      "final_seed_mean_t95": [
+        1.0,
+        1
+      ],
+      "rewrites": 26,
+      "numeric_free_final": 12,
+      "supported_tokens": 144,
+      "all_tokens": 144,
+      "answer_criteria_hits": 27,
+      "warning_criteria_hits": 35,
+      "warning_criteria_applicable": 39,
+      "initial_seed_mean_t95": [
+        0.359161010003286,
+        0.6778760270337509
+      ]
+    },
+    "prompted_llm": {
+      "conditions": 54,
+      "initial_pass": 33,
+      "final_pass": 54,
+      "initial_wilson95": [
+        0.47788298538207685,
+        0.7295806617088351
+      ],
+      "final_wilson95": [
+        0.9335864119091037,
+        1
+      ],
+      "per_run": [
+        {
+          "seed": 20261130,
+          "completed": 18,
+          "initial_pass": 11,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 7
+        },
+        {
+          "seed": 20261131,
+          "completed": 18,
+          "initial_pass": 12,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 6
+        },
+        {
+          "seed": 20261132,
+          "completed": 18,
+          "initial_pass": 10,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 8
+        }
+      ],
+      "final_seed_mean_t95": [
+        1.0,
+        1
+      ],
+      "rewrites": 21,
+      "numeric_free_final": 9,
+      "supported_tokens": 186,
+      "all_tokens": 186,
+      "answer_criteria_hits": 46,
+      "warning_criteria_hits": 39,
+      "warning_criteria_applicable": 39,
+      "initial_seed_mean_t95": [
+        0.473103460453125,
+        0.7491187617690973
+      ]
+    },
+    "proposed_full_system": {
+      "conditions": 54,
+      "initial_pass": 51,
+      "final_pass": 54,
+      "initial_wilson95": [
+        0.8489278568183386,
+        0.9809267315453091
+      ],
+      "final_wilson95": [
+        0.9335864119091037,
+        1
+      ],
+      "per_run": [
+        {
+          "seed": 20261130,
+          "completed": 18,
+          "initial_pass": 17,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 1
+        },
+        {
+          "seed": 20261131,
+          "completed": 18,
+          "initial_pass": 18,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 0
+        },
+        {
+          "seed": 20261132,
+          "completed": 18,
+          "initial_pass": 16,
+          "final_pass": 18,
+          "denominator": 18,
+          "rewrites": 2
+        }
+      ],
+      "final_seed_mean_t95": [
+        1.0,
+        1
+      ],
+      "rewrites": 3,
+      "numeric_free_final": 12,
+      "supported_tokens": 174,
+      "all_tokens": 174,
+      "answer_criteria_hits": 51,
+      "warning_criteria_hits": 38,
+      "warning_criteria_applicable": 39,
+      "initial_seed_mean_t95": [
+        0.806436793786458,
+        1
+      ]
+    }
+  },
+  "uncertainty": "Wilson intervals summarize condition counts; three runs share the same eighteen constructed cases. Seed-level t intervals describe variation across these three runs, conditional on this fixed case set. No population or clinical-accuracy inference."
+}

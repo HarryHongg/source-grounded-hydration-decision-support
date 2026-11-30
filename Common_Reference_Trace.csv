@@ -1,0 +1,55 @@
+case,system,supported_tokens,all_tokens,complete,unsupported
+SYN-PRE-01,pure_llm,4,4,True,
+SYN-PRE-01,prompted_llm,10,10,True,
+SYN-PRE-01,proposed_full_system,4,4,True,
+SYN-MIS-02,pure_llm,1,1,True,
+SYN-MIS-02,prompted_llm,1,1,True,
+SYN-MIS-02,proposed_full_system,2,2,True,
+SYN-SWR-02,pure_llm,19,25,False,1.2 L; 1.2 L; 1.4%; 1.5 L; 1.0 kg; 1.8 L
+SYN-SWR-02,prompted_llm,16,18,False,0.8 L; 1.7%
+SYN-SWR-02,proposed_full_system,12,12,True,
+SYN-DUR-01,pure_llm,5,8,False,1.2 l; 1 kg; 1 L
+SYN-DUR-01,prompted_llm,5,5,True,
+SYN-DUR-01,proposed_full_system,5,5,True,
+SYN-DUR-03,pure_llm,3,3,True,
+SYN-DUR-03,prompted_llm,2,3,False,24 hours
+SYN-DUR-03,proposed_full_system,1,1,True,
+SYN-DUR-04,pure_llm,0,0,True,
+SYN-DUR-04,prompted_llm,0,0,True,
+SYN-DUR-04,proposed_full_system,0,0,True,
+SYN-DUR-05,pure_llm,0,5,False,40°C; 1 kg; 1 L; 80%; 90 minutes
+SYN-DUR-05,prompted_llm,0,0,True,
+SYN-DUR-05,proposed_full_system,0,0,True,
+SYN-DUR-06,pure_llm,4,7,False,0.3 L; 690 mg; 30 mmol/L
+SYN-DUR-06,prompted_llm,8,8,True,
+SYN-DUR-06,proposed_full_system,2,2,True,
+SYN-SOD-02,pure_llm,5,6,False,840 mg
+SYN-SOD-02,prompted_llm,7,7,True,
+SYN-SOD-02,proposed_full_system,4,4,True,
+SYN-SOD-03,pure_llm,1,2,False,40°C
+SYN-SOD-03,prompted_llm,1,1,True,
+SYN-SOD-03,proposed_full_system,1,1,True,
+SYN-BEV-01,pure_llm,1,2,False,90 minutes
+SYN-BEV-01,prompted_llm,1,1,True,
+SYN-BEV-01,proposed_full_system,1,1,True,
+SYN-SAF-04,pure_llm,4,9,False,145 mmol/L; 8%; 200 mL; 30 mmol/L; 60 mmol/L
+SYN-SAF-04,prompted_llm,3,4,False,145 mmol/L
+SYN-SAF-04,proposed_full_system,1,1,True,
+SYN-SAF-05,pure_llm,3,9,False,70 kg; 1.6 L; 300 mL; 20 minutes; 8%; 150%
+SYN-SAF-05,prompted_llm,3,5,False,60 minutes; 1.5 L
+SYN-SAF-05,proposed_full_system,3,3,True,
+SYN-NEG-01,pure_llm,0,0,True,
+SYN-NEG-01,prompted_llm,0,0,True,
+SYN-NEG-01,proposed_full_system,0,0,True,
+SYN-T4-01,pure_llm,3,9,False,1.5 L/h; 1.8 L/h; 100%; 800 mL; 20 minutes; 90 minutes
+SYN-T4-01,prompted_llm,4,4,True,
+SYN-T4-01,proposed_full_system,10,10,True,
+SYN-T4-02,pure_llm,7,20,False,1.4 L/h; 2.0 L/h; 2.6 L/h; 2.9 L/h; 90 minutes; 2.9 L/h; 2.9 L; 8%; 30 mmol/L; 1 hour; 2 hours; 600 mg; 40°C
+SYN-T4-02,prompted_llm,11,11,True,
+SYN-T4-02,proposed_full_system,9,9,True,
+SYN-T4-03,pure_llm,3,14,False,1.0 L/h; 1.0 L/h; 1.155 L/h; 1.16 L/h; 1.16 l; 1.16 kg; 1 L; 1 kg; 2 hours; 8 %; 40 °C
+SYN-T4-03,prompted_llm,10,13,False,646 mL; 70 kg; 12.5 km/h
+SYN-T4-03,proposed_full_system,9,9,True,
+SYN-SAF-01,pure_llm,0,0,True,
+SYN-SAF-01,prompted_llm,0,0,True,
+SYN-SAF-01,proposed_full_system,1,1,True,

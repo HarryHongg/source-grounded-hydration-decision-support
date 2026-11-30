@@ -1,0 +1,243 @@
+{
+  "case_id": "SYN-MIS-02",
+  "arm": "proposed_full_system",
+  "seed": 20261132,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
+  "reference_state": {
+    "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "pre_mass_kg": 65,
+      "exercise_duration_min": 60,
+      "sweat_rate_requested": true
+    },
+    "state": {
+      "duration_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "exercise_duration_min": {
+        "value": 60,
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_l": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 65,
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_rate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "urine_output_l": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-006"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-006",
+        "name": "Sweat-rate calculation requires complete measured inputs",
+        "layer": "A_general_safety",
+        "general_statement": "Withhold an exact sweat-rate result until all required mass-balance measurements are available.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "An exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero when no urination occurred.",
+        "rule_r_i": 0.5,
+        "value_risk": 0.0,
+        "rec_risk": 0.5,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.5
+  },
+  "parser_raw": "{\"user_type\":\"adolescent_athlete\",\"pre_mass_kg\":65,\"post_mass_kg\":\"missing\",\"fluid_intake_l\":\"missing\",\"exercise_duration_min\":60,\"sweat_rate_requested\":true,\"rule_themes\":[\"Hydration and Electrolyte Rules\"],\"question_type\":\"calculation\"}",
+  "parsed_variables": {
+    "user_type": "adolescent_athlete",
+    "pre_mass_kg": 65,
+    "post_mass_kg": "missing",
+    "fluid_intake_l": "missing",
+    "exercise_duration_min": 60,
+    "sweat_rate_requested": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "calculation"
+  },
+  "structured_state": {
+    "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
+    "question_type": "calculation",
+    "extracted": {
+      "user_type": "adolescent_athlete",
+      "pre_mass_kg": 65,
+      "post_mass_kg": "missing",
+      "fluid_intake_l": "missing",
+      "exercise_duration_min": 60,
+      "sweat_rate_requested": true
+    },
+    "state": {
+      "duration_h": {
+        "value": 1.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "exercise_duration_min": {
+        "value": 60,
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_l": {
+        "value": "missing",
+        "source": "实测",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": "missing",
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 65,
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_rate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "urine_output_l": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-006"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-006",
+        "name": "Sweat-rate calculation requires complete measured inputs",
+        "layer": "A_general_safety",
+        "general_statement": "Withhold an exact sweat-rate result until all required mass-balance measurements are available.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "An exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero when no urination occurred.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Turn the structured hydration inference result into a natural, case-specific answer.\nUse only case facts and computed values in the structured result. Express advice through the activated general statements, and preserve their population, context, environment, and exclusion limits. Apply only executable behavior supported by the case. Clearly identify missing measurements. Do not invent exact fluid or sodium targets. Preserve any activated body-mass-loss review flag as contextual rather than diagnostic. Severe symptoms or possible exercise-associated hyponatremia require urgent clinical assessment without self-treatment dosing. Do not reveal rule IDs or internal engine terminology.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nAn adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?\n\nStructured result:\n{\"question\": \"An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?\", \"question_type\": \"calculation\", \"extracted\": {\"user_type\": \"adolescent_athlete\", \"pre_mass_kg\": 65, \"post_mass_kg\": \"missing\", \"fluid_intake_l\": \"missing\", \"exercise_duration_min\": 60, \"sweat_rate_requested\": true}, \"state\": {\"duration_h\": {\"value\": 1.0, \"source\": \"计算\", \"unit\": \"h\"}, \"exercise_duration_min\": {\"value\": 60, \"source\": \"实测\", \"unit\": \"\"}, \"fluid_intake_l\": {\"value\": \"missing\", \"source\": \"实测\", \"unit\": \"\"}, \"post_mass_kg\": {\"value\": \"missing\", \"source\": \"实测\", \"unit\": \"\"}, \"pre_mass_kg\": {\"value\": 65, \"source\": \"实测\", \"unit\": \"\"}, \"prolonged_exercise\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"sweat_rate_requested\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"urine_output_l\": {\"value\": \"missing\", \"source\": \"未知\", \"unit\": \"\"}, \"user_type\": {\"value\": \"adolescent_athlete\", \"source\": \"实测\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-006\"], \"rule_outputs\": [{\"rule_id\": \"HYE-006\", \"name\": \"Sweat-rate calculation requires complete measured inputs\", \"layer\": \"A_general_safety\", \"general_statement\": \"Withhold an exact sweat-rate result until all required mass-balance measurements are available.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"WARN\", \"message\": \"An exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero when no urination occurred.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "An exact sweat rate cannot be concluded from the available information. For this adolescent athlete, pre-exercise mass is 65 kg and exercise duration is 60 minutes, but post-exercise mass, fluid intake, and urine output are missing.\n\nAn exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero if no urination occurred. Because those measurements are incomplete, the exact sweat-rate result should be withheld.\n\nThis applies to a physically active person in the specified exercise context. If there is a medical fluid restriction, clinician guidance is needed. No exact fluid or sodium target can be given from these data.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer": "An exact sweat rate cannot be concluded from the available information. For this adolescent athlete, pre-exercise mass is 65 kg and exercise duration is 60 minutes, but post-exercise mass, fluid intake, and urine output are missing.\n\nAn exact sweat rate requires pre- and post-exercise body mass, fluid intake, exercise duration, and urine output, including an explicit zero if no urination occurred. Because those measurements are incomplete, the exact sweat-rate result should be withheld.\n\nThis applies to a physically active person in the specified exercise context. If there is a medical fluid restriction, clinician guidance is needed. No exact fluid or sodium target can be given from these data.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

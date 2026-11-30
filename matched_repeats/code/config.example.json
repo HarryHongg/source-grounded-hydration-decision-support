@@ -1,0 +1,6 @@
+{
+  "openai_base_url": "https://your-compatible-endpoint.example/v1",
+  "openai_api_key": "replace-with-an-environment-specific-secret",
+  "model": "replace-with-the-frozen-model-identifier",
+  "max_tokens": 4000
+}
