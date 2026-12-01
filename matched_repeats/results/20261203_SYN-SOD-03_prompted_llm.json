@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -82,18 +81,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
   "answer": "**Direct answer:** Do not use the forearm patch value of **55 mmol/L** as a whole-body sweat sodium concentration or as the basis for an exact sodium-replacement dose. It is a local/regional measurement, and the case explicitly states that **no validated conversion to whole-body concentration was used**. Therefore, treating it as whole-body sodium concentration would be unsupported.\n\n**What this means:**\n- You cannot calculate whole-body sodium loss from the 55 mmol/L patch value alone.\n- An exact sodium-loss estimate requires both a measured **whole-body sweat loss** and a valid **whole-body sweat sodium concentration**.\n- If either of those is missing or uncertain, withhold an exact sodium-loss estimate rather than converting the patch value.\n\n**Practical guidance:** Use the patch result only as local/context-specific information. For hydration planning, rely on measured body-mass change/sweat loss when available, individualize fluid intake, and avoid overdrinking. After meaningful sweat loss, sodium-containing food or fluid can support recovery, but the 55 mmol/L patch value does not justify an exact sodium dose. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "61b178271f5f4feaf79a282b28dadde7f88b13d60004cd30fb2c0733128854aa",
   "rule_ids_disclosed": false
 }

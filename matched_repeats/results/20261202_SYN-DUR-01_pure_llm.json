@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
   "reference_state": {
     "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
@@ -155,18 +154,22 @@
       "1 kg",
       "1 L"
     ],
-    "supported_tokens": 4,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 4
   },
-  "answer": "The measured body mass loss is **1.2 kg** (60.0 − 58.8 = 1.2 kg), which is **2.0% of initial body mass** (1.2 ÷ 60.0 × 100). During exercise in a warm environment, this is most consistent with **acute dehydration from sweat/water loss**, not fat loss.\n\nA **2% body-mass loss** is a commonly cited threshold at which endurance, thermoregulation, and cognitive performance may begin to decline. Because the player is **still exercising**, this should be treated as an ongoing fluid deficit and should prompt **fluid replacement and monitoring**. It does not by itself indicate a medical emergency.\n\nThe exact severity and electrolyte need cannot be determined from body mass alone; duration, intensity, fluid intake, urine losses, sweat sodium, and symptoms are not provided. For short sessions, water may be sufficient; for prolonged exercise, heavy sweating, or salty sweat, sodium-containing fluids may be appropriate. Avoid overdrinking. If severe symptoms such as confusion, collapse, severe cramps, or vomiting occur, stop exercise and seek medical care.",
+  "answer": "The measured decrease is **1.2 kg** (60.0 − 58.8 = 1.2 kg), which is **2.0% of initial body mass** (1.2 ÷ 60.0 × 100). During exercise in a warm environment, this is most consistent with **acute dehydration from sweat/water loss**. Because the player is **still exercising**, it represents an ongoing fluid deficit and should prompt **fluid replacement and monitoring**.\n\nA **2% body-mass loss** is a commonly cited threshold at which endurance, thermoregulation, and cognitive performance may begin to decline. It does **not** by itself indicate fat loss or a medical emergency. The exact severity and electrolyte need cannot be determined from body mass alone; duration, intensity, fluid intake, urine losses, sweat sodium, and symptoms are not provided. For short sessions, water may be sufficient; for prolonged exercise, heavy sweating, or salty sweat, sodium-containing fluids may be appropriate. Avoid overdrinking. If severe symptoms such as confusion, collapse, severe cramps, or vomiting occur, stop exercise and seek medical care.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": false,
+  "frozen_comparator_initial_sha256": "5da7e5fb25bfb64d7b35579752aa60cf0b7f063965e8248f36dbe72bf8b52260",
   "rule_ids_disclosed": false
 }

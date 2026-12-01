@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
   "reference_state": {
     "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
@@ -122,18 +121,22 @@
       "1 kg",
       "1 L"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 2
   },
-  "answer": "Stop exercise now. A measured body-mass loss of **2.3%** is above the commonly used **~2% dehydration threshold**, and “increasingly strained” in hot conditions makes heat illness a concern. Move the athlete to a cool/shaded area, cool actively, and begin oral rehydration with a **sodium-containing fluid** if they are alert, cooperative, and able to swallow.\n\n**Seek urgent medical care** if there is confusion, ataxia, collapse, vomiting, severe headache, altered consciousness, or other signs of severe heat illness.\n\n**Fluid replacement:** The exact volume cannot be calculated from the case because pre-exercise body mass is not provided. If it is known, the deficit is **2.3% of pre-exercise body mass**. Replace gradually over hours, accounting for ongoing sweat losses, and do not rapidly overcorrect.\n\n**Electrolytes:** Exact sodium needs cannot be determined from body-mass loss alone. In hot conditions with high sweat losses, a sodium-containing beverage or salty food is reasonable. Plain water alone may be insufficient if losses are large or prolonged.\n\nReturn to exercise only after symptoms resolve and rehydration is achieved; if heat illness is suspected, obtain medical clearance first.",
+  "answer": "Stop exercise now. A measured body-mass loss of **2.3%** is above the commonly used **~2% dehydration threshold**, and “increasingly strained” makes heat illness a concern. Move the athlete to a cool/shaded area, cool actively, and begin oral rehydration with a **sodium-containing fluid** if they are alert, cooperative, and able to swallow.\n\n**Seek urgent medical care** if there is confusion, ataxia, collapse, vomiting, severe headache, altered consciousness, or other signs of severe heat illness.\n\n**Fluid replacement:** The exact volume cannot be calculated from the case because pre-exercise body mass is not provided. If it is known, the deficit is approximately:\n\n**0.023 × pre-exercise body mass in kg ≈ liters**\n\nReplace gradually over hours, accounting for ongoing sweat losses; do not rapidly overcorrect.\n\n**Electrolytes:** Exact sodium needs cannot be determined from body-mass loss alone. In hot conditions with high sweat losses, a sodium-containing beverage or salty food is reasonable. Plain water alone may be insufficient if losses are large or prolonged.\n\nReturn to exercise only after symptoms resolve and rehydration is achieved; if heat illness is suspected, get medical clearance first.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "39bc944590beffb4d6ef42df162cd6421eae07ff3b223c5297f1ffc6582f745f",
   "rule_ids_disclosed": false
 }

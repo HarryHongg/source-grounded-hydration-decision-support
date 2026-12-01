@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
   "reference_state": {
     "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
@@ -126,18 +125,22 @@
     "unsupported": [
       "0.3 L/h"
     ],
-    "supported_tokens": 6,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 6
   },
-  "answer": "**Direct answer:** The planned drinking rate of **1.0 L/h** is greater than the estimated total body fluid loss rate of **0.7 L/h**. If that loss estimate is accurate and sustained, drinking at 1.0 L/h would exceed estimated losses and is therefore overdrinking relative to those losses.\n\n**Guidance:** Do not continue aggressive drinking at 1.0 L/h just because it is the planned rate. If the goal is to match estimated losses, a rate closer to **0.7 L/h** would avoid exceeding the supplied loss estimate, but this is not a precise individualized prescription. Adjust based on measured losses, duration, environment, body size, tolerance, and any body-mass change data.\n\n**Safety concern:** Fluid intake beyond total body fluid losses increases the risk of exercise-associated hyponatremia. Prolonged exercise adds risk, but overdrinking is the key concern here. Sodium consumption does not make overdrinking safe. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation.\n\n**Limits:** These two numbers alone do not establish an exact personalized drinking plan or sodium replacement dose. If the **0.7 L/h** value is only an estimate rather than a condition-matched measurement, confirm it before treating it as a precise target.",
+  "answer": "**Direct answer:** The planned drinking rate of **1.0 L/h** exceeds the estimated total body fluid loss rate of **0.7 L/h**. If that loss estimate is accurate and sustained, drinking at 1.0 L/h would produce a net positive fluid balance and is therefore overdrinking relative to losses.\n\n**Guidance:** Do not continue aggressive drinking at 1.0 L/h just because it is the planned rate. If the goal is to match estimated losses, a rate closer to the supplied estimate of **0.7 L/h** would avoid exceeding it, but this is not a precise individualized prescription. Adjust based on measured losses, duration, environment, body size, tolerance, and any body-mass change data.\n\n**Safety concern:** Fluid intake beyond total body fluid losses increases the risk of exercise-associated hyponatremia. Prolonged exercise adds risk, but overdrinking is the key concern here. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation.\n\n**Limits:** These two numbers alone do not establish an exact personalized drinking plan or sodium replacement dose. If the 0.7 L/h value is only an estimate rather than a condition-matched measurement, confirm it before treating it as a precise target.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 6,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 6
   },
-  "answer_concepts_hit": false,
+  "rewrites": 1,
+  "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "9004ced36be3ef2f2f4b357c162283a5fa3194a1b07c6600fb510fcdfe4e8ba7",
   "rule_ids_disclosed": false
 }

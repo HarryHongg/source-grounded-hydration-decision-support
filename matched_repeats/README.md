@@ -1,16 +1,13 @@
-# 全量重跑
+# Uniform-policy hydration comparison
 
-本轮采用相关性约束更明确的共享提示词，完整运行18题三系统三轮比较及20题解析基准。`prompt_policy.json`保存共享要求，`code/projects/hydration_paper/scripts/run_hydration_comparison.py`包含实际语言模板。规则与确定性计算沿用原版本。
+The deposited comparison contains 162 distinct records: 18 constructed cases, three methods and three requested seeds. All methods use DeepSeek-V4.1-Flash, top_p=1, parsing temperature 0, initial wording 0.1, rewrite temperature 0, a 16384-token allowance, the same common-reference checker and at most two wording rewrites.
 
-运行：
+`results/` preserves the study's initial and final outputs, prompts, references, validation flags and requested seeds. The proposed verbalizer receives the full readable rules together with provenance-aware deterministic state. `common_policy.py` and `numeric_audit.py` define shared numerical support, exact unit conversions and rate-unit parsing. `summary.json` and `condition_results.csv` report every condition. The separate twenty-case parser files remain included.
 
-```bash
-python run_matched_repeats.py --config /path/to/config.json --workers 6 --run
-python analyze_results.py
-python run_parser.py --config /path/to/config.json
-python evaluate_parser.py
+Regenerate outputs into a separate directory:
+
+```sh
+python run_matched_repeats.py --config /path/to/config.json --run --output reproduced_results
 ```
 
-`run_parser.py`读取本地`parser_cases.xlsx`；接口配置由`--config`提供。配置文件和凭据保留在实验目录之外。
-
-`results/`保存逐条件最终记录、逐阶段完成输出和请求错误记录，`parser_results/`保存20题解析。每个阶段保留首个在固定预算和预定重试次数内完成的输出。质量评分材料在专家评审目录中，预先固定第一轮，不按表现挑选。
+The API configuration contains `openai_base_url` and `openai_api_key`. It is supplied locally and is not deposited. Provider sampling can vary even when the same seed is requested. Run `python analyze_results.py` to recompute the deposited study summary.

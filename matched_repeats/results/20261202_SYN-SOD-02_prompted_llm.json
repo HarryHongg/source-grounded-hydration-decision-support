@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
   "reference_state": {
     "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
@@ -86,22 +85,24 @@
   "initial_answer": "Sodium loss = 2.0 L × 40 mmol/L = **80 mmol sodium**.\n\nConverted to sodium mass:  \n80 mmol × 22.99 mg/mmol = **1,839 mg sodium**, or about **1.84 g sodium**.\n\nSo the estimated whole-body sweat sodium loss is **80 mmol (80 mEq) sodium ≈ 1.84 g sodium**.",
   "initial_check": {
     "language": true,
-    "numeric": false,
-    "unsupported": [
-      "839 mg"
-    ],
-    "supported_tokens": 3,
-    "all_tokens": 4
+    "numeric": true,
+    "unsupported": [],
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
-  "answer": "Sodium loss = 2.0 L × 40 mmol/L = **80 mmol sodium**.\n\nThis is equivalent to about **1.84 g sodium** (or **80 mEq sodium**). This uses the provided measured whole-body sweat loss and measured whole-body sweat sodium concentration; it estimates sweat sodium loss, not a personalized replacement dose.",
+  "answer": "Sodium loss = 2.0 L × 40 mmol/L = **80 mmol sodium**.\n\nConverted to sodium mass:  \n80 mmol × 22.99 mg/mmol = **1,839 mg sodium**, or about **1.84 g sodium**.\n\nSo the estimated whole-body sweat sodium loss is **80 mmol (80 mEq) sodium ≈ 1.84 g sodium**.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
-  "answer_concepts_hit": false,
+  "rewrites": 0,
+  "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "85ea2054a8c585e23b8bd89b6498e54e64aac637e574b916260bafe90932d377",
   "rule_ids_disclosed": false
 }

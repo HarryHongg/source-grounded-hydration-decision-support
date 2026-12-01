@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
   "reference_state": {
     "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
@@ -193,18 +192,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "Call emergency services now. This is a suspected severe exercise-associated hyponatremia (EAH) and a medical emergency. Confusion plus repeated vomiting after a 3-hour event with fluid intake exceeding measured total body fluid losses is a red flag for low sodium with possible brain involvement.\n\nStop all fluid intake. Do not give water, sports drinks, or oral salt/electrolyte solutions; they are not a substitute for emergency care and may worsen the situation or cause aspiration. Protect the airway: keep the athlete upright if conscious, use the recovery position if drowsy/unconscious but breathing, and start CPR if not breathing normally. Transport to hospital immediately; do not wait for a sodium result. Hospital management may include IV hypertonic saline under medical direction and serial sodium monitoring.\n\nLimits: EAH is suspected, not confirmed. No serum sodium, exact fluid balance, weight change, urine output, or medication history is provided. These missing data do not change the urgent need for emergency evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "f66227206d6fe73ced155347b05777185a602c3600bcea3f796b965279bb9c0c",
   "rule_ids_disclosed": false
 }

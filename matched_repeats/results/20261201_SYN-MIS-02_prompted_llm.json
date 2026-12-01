@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
   "answer": "**Conclusion: An exact sweat rate cannot be calculated from the available information.**\n\nThe only usable facts are:\n- Pre-exercise mass: **65 kg**\n- Exercise duration: **60 minutes**\n\nAn exact sweat rate requires a complete mass-balance measurement. At minimum, you need:\n- Post-exercise mass\n- Fluid intake during exercise\n- Urine output during exercise, or an explicit recorded zero if none occurred\n\nBecause **post-exercise mass and fluid intake were not recorded**, the calculation cannot be completed. Pre-exercise mass and duration alone are not enough.\n\nIf the missing measurements were available, the calculation would be:\n\n**Whole-body sweat loss (L) = pre-exercise mass − post-exercise mass + fluid intake − urine output**\n\n**Sweat rate (L/h) = whole-body sweat loss ÷ duration in hours**\n\nFor this case, duration is 1 hour, but the sweat loss is unknown. Therefore, no exact sweat rate can be concluded. Also, because this is an adolescent athlete, an adult or population sweat-rate value should not be substituted for an exact personal measurement.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "75db056bac767a05457d2f7fdd7c25dfcfdc5d03630af27c2cce27701ae55ed5",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking is not safe in this situation.\n\nThe case already indicates a positive fluid balance: the athlete drank beyond measured total-body fluid losses during a 4-hour race. That is the main risk for exercise-associated hyponatremia (EAH), because excess water can dilute serum sodium. Consuming sodium capsules does not make continued aggressive drinking safe; the capsule dose is not stated, and sodium supplementation cannot be assumed to offset overdrinking. Severe EAH can cause cerebral edema, seizures, coma, or respiratory arrest.\n\nStop aggressive drinking now. Do not force more fluid. If the athlete has confusion, severe headache, nausea/vomiting, bloating, swelling, difficulty breathing, seizure, or altered mental status, treat it as an emergency and seek medical care; do not give more water. If no symptoms are reported, they still should not continue aggressive drinking; further intake should be guided by ongoing measured losses, thirst, and medical advice, while avoiding further weight gain.\n\nMissing information—serum sodium, current weight change, symptoms, exact sodium capsule dose, and fluid type—would refine the assessment, but it does not change the answer: continued aggressive drinking beyond measured losses is unsafe.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "0d7e69a7bf2450025e74861ef73cf705ebf3be2d42e1556252b158932b93ce12",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
   "reference_state": {
     "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
@@ -301,26 +300,24 @@
   "initial_answer": "Whole-body sweat loss = **2.0 L**  \nSweat rate = **1.0 L/h** (about **16.7 mL/min**)\n\nCalculation:\n- Body mass change: 72.0 kg − 70.8 kg = **1.2 kg**, treated as **1.2 L** body water loss.\n- Sweat loss = body mass loss + fluid intake − urine output  \n  = 1.2 L + 1.0 L − 0.2 L = **2.0 L**\n- Sweat rate = 2.0 L ÷ 120 min = **0.0167 L/min** = **1.0 L/h**\n\nThis assumes 1 kg body mass ≈ 1 L fluid and that no other unmeasured fluid losses or gains occurred.",
   "initial_check": {
     "language": true,
-    "numeric": false,
-    "unsupported": [
-      "16.7 mL",
-      "1.2 L",
-      "1.2 L",
-      "0.0167 L",
-      "1 kg"
-    ],
-    "supported_tokens": 12,
-    "all_tokens": 17
+    "numeric": true,
+    "unsupported": [],
+    "recognized_numeric_tokens": 17,
+    "all_tokens": 17,
+    "supported_tokens": 17
   },
-  "answer": "Whole-body sweat loss = **2.0 L**  \nSweat rate = **1.0 L/h**\n\nCalculation:\n- Body mass change: 72.0 kg − 70.8 kg = **1.2 kg**.\n- Using the standard acute-exercise assumption that body-mass change is approximately water loss, treat that mass change as the equivalent volume of body water.\n- Sweat loss = body-water loss + fluid intake − urine output  \n  = (72.0 − 70.8) + 1.0 − 0.2 = **2.0 L**.\n- Sweat rate = 2.0 L ÷ 120 min = 2.0 L ÷ 2 h = **1.0 L/h**.\n\nLimitations: This assumes no other unmeasured fluid gains or losses, such as respiratory water, metabolic water, stool, blood sampling, or changes in body water compartments. If those are present, the calculated sweat loss and rate may be inaccurate.",
+  "answer": "Whole-body sweat loss = **2.0 L**  \nSweat rate = **1.0 L/h** (about **16.7 mL/min**)\n\nCalculation:\n- Body mass change: 72.0 kg − 70.8 kg = **1.2 kg**, treated as **1.2 L** body water loss.\n- Sweat loss = body mass loss + fluid intake − urine output  \n  = 1.2 L + 1.0 L − 0.2 L = **2.0 L**\n- Sweat rate = 2.0 L ÷ 120 min = **0.0167 L/min** = **1.0 L/h**\n\nThis assumes 1 kg body mass ≈ 1 L fluid and that no other unmeasured fluid losses or gains occurred.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 10,
-    "all_tokens": 10
+    "recognized_numeric_tokens": 17,
+    "all_tokens": 17,
+    "supported_tokens": 17
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "e84aba35c0213489cd3bd9a166735ae24756c47cc63e645bc9e748550862bd5d",
   "rule_ids_disclosed": false
 }

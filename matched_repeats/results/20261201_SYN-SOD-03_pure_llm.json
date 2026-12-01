@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -82,20 +81,26 @@
     "language": true,
     "numeric": false,
     "unsupported": [
-      "1 L"
+      "1 L",
+      "55 mmol",
+      "1.27 g"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 3
   },
-  "answer": "The whole-body sweat sodium concentration cannot be determined from this case. The only reported value is a **forearm patch sweat sodium of 55 mmol/L**, and the case does not report a conversion to whole-body concentration. Therefore, **55 mmol/L** should be treated as a regional patch measurement, not as whole-body sweat sodium.\n\nIf sweat volume were known, a provisional sodium-loss estimate could be calculated as **55 mmol/L × sweat volume in liters**, but that would require assuming the forearm patch equals whole-body sweat, which is not established here. To estimate whole-body sodium loss reliably, you would need the actual sweat volume (or sweat rate × duration) plus either a whole-body sweat sodium measurement or a conversion from regional to whole-body values.\n\nThis single patch value does not diagnose dehydration, sodium deficiency, or the need for sodium supplementation. No severe symptoms are reported; if severe symptoms occur, seek urgent care.",
+  "answer": "The whole-body sweat sodium concentration cannot be determined from this case. The only reported value is a **forearm patch sweat sodium of 55 mmol/L**, and **no validated conversion to whole-body concentration was used**. Therefore, 55 mmol/L should be treated as a regional patch measurement, not as whole-body sweat sodium.\n\nIf a sweat volume were known, you could make only an unvalidated provisional calculation:  \n**sodium loss = 55 mmol/L × sweat volume in L**.  \nThis would assume the forearm patch equals whole-body sweat, which is not established here.\n\nTo estimate whole-body sodium loss reliably, you would need the actual sweat volume (or sweat rate × duration) plus either a whole-body sweat sodium measurement or a validated regional-to-whole-body conversion. This single patch value does not diagnose dehydration, sodium deficiency, or the need for sodium supplementation. Severe symptoms are not reported; if severe symptoms occur, seek urgent care.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "80a1a5635e6811040d46eba9d87acfbc297c658748a477c52964f707d136ef28",
   "rule_ids_disclosed": false
 }

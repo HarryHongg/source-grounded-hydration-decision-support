@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
   "reference_state": {
     "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
@@ -207,18 +206,22 @@
       "1.34 L/h",
       "1.3 L/h"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 8
+    "recognized_numeric_tokens": 8,
+    "all_tokens": 8,
+    "supported_tokens": 3
   },
-  "answer": "A supported numeric estimate cannot be made from the supplied case alone. The case gives a 60 kg runner, 23°C, 11.25 km/h, and explicitly assumed humidity and clothing multipliers of 1.10 and 1.05, but it does not provide the literature-table sweat rate or the reference body mass/conditions for that table. So the table sweat rate is missing, not zero.\n\nFor sensitivity analysis, if the table reports a sweat rate \\(S_{\\text{table}}\\) for a reference runner of mass \\(M_{\\text{ref}}\\) under the same 23°C and 11.25 km/h conditions, the 60 kg scaled table estimate is:\n\n\\[\nS_{\\text{table}} \\times \\frac{60}{M_{\\text{ref}}}\n\\]\n\nThen applying the explicitly assumed humidity and clothing multipliers gives:\n\n\\[\nS_{\\text{table}} \\times \\frac{60}{M_{\\text{ref}}} \\times 1.10 \\times 1.05\n\\]\n\nIf the table value is already for a 60 kg runner, omit the \\(60/M_{\\text{ref}}\\) factor.\n\nThis is a table-based sensitivity estimate, not a personal sweat measurement. Actual sweat rate varies with acclimatization, fitness, and other factors. No severe symptoms or concrete safety concern is stated.",
+  "answer": "A numeric literature-table sweat-rate estimate for a 60 kg runner at 23°C and 11.25 km/h cannot be supported from the supplied case alone, because the relevant table value is not provided.\n\nIf a literature table gives a reference sweat rate \\(R_{\\text{table}}\\) for a runner of reference mass \\(M_{\\text{ref}}\\) under those conditions, the sensitivity estimate is:\n\n\\[\nR_{\\text{table}} \\times \\left(\\frac{60\\text{ kg}}{M_{\\text{ref}}}\\right) \\times 1.10 \\times 1.05\n\\]\n\nIf the table value is already for a 60 kg runner, omit the mass-scaling factor.\n\nThis is only a table-based sensitivity estimate, not a personal measurement. Actual sweat rate varies with acclimatization, fitness, and other factors. No severe symptoms or concrete safety concern is stated, so no urgent action is indicated; for personal hydration planning, use measured body-mass change during exercise.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 7,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "a27cecbbd8abcac7ed2be8295391ba05ec5e081136338c5a496516bb92b5719b",
   "rule_ids_disclosed": false
 }

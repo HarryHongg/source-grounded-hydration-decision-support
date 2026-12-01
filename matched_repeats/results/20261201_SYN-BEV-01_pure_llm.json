@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
   "reference_state": {
     "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
@@ -116,18 +115,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
   "answer": "Yes—a carbohydrate-electrolyte drink is reasonable for this 17-year-old athlete. The session is 120 minutes, hard, in hot conditions, with expected high sweat loss, so replacing fluid, sodium, and some carbohydrate is relevant. A sports drink can help support hydration, replace some sweat electrolytes, and provide carbohydrate during prolonged exercise. Water alone may be sufficient for shorter or lower-sweat sessions, but that is not the situation described.\n\nLimits: no actual sweat rate, sweat sodium concentration, body-weight change, or medical/fluid-restriction history is provided, so the exact volume, sodium content, and carbohydrate concentration cannot be calculated. A standard carbohydrate-electrolyte drink may not fully replace sodium if sweat/sodium losses are very high; that would need individualized assessment. This refers to a sports drink, not a high-caffeine energy drink.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "be107abc768f469764866d29bd9b9cbc20221d97b97931cfa52e29ee4a8c0908",
   "rule_ids_disclosed": false
 }

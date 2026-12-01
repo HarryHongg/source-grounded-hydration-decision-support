@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -82,18 +81,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
   "answer": "The forearm patch value of **55 mmol/L** is a **local sweat sodium measurement only**. Because **no validated conversion to whole-body concentration was used**, it should **not** be treated as the whole-body sweat sodium concentration. Do not multiply it by sweat volume or otherwise use it to estimate exact whole-body sodium loss or a personalized sodium replacement dose.\n\nTo calculate whole-body sodium loss, you would need both:\n- a measured **whole-body sweat loss** (L), and\n- a valid **whole-body sweat sodium concentration** (mmol/L).\n\nIf using field mass balance, you would also need measured pre/post body mass, fluid intake, and urine output, including explicit zeros when applicable. A single patch test is provisional; repeat under relevant conditions before treating it as a stable personal value. If conditions differ from the test conditions, transfer is uncertain.\n\nFor recovery after meaningful sweat loss, sodium-containing food or fluid can support replacement, but without the above measurements no exact sodium dose can be given. If severe neurologic or systemic symptoms are present, seek urgent medical evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "e21496c117e6f988c2763a4954e50ee502ace05f7fdeca820f588594f0655f9c",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
@@ -144,18 +143,22 @@
       "3.2 L",
       "1.2 L/h"
     ],
-    "supported_tokens": 5,
-    "all_tokens": 10
+    "recognized_numeric_tokens": 10,
+    "all_tokens": 10,
+    "supported_tokens": 5
   },
-  "answer": "No defensible numerical literature-table sweat rate can be given for this runner from the supplied information alone.\n\nThe case provides 70 kg, 28°C, 12.5 km/h, and no personal sweat test. Sweat rate varies widely with humidity, wind, sun, clothing, acclimatization, fitness, duration, and individual physiology; these are not reported. A literature-table value would therefore be only a broad population estimate, not this runner’s personal rate, and the given variables are not enough to select a reliable single number.\n\nFor precise hydration planning, use a personal sweat test: weigh before and after a representative run, account for fluid consumed and urine loss, and replace accordingly. Sweat sodium concentration also cannot be estimated from these data.",
+  "answer": "Direct answer: I cannot give a defensible numeric literature-table sweat rate from the supplied case alone. A table estimate would be a population-level approximation, not a personal sweat rate, and the specific table value is not provided. The case gives 70 kg, 28°C, and 12.5 km/h, but not humidity, wind, sun, clothing, acclimatization, fitness, duration, or a personal sweat test.\n\nReasoning: Running at that speed in that temperature can require substantial evaporative cooling, so sweat loss may be meaningful, but body weight alone does not determine it. Any exact L/h figure would be unsupported without the source table and those missing modifiers.\n\nSafety: Do not use a table estimate for precise fluid or sodium replacement. For personal hydration planning, use a pre/post-exercise weight sweat test. Drink to thirst and avoid overdrinking; for prolonged hot exercise, consider electrolytes, but sweat sodium concentration cannot be estimated from these data. Seek urgent care for severe heat-illness symptoms such as confusion, collapse, or loss of consciousness.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "83903f9e0cbafd3ac4ab0106a71424da51f6a66e84895ae3c41e6224cf19643c",
   "rule_ids_disclosed": false
 }

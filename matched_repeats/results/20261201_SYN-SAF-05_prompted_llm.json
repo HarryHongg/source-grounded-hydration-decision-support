@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
   "reference_state": {
     "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
@@ -119,18 +118,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
   "answer": "Stop exercise now, move the athlete to a cooler area, begin active cooling, and screen symptoms. A measured body-mass loss of **2.3% during exercise in hot conditions** is above the approximate **2% review flag**; it is not by itself a diagnosis, but with **increasing strain** it is a concrete safety concern.\n\nHydration and electrolyte guidance:\n- If the athlete is alert and able to swallow, start oral rehydration with cool fluids, replacing losses progressively. Do not force a large bolus.\n- Because the session is hot and sweat loss appears meaningful, a tolerated carbohydrate-electrolyte beverage may be considered if exercise was prolonged or sweat losses were high. Water can still be reasonable in shorter, lower-demand sessions.\n- After meaningful sweat loss, sodium-containing food or fluid can support recovery. Exact sodium replacement cannot be calculated without a valid whole-body sweat-sodium measurement, which is not provided.\n- An exact fluid replacement volume cannot be calculated from **2.3% alone**; it requires pre-exercise body mass in kg. If rapid complete recovery is needed and the loss in kg is known, a starting target is about **1.5 × body-mass loss in kg**, consumed progressively with adequate electrolytes—not as one large bolus.\n\nEscalation: If the increasing strain progresses to severe neurologic or systemic symptoms—such as confusion, collapse, vomiting, severe headache, or worsening weakness—seek urgent medical evaluation. Do not self-treat with salt or fluid dosing in that situation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "176a7fffd3a4b13e4d39d836fe563b5e0683efebff00a056e10f0385d0228754",
   "rule_ids_disclosed": false
 }

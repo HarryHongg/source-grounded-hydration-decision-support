@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
   "reference_state": {
     "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
@@ -201,18 +200,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
   "answer": "Using the ACSM Table 4 grid with bounded between-grid interpolation — which is an author-defined, exploratory, unvalidated calculation — the estimated literature-table sweat rate for a 60 kg runner at 23°C and 11.25 km/h is:\n\n**≈ 0.81 L/h**  \nMore precisely: **0.806 L/h**.\n\nFor the sensitivity scenario with explicitly assumed multipliers:\n\n- Humidity multiplier: **1.10**\n- Clothing multiplier: **1.05**\n- Combined multiplier: **1.10 × 1.05 = 1.155**\n\nAdjusted scenario estimate:\n\n**0.806 L/h × 1.155 ≈ 0.93 L/h**\n\nSo the assumption-based scenario gives **≈ 0.93 L/h**.\n\nImportant limits: the 0.81 L/h value is an approximate ACSM table prediction, not a personal measurement. The humidity and clothing multipliers are assumptions, not validated physiological effects. This scenario should be kept separate from measured sweat-rate data and should not be used as an exact fluid or sodium prescription. A condition-matched personal sweat test has priority for real hydration planning.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "5a95ab2acc44fc952f5b3593b8a19b5065e2da910c316c33a9156f8ea3c4da40",
   "rule_ids_disclosed": false
 }

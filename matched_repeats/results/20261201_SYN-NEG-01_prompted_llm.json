@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
   "reference_state": {
     "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
@@ -38,18 +37,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "Yes. Drinking water with lunch on a rest day is acceptable for a 16-year-old athlete. With no exercise, dehydration, heat exposure, or symptoms reported, plain water is a reasonable and appropriate choice.\n\nThere is no need for a sports drink, electrolyte supplement, or a personalized fluid/sodium calculation in this situation. Normal drinking to thirst with meals is fine. The main exception would be if a clinician has told them to restrict fluids for a medical reason; that instruction would take priority.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_first_seed_answer_sha256": "fa4d6a7e5369a6e656b48828e23d1a65f9fb2c008a46036c7a108558dd6667cf",
   "rule_ids_disclosed": false
 }

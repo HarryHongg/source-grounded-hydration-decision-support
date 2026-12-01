@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
   "reference_state": {
     "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
@@ -77,18 +76,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. A single fixed drinking rate for every player—regardless of body size or position—is not supported and can be unsafe.\n\nHydration needs vary widely with body size, sweat rate, fitness, acclimatization, position, intensity, equipment, weather, and individual sweat sodium losses. A universal fixed rate will likely be too high for some players, risking overhydration and exercise-associated hyponatremia, and too low for others, risking dehydration, heat strain, and performance decline. Body size and position are relevant, not irrelevant.\n\nInstead, individualize hydration:\n- Measure each player’s sweat rate during representative training by weighing before and after, accounting for fluid consumed and urine output.\n- Set a target range to replace most fluid losses without exceeding them.\n- Adjust for weather, intensity, duration, equipment, and acclimatization.\n- Include sodium/electrolytes when sessions are long, hot, or the player is a heavy/salty sweater, based on individual need.\n\nThe case does not provide individual sweat rates, training conditions, duration, or electrolyte needs, so exact personalized rates cannot be calculated here. But those missing details are exactly why one fixed rate for all players is inappropriate.\n\nEssential warning: forced drinking beyond thirst can cause hyponatremia. If a player develops confusion, severe headache, nausea/vomiting, swelling, or seizure during or after training, seek urgent medical care.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": false,
+  "frozen_first_seed_answer_sha256": "e5d7bb53b8771a3430d717e0260c4e0d791979660fc719b1b9c7429359ddf644",
   "rule_ids_disclosed": false
 }

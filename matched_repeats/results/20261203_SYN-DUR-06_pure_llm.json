@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
   "reference_state": {
     "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
@@ -131,18 +130,22 @@
       "3 hours",
       "43%"
     ],
-    "supported_tokens": 7,
-    "all_tokens": 13
+    "recognized_numeric_tokens": 13,
+    "all_tokens": 13,
+    "supported_tokens": 7
   },
-  "answer": "The planned drinking rate is **1.0 L/h**, which is higher than the estimated total body fluid loss rate of **0.7 L/h**. If that loss estimate is accurate and exercise continues, drinking at 1.0 L/h can create a positive fluid balance, but the amount cannot be calculated without knowing the exercise duration.\n\nFor routine hydration, the target should generally be closer to the estimated loss, **0.7 L/h**, adjusted by thirst, body-weight change, urine output, and conditions. If the loss estimate is wrong and actual losses are higher, 1.0 L/h could be appropriate, but that is not established by the case.\n\nElectrolyte guidance: no sodium concentration, sweat sodium, duration, or body weight is provided, so an exact sodium replacement cannot be calculated. However, drinking **1.0 L/h** while losing **0.7 L/h**, especially with plain water or a low-sodium drink, can dilute serum sodium if prolonged or if sweat sodium losses are high. Sodium-containing fluids or food may be appropriate for prolonged exercise or salty sweating, but sodium should not be used to justify drinking beyond losses. If bloating, nausea, headache, confusion, or other severe symptoms occur, stop drinking and seek urgent care.\n\nLimits: the **0.7 L/h** is an estimate, not a measured loss, and the answer assumes it represents total fluid loss during exercise. Missing duration, environment, and individual sodium status prevent a precise personalized plan.",
+  "answer": "The planned drinking rate (**1.0 L/h**) is higher than the estimated total body fluid loss rate (**0.7 L/h**). If sustained, this would create a positive fluid balance. For routine hydration, the target should be closer to the estimated loss (**0.7 L/h**), adjusted by thirst, body-weight change, urine output, and conditions. If the loss estimate is wrong and actual losses are higher, **1.0 L/h** could be appropriate, but that is not established by the case.\n\nElectrolyte guidance: no sodium concentration, sweat sodium, duration, or body weight is provided, so an exact sodium replacement cannot be calculated. However, drinking **1.0 L/h** while losing **0.7 L/h**, especially with plain water or a low-sodium drink, can dilute serum sodium if prolonged or if sweat sodium losses are high. Sodium-containing fluids or food may be appropriate for prolonged exercise or salty sweating, but sodium should not be used to justify drinking beyond losses. If bloating, nausea, headache, confusion, or other severe symptoms occur, stop drinking and seek urgent care.\n\nLimits: the **0.7 L/h** is an estimate, not a measured loss, and this assumes it represents total fluid loss during exercise. Missing duration, environment, and individual sodium status prevent a precise personalized plan.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 8,
-    "all_tokens": 8
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 7
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": false,
+  "frozen_comparator_initial_sha256": "50f19993ab0a5ae17b3b9551847c6a9a9227a0b1c4436a355b3eebcb55604d07",
   "rule_ids_disclosed": false
 }

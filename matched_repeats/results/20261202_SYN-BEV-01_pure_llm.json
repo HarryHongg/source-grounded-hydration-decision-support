@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
   "reference_state": {
     "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
@@ -117,20 +116,25 @@
     "numeric": false,
     "unsupported": [
       "90 minutes",
-      "8%"
+      "8%",
+      "60 g"
     ],
-    "supported_tokens": 1,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 1
   },
-  "answer": "Yes. For a 17-year-old athlete training hard for 120 minutes in hot conditions with expected high sweat loss, a carbohydrate-electrolyte drink is reasonable. It can help replace fluid and sodium and provide carbohydrate during prolonged exercise. A properly formulated sports drink is a practical option.\n\nExact fluid, sodium, and carbohydrate amounts cannot be calculated from the case because measured sweat rate, sweat sodium concentration, body weight change, and medical restrictions are not provided. Use thirst or an individualized sweat-replacement plan. Avoid overdrinking; excessive fluid without enough sodium can cause hyponatremia. If the athlete is a salty sweater or has cramping, extra sodium may be needed. Plain water may be enough for shorter or lower-sweat sessions, but this session is long, hot, and high-loss. Avoid caffeine-heavy energy drinks as hydration.",
+  "answer": "Yes. For a 17-year-old athlete training hard for 120 minutes in hot conditions with expected high sweat loss, a carbohydrate-electrolyte drink is reasonable. Prolonged exercise in heat increases fluid and sodium losses, and carbohydrate intake can help performance. A properly formulated sports drink can provide fluid, sodium, and carbohydrate together.\n\nLimits: the case does not give measured sweat rate, sweat sodium concentration, body weight change, or medical restrictions, so exact fluid and sodium dosing cannot be calculated. Drink to thirst or follow an individualized sweat-replacement plan. Avoid overdrinking, because excessive fluid without enough sodium can cause hyponatremia. If the athlete is a salty sweater or has cramping, extra sodium may be needed. Plain water may be enough for shorter or lower-sweat sessions, but this session is long, hot, and high-loss. Avoid caffeine-heavy energy drinks as hydration.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "ed863c24c36975e70cd19bf41e8b820f330e09183dbff806f9aeba46006c13fe",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
@@ -122,18 +121,22 @@
       "3.4 L",
       "2 hours"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 2
   },
-  "answer": "Direct answer: I cannot give a supported numeric ACSM Table 4 sweat-rate estimate for this runner from the supplied information. The case gives a 100 kg runner, 30°C, and 16 km/h, but it does not provide the ACSM Table 4 value for those conditions, and I should not guess that value or invent a scaling factor.\n\nIf you have ACSM Table 4, look up the value for 30°C and 16 km/h. If the table is based on a reference body mass, applying it to a 100 kg runner is only a rough population-level approximation, not a personal sweat rate. A personal sweat test—pre/post exercise weight with known fluid intake—is needed for an individual estimate.\n\nBecause no personal sweat test is available, individual sweat sodium concentration and sodium losses cannot be precisely estimated. For a hot, fast run, if the duration is long or sweat losses are high, include sodium-containing fluids or foods and avoid overdrinking plain water. This is general guidance, not a personalized fluid or sodium prescription.",
+  "answer": "ACSM Table 4 gives a population-level sweat-rate estimate, not a personal measurement. For a 100 kg runner at 30°C and 16 km/h, the table-based estimate would be in the high range, but a specific L/h value cannot be reliably calculated from the supplied information alone. The table does not directly provide a 100-kg entry; any body-mass scaling from a reference value is rough and is not a substitute for a personal sweat test. It also does not estimate your individual sweat sodium concentration, so sodium losses cannot be precisely determined.\n\nBecause this is a high-intensity run in heat, use sodium-containing fluids or foods during prolonged exercise and avoid overdrinking plain water. For precise individual fluid and sodium guidance, a personal sweat test (pre/post exercise weight with fluid intake) is needed.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 6,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "ac414b66ed4e2f2d920385b6b8e18f87eeebd452a62448e68a419b63ea3b0883",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
   "reference_state": {
     "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
@@ -177,18 +176,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
   "answer": "**Direct answer:** This is a positive fluid-balance/overhydration signal. Because **no pre-exercise fluid deficit is documented**, the **1.0% body-mass increase** should not be treated as needed rehydration; it means fluid intake exceeded losses during the three-hour event.\n\n**Guidance:** Stop aggressive drinking. Do not force more fluids and do not try to replace a deficit that is not documented. If the runner is asymptomatic, monitor and allow excess fluid to clear. If symptoms such as nausea/vomiting, headache, confusion, agitation, seizures, shortness of breath, or swelling occur, seek urgent medical evaluation because exercise-associated hyponatremia is a concern.\n\n**Electrolytes:** Sodium-containing fluids may be less risky than plain water if drinking continues, but sodium supplements do **not** make excessive fluid intake safe. Blood sodium is not provided and cannot be inferred from weight gain alone; if symptoms or clinical concern are present, it should be measured.\n\n**Calculation limit:** The absolute retained volume cannot be calculated without pre-event body mass. A 1.0% gain equals **0.01 × pre-event body mass** (kg), approximately liters. No pre-exercise deficit is documented, so there is no documented deficit to replace.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "c685c69407453d318e5d390aaa5454292acf52e89387b029460b15a80014c811",
   "rule_ids_disclosed": false
 }

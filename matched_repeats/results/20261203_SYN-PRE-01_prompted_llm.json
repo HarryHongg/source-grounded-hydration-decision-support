@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
   "reference_state": {
     "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
@@ -112,18 +111,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "For a 52 kg soccer player with a match in 4 hours, a reasonable pre-exercise starting fluid range is **about 260–365 mL total** (roughly **9–12 fl oz**), based on **5–7 mL/kg**.\n\nDrink this **slowly over the next few hours**, not as one large bolus. This is general starting guidance, not an exact personalized prescription. Adjust based on thirst, urine color, heat, and individual sweat losses. Plain water is usually fine before exercise unless the match is expected to be long, hot, or very high-sweat. Avoid forcing fluids beyond thirst or drinking excessively.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "6966d25472800efef2f2e53164100ff9889298c64aa8e7d2d2bbca9e30088d49",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
   "reference_state": {
     "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
@@ -151,18 +150,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
   "answer": "The measured change is a net body-mass loss of **1.2 kg**, which is **2.0%** of the starting body mass:\n\n\\[\n(60.0 - 58.8) / 60.0 \\times 100 = 2.0\\%\n\\]\n\nDuring exercise in a warm environment, this reaches the **~2% body-mass-loss review threshold**. It should be interpreted as a meaningful loss consistent with sweat/water loss, but **not** as a diagnosis of dehydration severity, heat illness, or hyponatremia by itself. The 2% value is a context-sensitive flag, not a universal impairment threshold.\n\nBecause the player is still exercising in the heat, prioritize stopping or modifying heat exposure, cooling, rehydration assessment, and symptom screening. If severe neurologic or systemic symptoms are present, urgent medical evaluation is needed.\n\nExact whole-body sweat loss or sweat rate cannot be calculated from these data alone; fluid intake, urine output, and exercise duration are not reported. If fluid was consumed, actual sweat loss would be greater than the 1.2 kg net loss.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "8ce469cd2574f5d687719c3d31088c424be87ad9c2788ea14437e1155be01398",
   "rule_ids_disclosed": false
 }

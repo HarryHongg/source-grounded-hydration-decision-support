@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
   "reference_state": {
     "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
@@ -201,18 +200,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 10,
-    "all_tokens": 10
+    "recognized_numeric_tokens": 10,
+    "all_tokens": 10,
+    "supported_tokens": 10
   },
   "answer": "For sensitivity analysis only, the ACSM Table 4-based estimate for a 60 kg runner at 23°C and 11.25 km/h is approximately **0.81 L/h**.\n\nThis is an **author-defined exploratory trilinear interpolation** between ACSM Table 4 grid values, not an exact table value or a measured personal sweat rate. The inputs are within the table’s stated bounds: 50–90 kg, 18–28°C, and 8.5–15 km/h running.\n\nUsing the explicitly assumed multipliers:\n\n- Humidity multiplier: **1.10**\n- Clothing multiplier: **1.05**\n\nAdjusted scenario estimate:\n\n**0.80625 L/h × 1.10 × 1.05 ≈ 0.93 L/h**\n\nSo the assumption-based sensitivity scenario gives about **0.93 L/h**.\n\nKeep this adjusted value separate from the literature-table estimate. The multipliers are assumptions, not validated physiological effects. ACSM Table 4 values are approximate predicted sweat rates, individual variance was not reported, and a condition-matched personal measurement has priority. An exact personal sweat rate would require measured pre/post body mass, fluid intake, urine output, and exercise duration.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 10,
-    "all_tokens": 10
+    "recognized_numeric_tokens": 10,
+    "all_tokens": 10,
+    "supported_tokens": 10
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "9aab563c5d3a842a0d657500f3432efac46a2490db0312f0019b6635a718905a",
   "rule_ids_disclosed": false
 }

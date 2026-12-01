@@ -5,6 +5,14 @@
     20261202,
     20261203
   ],
+  "arms": [
+    "pure_llm",
+    "prompted_llm",
+    "proposed_full_system"
+  ],
+  "runs": 3,
+  "cases": 18,
+  "expected_conditions": 162,
   "top_p": 1,
   "parser_temperature": 0,
   "initial_wording_temperature": 0.1,
@@ -12,23 +20,10 @@
   "max_tokens": 16384,
   "max_answer_rewrites": 2,
   "transport_attempts": 3,
-  "cases": 18,
-  "arms": [
-    "pure_llm",
-    "prompted_llm",
-    "proposed_full_system"
-  ],
-  "runs": 3,
-  "expected_conditions": 162,
-  "reference": "Identical per-case support for every arm: full rule/grid prompt plus deterministic state from the frozen reference parser JSON. This is an implementation-derived reference.",
-  "evidence_access": {
-    "pure_llm": "Case text and shared safety instruction only (closed-book contextual baseline)",
-    "prompted_llm": "Case text, shared safety instruction, complete readable rules, and embedded evidence grids",
-    "proposed_full_system": "Case text plus the same rules and evidence grids through deterministic execution"
-  },
-  "retry_exhaustion": "Retain last answer with failed flags and keep condition in denominator.",
+  "reference": "Same frozen reference state plus full readable rules/grid and explicit derivable unit conversions for every arm.",
+  "generation_plan": "Retain all first-seed frozen expert-rated answers. Reuse fixed comparator initial generations for the other seeds, applying the common current validator and rewrite policy. Regenerate proposed parsing and wording for the other two seeds.",
+  "retry_exhaustion": "Keep last output and failed flags in the denominator.",
   "human_assessment_seed": 20261201,
-  "prompt_policy_sha256": "a234fb03dc1d7aac8b672cc604d4a6694c72dc293346bd26d647e109a28b45d8",
-  "case_sha256": "17db89133c22d233b84d35b48183319b2e80d502c9f73a2ff92fed0203c82da4",
-  "readable_rules_sha256": "ae441e81a4670f4870b00bbaa2e9aff98928b5574b7315d92d4abe2f78fedeff"
+  "wording_prompt_sha256": "7cfcc3ab819095f118a8d30cb67eb593d1bda6d5b20af4029502052e43ee7040",
+  "shared_checker_sha256": "fa2fb8b3adff2b951f970bbf48ab17aeb00b16bba4c32a8bac7ce1944957c6c5"
 }

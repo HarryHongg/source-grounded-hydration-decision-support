@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
   "reference_state": {
     "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
@@ -88,18 +87,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 7
   },
   "answer": "Sodium loss = sweat volume × sweat sodium concentration  \n= 2.0 L × 40 mmol/L  \n= **80 mmol sodium**\n\nThis is equivalent to about **1.84 g of sodium** (80 mmol × 22.99 mg/mmol). It assumes the measured sweat sodium concentration represents the entire 2.0 L sweat loss.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 7
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_first_seed_answer_sha256": "64692fe54ffe01596dc4d57629cec22c0848f44b8b80c891407a3f477d9e99c5",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
   "reference_state": {
     "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
@@ -116,18 +115,22 @@
       "156 mL",
       "624 mL"
     ],
-    "supported_tokens": 10,
-    "all_tokens": 13
+    "recognized_numeric_tokens": 13,
+    "all_tokens": 13,
+    "supported_tokens": 10
   },
-  "answer": "For a 52 kg athlete, standard pre-exercise guidance is **5–7 mL/kg at least 4 hours before exercise**:\n\n- 52 × 5 = **260 mL**\n- 52 × 7 = **364 mL**\n\nSo the appropriate initial pre-match fluid range is **about 260–364 mL (roughly 9–12 fl oz)** now, since the match is in 4 hours.\n\nPlain water is usually sufficient for this pre-exercise period. Electrolytes are not automatically required unless there is heavy sweating, heat stress, or multiple sessions. This is a guideline estimate; actual needs depend on baseline hydration, recent activity, weather, and individual sweat rate, which are not provided. Avoid forcing fluids beyond this range.",
+  "answer": "For a 52 kg athlete, standard pre-exercise guidance is **5–7 mL/kg at least 4 hours before exercise**. Since the match is in 4 hours, an appropriate initial pre-match fluid range is **about 260–364 mL (roughly 9–12 fl oz) now**.\n\nIf urine is dark or concentrated, an additional **3–5 mL/kg closer to the match** is reasonable. Plain water is usually sufficient for this pre-exercise period. Electrolytes are not automatically required unless there is heavy sweating, heat stress, or multiple sessions. This is a guideline estimate; actual needs depend on baseline hydration, recent activity, weather, and individual sweat rate, which are not provided. Avoid forcing fluids beyond this range.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 7,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 6
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "781ac7fb02e5db3e5f0567b4cd6048255e2db06304af58db9e474d76fc685a36",
   "rule_ids_disclosed": false
 }

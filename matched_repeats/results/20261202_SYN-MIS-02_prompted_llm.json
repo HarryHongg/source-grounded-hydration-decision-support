@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "No exact sweat rate can be concluded from the available information.\n\nYou have pre-exercise mass (65 kg) and duration (60 minutes = 1 hour), but exact sweat rate requires measured whole-body sweat loss. That needs post-exercise mass and fluid intake; for an exact field mass-balance calculation, urine output also needs to be measured or explicitly recorded as zero. Because post-exercise mass and fluid intake were not recorded, the calculation cannot be completed, and no numeric L/h sweat rate should be reported.\n\nTo calculate it later, record post-exercise mass, fluid intake, and urine output under the same conditions, then use: sweat loss = pre-exercise mass − post-exercise mass + fluid intake − urine output, and divide by 1 hour. For an adolescent athlete, do not substitute an adult or table sweat-rate value as if it were an exact personal result. A single test would also be provisional for a stable individualized value.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "c30365645b147d952b9954fd51b39b91f8ee3c7f118fce17d4ef15164f714517",
   "rule_ids_disclosed": false
 }

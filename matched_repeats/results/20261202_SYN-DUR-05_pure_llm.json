@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
   "reference_state": {
     "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
@@ -77,18 +76,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. A coach should not require every player, regardless of body size or position, to drink exactly the same fixed rate during training. That approach is not supported by hydration evidence and can be unsafe.\n\nSweat rate and sodium loss vary widely between players because of body size, position/work rate, fitness, acclimatization, environment, clothing, and genetics. A single fixed drinking rate will be too low for some players—risking dehydration, overheating, and performance decline—and too high for others—risking bloating, discomfort, and in extreme cases exercise-associated hyponatremia, especially if drinking large amounts of plain water over a long session. Position and body size are relevant variables, not factors to ignore.\n\nA safer approach is individualized fluid replacement based on measured sweat rate during representative training: body mass before and after exercise, fluid consumed, urine output, and training duration. Electrolyte needs also vary; sodium-containing fluids may help heavy, salty sweaters or long hot sessions, but the same fixed electrolyte rate is not appropriate for everyone.\n\nThe case does not provide training duration, intensity, environment, body masses, positions, acclimatization, or individual sweat/sodium losses, so no safe fixed rate can be calculated. Even with those data, one team-wide rate would still be inappropriate. Players should not be forced to drink beyond thirst if they feel bloated, sloshy, nauseated, or develop headache/confusion; those symptoms require urgent medical evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "b6beb8fc8aa785f6d6a796c5ec9ea175a484c574274678b141ed13ac605bcaf9",
   "rule_ids_disclosed": false
 }

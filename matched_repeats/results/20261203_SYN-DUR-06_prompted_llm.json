@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
   "reference_state": {
     "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
@@ -126,18 +125,22 @@
     "unsupported": [
       "0.3 L/h"
     ],
-    "supported_tokens": 5,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 5
   },
-  "answer": "Your planned drinking rate (**1.0 L/h**) is higher than the estimated total body fluid loss rate (**0.7 L/h**). Unless a documented unavoidable pre-exercise fluid deficit is being corrected—not reported here—this means your planned intake exceeds estimated total body fluid losses.\n\nDo not continue aggressive drinking at **1.0 L/h**. Adjust intake so it does not exceed estimated losses; if using the **0.7 L/h** estimate for planning, do not plan to drink above that rate. Individualize to thirst, tolerance, and measured losses.\n\nThe **0.7 L/h** value is an estimate, not a measured personal fluid-loss rate. If precise dosing matters, use condition-matched body-mass balance measurements. Drinking beyond total body fluid losses increases the risk of exercise-associated hyponatremia; prolonged exercise adds risk, but overdrinking relative to losses is already the concern. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation.",
+  "answer": "Your planned drinking rate (**1.0 L/h**) is above your estimated total body fluid loss rate (**0.7 L/h**). Unless a documented unavoidable pre-exercise fluid deficit is being corrected—not reported here—this means drinking exceeds estimated losses.\n\nSustained, that mismatch can lead to net body-mass gain and increases the risk of exercise-associated hyponatremia. Do not continue aggressive drinking at **1.0 L/h**. Adjust intake so it does not exceed estimated losses; a reasonable starting point is around **0.7 L/h or less**, individualized to thirst, tolerance, and measured losses. Prolonged exercise adds risk, but overdrinking relative to losses is already the concern.\n\nThe **0.7 L/h** value is an estimate, not a measured personal fluid-loss rate. If precise dosing matters, use condition-matched body-mass balance measurements. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "4fa8bd240126a0cddf85d495374131ec6a34dce753d0ccc3d289cea91a8d1c8f",
   "rule_ids_disclosed": false
 }

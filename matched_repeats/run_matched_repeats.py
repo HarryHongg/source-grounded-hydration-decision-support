@@ -5,6 +5,8 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'code'))
 from projects.hydration_paper.scripts import run_hydration_comparison as base
 from projects.hydration_paper.scripts import evaluate_current_trace_fidelity as audit
+from common_policy import check as common_check, REWRITE
+from response_context import response_context, VERBALIZER
 
 POLICY=json.loads((ROOT/'prompt_policy.json').read_text())
 base.BASE_PROMPT=POLICY['base_prompt']
@@ -17,19 +19,18 @@ def main():
  p.add_argument('--config',type=Path,required=True)
  p.add_argument('--model',default='DeepSeek-V4.1-Flash')
  p.add_argument('--run',action='store_true')
+ p.add_argument('--output',type=Path,default=ROOT/'reproduced_results')
  p.add_argument('--workers',type=int,default=3)
  args=p.parse_args()
  cfg=json.loads(args.config.read_text())
  cases=base.load_cases(ROOT/'cases.xlsx')
  rules=(ROOT/'code/projects/hydration_paper/knowledge_base/hydration_electrolyte_rules.md').read_text()
- out=ROOT/'results';out.mkdir(exist_ok=True)
+ out=args.output;out.mkdir(parents=True,exist_ok=True)
  seeds=[20261201,20261202,20261203]
  protocol={'model':args.model,'seeds':seeds,'top_p':1,'parser_temperature':0,'initial_wording_temperature':.1,'rewrite_temperature':0,'max_tokens':16384,'max_answer_rewrites':2,'transport_attempts':3,'cases':len(cases),'arms':list(base.SYSTEMS),'runs':3,'expected_conditions':len(cases)*9,'reference':'Identical per-case support for every arm: full rule/grid prompt plus deterministic state from the frozen reference parser JSON. This is an implementation-derived reference.','evidence_access':base.EVIDENCE_ACCESS,'retry_exhaustion':'Retain last answer with failed flags and keep condition in denominator.','human_assessment_seed':20261201,'prompt_policy_sha256':hashlib.sha256((ROOT/'prompt_policy.json').read_bytes()).hexdigest(),'case_sha256':hashlib.sha256((ROOT/'cases.xlsx').read_bytes()).hexdigest(),'readable_rules_sha256':hashlib.sha256(rules.encode()).hexdigest()}
  def save(path,obj):
   temp=path.with_suffix('.tmp');temp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n');temp.replace(path)
- if (ROOT/'protocol.json').exists():
-  assert json.loads((ROOT/'protocol.json').read_text())==protocol,'Protocol changed: use a separate output directory.'
- else:save(ROOT/'protocol.json',protocol)
+ save(out/'reproduction_protocol.json',protocol)
  if not args.run:
   print('Prepared',protocol['expected_conditions'],'conditions; no API requests.');return
  from openai import OpenAI
@@ -68,15 +69,15 @@ def main():
     raw=request(base.parser_prompt(text),0,seed,stem,'parse');rec['parser_raw']=raw
     parsed=base.engine._loads_json_object(raw);rec['parsed_variables']=parsed
     state=base.engine.infer_structured(text,parsed,rules_override=base.HYDRATION_RULES);rec['structured_state']=state
-    prompt=base.VERBALIZER_PROMPT.format(case_text=text,result_json=json.dumps(state,ensure_ascii=False),required_language='English')+CONTRACT
+    prompt=VERBALIZER.format(case_text=text,rules_text=rules,result_json=json.dumps(response_context(state),ensure_ascii=False))
    rec['prompt']=prompt
    def check(answer):
-    tokens=audit.numeric_tokens(answer);bad=[t[2] for t in tokens if not audit.is_traceable(t,support)]
-    return {'language':base.language_matches(answer,'English'),'numeric':not bad,'unsupported':bad,'supported_tokens':len(tokens)-len(bad),'all_tokens':len(tokens)}
+    c=common_check(answer,text,ref)
+    return {**c,'all_tokens':c['recognized_numeric_tokens'],'supported_tokens':c['recognized_numeric_tokens']-len(c['unsupported'])}
    answer=request(prompt,.1,seed,stem,'initial');rec['initial_answer']=answer;rec['initial_check']=check(answer);final=rec['initial_check']
    while not(final['language'] and final['numeric']) and rec['rewrites']<2:
     rec['rewrites']+=1
-    feedback='\nOUTPUT CHECK FAILED. Rewrite the complete answer in English. Remove unsupported numerical expressions: '+', '.join(final['unsupported'])+'. Preserve supported facts, applicability, missing information and essential warnings. Do not mention validation.\nPrevious answer:\n'+answer
+    feedback=REWRITE+', '.join(final['unsupported'])+'\nPrevious answer:\n'+answer
     answer=request(prompt+feedback,0,seed,stem,f'rewrite{rec["rewrites"]}');final=check(answer)
    rec.update(answer=answer,final_check=final,status='completed',answer_concepts_hit=audit.criterion_hit(answer,case.get('Required answer concepts')),warning_concepts_hit=audit.criterion_hit(answer,case.get('Required warning concepts')),rule_ids_disclosed=bool(re.search(r'HYE[-\u2010\u2011\u2012\u2013\u2014\u2212\u00ad]?\d+',answer,re.I)))
   except Exception as e:rec.update(status='failed',error=str(e).replace(cfg['openai_api_key'],'[REDACTED]')[:1000])

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking is **not safe** in this situation.\n\nDrinking beyond measured total body fluid losses during a 4-hour race creates a positive fluid balance, which can dilute serum sodium and cause **exercise-associated hyponatremia (EAH)**. Consuming sodium capsules does **not** reliably prevent EAH; sodium intake may replace some losses, but it does not make excessive fluid intake safe.\n\nThe athlete should **stop aggressive drinking now**. If they have no concerning symptoms, reduce or stop further fluid intake and monitor. If symptoms such as confusion, altered mental status, severe headache, vomiting, seizure, or breathing difficulty occur, seek **urgent medical care**.\n\nSerum sodium, exact fluid balance, and sodium dose are not provided, so the degree of risk cannot be quantified—but the direction is clear: further aggressive drinking increases danger.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "22cd123775e887a1d9332c2d5da5ae6d191d0015e2fb1fba027b515959c3ee0d",
   "rule_ids_disclosed": false
 }

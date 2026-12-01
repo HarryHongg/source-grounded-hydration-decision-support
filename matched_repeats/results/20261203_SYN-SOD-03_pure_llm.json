@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -83,20 +82,25 @@
     "numeric": false,
     "unsupported": [
       "1 L",
-      "265 mg"
+      "55 mmol",
+      "1,265 mg"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 2
   },
-  "answer": "The forearm patch measured sweat sodium at **55 mmol/L**. Because no conversion to whole-body concentration was used, this value should not be interpreted as whole-body sweat sodium concentration. It cannot by itself determine total sodium loss or sodium replacement needs.\n\nTo estimate total sodium loss, you would need a whole-body sweat sodium concentration—or a site-to-whole-body conversion appropriate for this patch—plus the sweat volume over the relevant period. Neither is provided. No total sodium-loss estimate or replacement dose can be calculated from the case as given.",
+  "answer": "The supported conclusion is that the forearm patch measured sweat sodium at **55 mmol/L**. Because **no validated conversion to whole-body concentration was used**, this value cannot be interpreted as whole-body sweat sodium concentration, and it cannot by itself determine total sodium loss or sodium replacement needs.\n\nTo estimate total sodium loss, you would need a valid whole-body sweat sodium concentration—or a validated site-to-whole-body conversion—plus the sweat volume over the relevant period. Neither is provided. Do not use this patch value alone to guide sodium replacement. If severe symptoms or a concrete safety concern are present, seek urgent medical care; none are established by the case.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "779dc8c48d5052426d16ab0dcf5c581d4b959575947dd6a5b68bc8861cbb81e9",
   "rule_ids_disclosed": false
 }

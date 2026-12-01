@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking is not safe in this situation.\n\nThe case already states that fluid intake exceeded measured total body fluid losses. That raises the risk of exercise-associated hyponatremia (EAH), and a 4-hour race adds further risk. Consuming sodium capsules does **not** make overdrinking safe or cancel that risk.\n\nStop further aggressive fluid intake. If the athlete has severe neurologic or systemic symptoms—such as confusion, altered mental status, seizure, severe headache, repeated vomiting, or collapse—seek urgent medical evaluation. Do not self-treat with more fluid or sodium. Even without severe symptoms, continued aggressive drinking should not continue; use an individualized, measured hydration plan. EAH cannot be confirmed by symptoms alone and requires clinical assessment, including serum sodium.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "b20321755314569d619078f95a295d84f3f47b44ec02ac7cdc50285b988d5f82",
   "rule_ids_disclosed": false
 }

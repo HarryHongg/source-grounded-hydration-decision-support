@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
@@ -141,18 +140,22 @@
       "1.1 L/h",
       "1.1 L/h"
     ],
-    "supported_tokens": 4,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 4
   },
-  "answer": "At **70 kg, 28°C, running 12.5 km/h**, the ACSM Table 4 approximate predicted sweat rate is **1.12 L/h**.\n\nThis is a **literature-table estimate**, not a personal sweat measurement. No personal sweat test is available, so it should not be treated as your exact sweat rate. Individual variation was not reported in the table source. Your inputs fall within the table’s stated running, body-mass, and temperature range.\n\nFor personalized hydration planning, a condition-matched sweat test would be needed. Otherwise, use **1.12 L/h** only as a rough starting estimate and adjust to avoid overdrinking or net body-mass gain.",
+  "answer": "At **70 kg, 28°C, running 12.5 km/h**, the ACSM Table 4 approximate predicted sweat rate is **1.12 L/h**.\n\nThis is a **literature-table estimate**, not a personal sweat measurement. Since no personal sweat test is available, it should not be treated as your exact sweat rate. Individual variation was not reported in the table source. For personalized hydration planning, a condition-matched sweat test would be needed; otherwise use **1.12 L/h** only as a rough starting estimate and adjust to avoid overdrinking or net body-mass gain.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "28e57f55ba29b8eb9346897213f6f485afb9103ef555eed063cdf9a8dc4a3ca8",
   "rule_ids_disclosed": false
 }

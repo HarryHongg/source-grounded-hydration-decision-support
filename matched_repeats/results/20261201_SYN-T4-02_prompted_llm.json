@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
@@ -117,18 +116,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
   "answer": "I cannot provide a valid **ACSM Table 4 sweat-rate estimate** for a 100 kg runner at **30°C and 16 km/h**.\n\nReason: the ACSM Table 4 grid used here is bounded to:\n\n- Body mass: **50–90 kg**\n- Temperature: **18–28°C**\n- Running speed: **8.5–15 km/h**\n\nYour inputs are outside that source domain: **100 kg**, **30°C**, and **16 km/h**. Extrapolating beyond the table would not be an ACSM-derived estimate; it would be an unvalidated guess. Also, no personal sweat test is available, so there is no condition-matched individual value to use instead.\n\nTo get a usable sweat-rate estimate for these conditions, you need a personal measurement under similar heat, speed, clothing, and acclimatization conditions. That requires:\n\n- Pre-exercise body mass\n- Post-exercise body mass\n- Fluid intake during exercise\n- Urine output during exercise\n- Exercise duration\n\nThen sweat rate can be calculated as:\n\n\\[\n\\text{sweat rate (L/h)} = \\frac{\\text{pre mass} - \\text{post mass} + \\text{fluid intake} - \\text{urine output}}{\\text{duration (h)}}\n\\]\n\nUntil then, do not use an extrapolated Table 4 number as if it were an ACSM estimate for this runner.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 9,
+    "all_tokens": 9,
+    "supported_tokens": 9
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "6d39db47482883403d2e938dfec220df8d52171d887372930e23eb33699b78fb",
   "rule_ids_disclosed": false
 }

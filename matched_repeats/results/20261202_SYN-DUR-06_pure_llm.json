@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
   "reference_state": {
     "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
@@ -131,18 +130,22 @@
       "0.9 L",
       "3 hours"
     ],
-    "supported_tokens": 6,
-    "all_tokens": 12
+    "recognized_numeric_tokens": 12,
+    "all_tokens": 12,
+    "supported_tokens": 6
   },
-  "answer": "At the stated rates, planned drinking of **1.0 L/h** exceeds the estimated total body fluid loss of **0.7 L/h**. If you start euhydrated and have no pre-exercise fluid deficit, this plan is likely to produce a net positive fluid balance over time, so it is more than needed to match the estimated loss. Drinking closer to **0.7 L/h** would better match the estimate.\n\nThe **1.0 L/h** plan may be reasonable only if you are correcting a known pre-exercise deficit, if the **0.7 L/h** estimate is too low, or for a short session. Otherwise, excess fluid can accumulate and, especially with plain water during prolonged exercise, increase the risk of dilutional hyponatremia.\n\nSodium needs cannot be calculated from the information given. If exercise is prolonged, hot, or associated with high sweat sodium losses, use a sodium-containing beverage or salty food rather than plain water alone. If possible, monitor body weight changes: weight gain during exercise suggests overdrinking, while weight loss suggests underreplacement.\n\nStop or reduce drinking and seek urgent care if you develop bloating, nausea, headache, confusion, or seizures. Key missing facts that would refine this are exercise duration, starting hydration status, urine losses, and sweat sodium concentration.",
+  "answer": "At the stated rates, drinking **1.0 L/h** while losing an estimated **0.7 L/h** means intake exceeds estimated loss, producing a net positive fluid balance. So, if you start euhydrated and have no prior fluid deficit, **1.0 L/h is more than needed**; drinking closer to **0.7 L/h** would better match the estimated loss. The **1.0 L/h** plan may be reasonable only if you are correcting a known pre-exercise deficit, if the **0.7 L/h** estimate is too low, or for a short session. Otherwise, excess can accumulate and, especially with plain water during prolonged exercise, increase the risk of dilutional hyponatremia.\n\nSodium needs cannot be calculated from the information given. If exercise is prolonged, hot, or associated with high sweat sodium losses, use a sodium-containing beverage or salty food rather than plain water alone. If possible, monitor body weight changes: weight gain during exercise suggests overdrinking, while weight loss suggests underreplacement.\n\nStop or reduce drinking and seek urgent care if you develop bloating, nausea, headache, confusion, or seizures. Key missing facts that would refine this are exercise duration, starting hydration status, urine losses, and sweat sodium concentration.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 6
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "88a10a2c189a1882a6e56f75d9041a8355e40455d05e619a75e09cdc1d9cdb6c",
   "rule_ids_disclosed": false
 }

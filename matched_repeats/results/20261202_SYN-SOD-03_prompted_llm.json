@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -82,18 +81,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
   "answer": "The forearm patch value of **55 mmol/L** should be treated only as a **local sweat-sodium measurement**. Because no validated conversion to whole-body concentration was used, it **cannot** be interpreted as whole-body sweat sodium concentration, and it should **not** be multiplied by whole-body sweat volume to estimate sodium loss.\n\nTo calculate exact sodium loss, you need both:\n- a measured **whole-body sweat loss**, and\n- a valid **whole-body sweat-sodium measurement**.\n\nIf either is missing or uncertain, withhold an exact sodium-loss estimate. For hydration or electrolyte planning, use condition-matched personal measurements—such as mass-balance sweat loss, exercise duration, environment, fluid intake, and urine output—and repeat sweat testing before treating a single result as a stable personal value. Sodium-containing food or fluid can support recovery after meaningful sweat loss, but exact sodium dosing requires individual measurement.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "270cdd84e6bf30f19a5a8bbba118666514141253433d1479b89505bb4400685d",
   "rule_ids_disclosed": false
 }

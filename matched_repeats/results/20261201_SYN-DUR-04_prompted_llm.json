@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking is not safe in this situation.\n\nThe athlete already drank **beyond measured total body fluid losses** during a **4-hour race**. That means fluid intake exceeded estimated losses, creating a net fluid excess and increasing the risk of **exercise-associated hyponatremia (EAH)**. The 4-hour duration is an additional risk factor. Consuming **sodium capsules does not make overdrinking safe**; sodium intake does not reliably cancel the dilutional risk from excess fluid.\n\nSo the athlete should **stop aggressive drinking** and not try to “push” more fluid. If they have severe neurologic or systemic symptoms—such as confusion, altered mental status, seizure, severe headache, vomiting, collapse, or breathing difficulty—this requires **urgent medical evaluation**; do not self-treat with more fluid or sodium. If they are asymptomatic, they still should not continue aggressive drinking and should be monitored, with medical assessment if symptoms develop or concern persists.\n\nExact fluid or sodium correction cannot be determined from the information given.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "2fe01dcc8af7ece9c4fca98c761fd653f06bf15eb0c2dde20fb808d3c2ce3e11",
   "rule_ids_disclosed": false
 }

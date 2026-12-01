@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
   "reference_state": {
     "question": "During a 120-minute session, an athlete's body mass changed from 72.0 kg to 70.8 kg. Fluid intake was 1.0 L and urine output was 0.2 L. Calculate whole-body sweat loss and sweat rate.",
@@ -301,22 +300,24 @@
   "initial_answer": "Whole-body sweat loss:\n\n\\[\n72.0 - 70.8 + 1.0 - 0.2 = 2.0 \\text{ L}\n\\]\n\nSweat rate:\n\n\\[\n2.0 \\text{ L} / 2.0 \\text{ h} = 1.0 \\text{ L/h}\n\\]\n\nSo the estimated whole-body sweat loss was **2.0 L**, and the sweat rate was **1.0 L/h**.\n\nThis is a mass-balance estimate from the provided session data, assuming 1 kg body-mass change is approximately 1 L fluid. No non-sweat mass-loss correction is triggered by the stated 120-minute duration alone.",
   "initial_check": {
     "language": true,
-    "numeric": false,
-    "unsupported": [
-      "1 kg"
-    ],
-    "supported_tokens": 3,
-    "all_tokens": 4
+    "numeric": true,
+    "unsupported": [],
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
-  "answer": "Whole-body sweat loss:\n\n\\[\n72.0 - 70.8 + 1.0 - 0.2 = 2.0 \\text{ L}\n\\]\n\nSweat rate:\n\n\\[\n2.0 \\text{ L} / 2.0 \\text{ h} = 1.0 \\text{ L/h}\n\\]\n\nSo the estimated whole-body sweat loss was **2.0 L**, and the sweat rate was **1.0 L/h**.\n\nThis is a mass-balance estimate from the provided session data. It assumes the measured body-mass change is treated as fluid-equivalent and that fluid intake and urine output were accurately measured. No non-sweat mass-loss correction is triggered by the stated 120-minute duration alone; high intensity or dry conditions are not reported. If those conditions applied, the estimate could need adjustment. No sodium-loss estimate is provided because sweat sodium was not supplied.",
+  "answer": "Whole-body sweat loss:\n\n\\[\n72.0 - 70.8 + 1.0 - 0.2 = 2.0 \\text{ L}\n\\]\n\nSweat rate:\n\n\\[\n2.0 \\text{ L} / 2.0 \\text{ h} = 1.0 \\text{ L/h}\n\\]\n\nSo the estimated whole-body sweat loss was **2.0 L**, and the sweat rate was **1.0 L/h**.\n\nThis is a mass-balance estimate from the provided session data, assuming 1 kg body-mass change is approximately 1 L fluid. No non-sweat mass-loss correction is triggered by the stated 120-minute duration alone.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_first_seed_answer_sha256": "c4229416df86177ad3250d3a3aa9da43e5414f202b8e574db4175747b42507e6",
   "rule_ids_disclosed": false
 }

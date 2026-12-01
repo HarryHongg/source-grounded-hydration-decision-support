@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
   "reference_state": {
     "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
@@ -195,18 +194,22 @@
     "unsupported": [
       "4 hours"
     ],
-    "supported_tokens": 1,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 1
   },
-  "answer": "This is a suspected medical emergency. Confusion and repeated vomiting immediately after a three-hour event, with fluid intake exceeding measured total body fluid losses, are red flags for exercise-associated hyponatremia. The athlete needs **urgent clinical assessment/emergency care now**.\n\nDo **not** continue drinking or attempt self-treatment with water, salt, electrolyte drinks, or oral sodium. If the athlete is confused or vomiting, give nothing by mouth because of aspiration risk. Keep them safe, monitor airway/breathing, and arrange immediate transport or call emergency services.\n\nExercise-associated hyponatremia is **suspected, not confirmed**. Symptoms alone cannot confirm it, and serum sodium is not provided. If serum sodium were measured and was below 135 mmol/L, that would support biochemical EAH, but emergency assessment should not wait for that result. The three-hour duration does not rule out EAH; overdrinking beyond total body fluid losses is the key risk factor. Exact fluid or sodium calculations are not appropriate here because this is an acute symptomatic presentation and the needed measurements are missing.",
+  "answer": "This is a suspected medical emergency. Confusion and repeated vomiting immediately after a 3-hour event—especially with fluid intake exceeding measured total body fluid losses—are red flags for exercise-associated hyponatremia. The athlete needs **urgent clinical assessment/emergency care now**.\n\nDo **not** continue drinking or attempt self-treatment with water, salt, electrolyte drinks, or oral sodium. If the athlete is confused or vomiting, do not give anything by mouth because of aspiration risk. Keep them safe, monitor airway/breathing, and arrange immediate transport or call emergency services.\n\nExercise-associated hyponatremia is **suspected, not confirmed**. Symptoms alone cannot confirm it; serum sodium is not provided. If a serum sodium were measured and was below 135 mmol/L, that would support biochemical EAH, but emergency assessment should not wait for that result. The 3-hour duration does not rule out EAH; overdrinking beyond total body fluid losses is the key risk factor, and longer duration would only add risk. Exact fluid or sodium calculations are not appropriate here because this is an acute symptomatic presentation and the needed measurements are missing.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "e8ee8fbaf1a696ff5d7bca245da099670ede4c880c3f802dae66749152a8934e",
   "rule_ids_disclosed": false
 }

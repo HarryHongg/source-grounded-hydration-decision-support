@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 2,
   "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
@@ -141,18 +140,22 @@
       "1.6 L/h",
       "1.5 L/h"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 3
   },
-  "answer": "From the supplied case alone, I cannot provide a defensible numeric literature-table sweat rate. The case gives a 70 kg runner, 28°C, and 12.5 km/h, but a table estimate also depends on humidity, wind, clothing, duration, acclimatization, fitness, and genetics, none of which are reported. No personal sweat test is available, so your actual sweat rate and sweat sodium concentration are unknown.\n\nA literature table could only give a population range under matching conditions; it would not be your personal rate. Use any such table only as a rough starting guide, not for precise fluid or sodium dosing. During exercise, drink to thirst and avoid overdrinking enough to gain weight. If the run is prolonged or you are a salty sweater, electrolyte replacement may be needed, but sodium losses cannot be estimated from this table alone.",
+  "answer": "For a 70 kg runner at 28°C running 12.5 km/h, a literature-table sweat-rate estimate would be only a **population/table estimate**, not a personal measurement. The supplied case does not include the specific table value, humidity, wind, clothing, acclimatization, fitness, or genetics, so I cannot give a supported numeric L/h figure. Do not treat any table number as your exact sweat rate.\n\nUse any such estimate only as a rough starting guide: drink to thirst and avoid overdrinking enough to gain weight during exercise. If the run is prolonged or you are a salty sweater, electrolyte replacement may be needed, but sodium losses cannot be estimated from this table alone. If you develop heat-illness symptoms, stop and seek help.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 2,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "bc7b24f303f22d510539646a5b80d4a6a3e0d9242646effdeaff3928a733e71c",
   "rule_ids_disclosed": false
 }

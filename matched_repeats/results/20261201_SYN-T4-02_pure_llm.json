@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
@@ -120,18 +119,22 @@
       "2.5 L/h",
       "2 kg"
     ],
-    "supported_tokens": 5,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 5
   },
-  "answer": "Using ACSM Table 4, this runner would be matched to the high-intensity exercise row at 30°C, because 16 km/h is fast running. The table gives a population-level sweat-rate estimate for that temperature and intensity category, not a personalized value.\n\nThe 100 kg body mass does not change the table lookup; ACSM Table 4 does not adjust for body mass. So the estimate is only a rough starting point, and the exact numerical value should be read directly from the table. No personal sweat test is available, so the estimate cannot be individualized.\n\nSodium replacement cannot be estimated from this table. For hydration, use the table estimate cautiously, monitor body-mass changes during runs, and adjust fluid intake to avoid excessive body-mass loss and overdrinking.",
+  "answer": "Using ACSM Table 4, 30°C and 16 km/h would be treated as high-intensity exercise, so the table lookup would fall in the high-intensity row for most runners. However, the exact numeric sweat-rate estimate is not supported by the information provided here, and it should not be guessed.\n\nThe table does not adjust for body mass, so the 100 kg value does not change the table lookup; it only means absolute sweat losses may be higher than for a smaller runner. This is a population estimate, not a personal measurement. Without a sweat test, use it only as a rough starting point.\n\nFor hydration, aim to keep body-mass loss below about 2% of body mass and avoid overdrinking. Sodium replacement cannot be estimated from this table.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "16f36f41f0b5c433cfe4b6fc21e31dfbcc3728769451c2e6edf155dee16629ed",
   "rule_ids_disclosed": false
 }

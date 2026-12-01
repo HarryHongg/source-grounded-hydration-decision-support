@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
   "reference_state": {
     "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
@@ -77,18 +76,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. A single fixed drinking rate for every player is not supported, even if the goal is simplicity or fairness.\n\nFluid needs vary with body size, sweat rate, position/work rate, clothing and equipment, heat/humidity, acclimatization, and training duration. A universal rate can under-hydrate larger or high-sweating players and over-hydrate smaller or lower-sweating players. Drinking beyond total body fluid losses increases the risk of exercise-associated hyponatremia, and consuming sodium does not make overdrinking safe.\n\nInstead, individualize the drinking strategy using measured sweat losses when possible: pre- and post-training body mass, fluid intake, urine output, and exercise duration under similar conditions. If exact individual sweat rates are not available, use a flexible plan with body-mass checks, environmental/task adjustments, and symptom monitoring rather than one fixed rate for everyone. Beverage composition should also match duration, environment, sweat loss, and tolerance rather than being universal.\n\nIf any player develops severe neurologic or systemic symptoms during or after training, seek urgent medical evaluation rather than trying to self-treat with fluids or electrolytes.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": false,
+  "frozen_first_seed_answer_sha256": "8ca7400d08dba0d3b40bd4d1f87c562fc85645ab084b0b9b574e6d8bcf244f27",
   "rule_ids_disclosed": false
 }

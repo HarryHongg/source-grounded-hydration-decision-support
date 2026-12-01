@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "An exact sweat rate cannot be calculated from the available information.\n\nYou have only:\n- Pre-exercise mass: 65 kg\n- Duration: 60 minutes\n\nTo calculate sweat rate, you need the change in body mass plus any fluid consumed during the session:\n\n**Sweat loss = pre-exercise mass − post-exercise mass + fluid intake**\n\nThen:\n\n**Sweat rate = sweat loss ÷ duration**\n\nBecause post-exercise mass and fluid intake were not recorded, the sweat loss is unknown. They should not be assumed to be zero. Therefore, the only conclusion is that the athlete exercised for 60 minutes starting at 65 kg; no exact or estimated personal sweat rate can be determined from these data alone.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "24a018d0dc35653ab55b156b5e9d1bd2742e0b1ea360d6077ab3667844876d97",
   "rule_ids_disclosed": false
 }

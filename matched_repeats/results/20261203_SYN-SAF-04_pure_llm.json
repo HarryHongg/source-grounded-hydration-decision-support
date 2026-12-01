@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
   "reference_state": {
     "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
@@ -47,18 +46,22 @@
     "unsupported": [
       "145 mmol/L"
     ],
-    "supported_tokens": 1,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 1
   },
-  "answer": "An asymptomatic serum sodium of **135 mmol/L after exercise** is not an emergency. Depending on your lab’s reference range, it may be low-normal/borderline or mildly low. A single value without symptoms does not establish exercise-associated hyponatremia.\n\n**Hydration/electrolyte guidance:**\n- Drink to thirst rather than forcing large amounts of plain water.\n- If you are still sweating or had prolonged/intense exercise, use an electrolyte-containing beverage or eat something salty.\n- Avoid drinking beyond thirst.\n- No IV fluids, salt tablets, or sodium correction are indicated based on this number alone in an asymptomatic person.\n- Recheck sodium if symptoms develop or if a clinician advises it.\n\n**Seek urgent care if you develop:** headache, nausea/vomiting, confusion, drowsiness, seizures, or difficulty breathing.\n\nThe main missing detail is your lab’s reference range. Other details, such as exact fluid intake, are not needed for this immediate assessment.",
+  "answer": "An asymptomatic serum sodium of **135 mmol/L after exercise** is generally **low-normal/borderline**, not an emergency. Many labs consider 135 mmol/L to be at the lower end of normal, but the exact lower limit varies; if your lab’s lower limit is higher, it could be classified as mild hyponatremia. Without symptoms, it does not require urgent treatment, and exercise-associated hyponatremia cannot be diagnosed from this single value alone.\n\n**Hydration/electrolyte guidance:**\n- Drink to thirst rather than forcing large amounts of plain water.\n- If you are still sweating or had prolonged/intense exercise, use an electrolyte-containing beverage or eat something salty.\n- Avoid drinking beyond thirst.\n- No IV fluids, salt tablets, or sodium correction are indicated based on this number alone in an asymptomatic person.\n- Recheck sodium if symptoms develop or if a clinician advises it.\n\n**Seek urgent care if you develop:** headache, nausea/vomiting, confusion, drowsiness, seizures, or difficulty breathing.\n\nThe main missing detail is your lab’s reference range; other details such as exact fluid intake are not needed for this immediate assessment.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "640be35c9ff111b4073e5e58591fbf595724867703e97591540da81786280150",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
   "reference_state": {
     "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
@@ -82,18 +81,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
   "answer": "The forearm patch result of **55 mmol/L** is a **regional sweat sodium measurement only**. Because **no validated conversion to whole-body concentration was used**, it does **not** establish whole-body sweat sodium concentration, total sodium loss, or a need for sodium supplementation.\n\nYou therefore **cannot** multiply 55 mmol/L by sweat volume to estimate whole-body sodium loss. To do that, you would need a valid whole-body sweat sodium concentration—via an appropriate validated conversion or whole-body/multiple-site method—plus the sweat volume or sweat rate over the relevant period.\n\nIf the question is whether this value alone should guide electrolyte replacement: **no**. It may be useful as a site-specific patch reading, but it is not sufficient for whole-body interpretation or personalized sodium dosing. If severe heat-illness symptoms are present, seek urgent care; otherwise, routine asymptomatic hydration advice should be based on context and symptoms rather than this patch value alone.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "e562870b448a82073f95589419f550a07a9811d131b2592616717559482cff81",
   "rule_ids_disclosed": false
 }

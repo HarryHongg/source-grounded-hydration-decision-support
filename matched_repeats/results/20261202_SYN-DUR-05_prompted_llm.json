@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
   "reference_state": {
     "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
@@ -77,18 +76,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. A single fixed drinking rate for every player—regardless of body size or position—is not supported and should not be mandated during training.\n\nDrinking during exercise should be individualized using measured sweat loss, body size, task/position demands, intensity, environment, clothing/equipment, and acclimatization. A universal fixed rate will under-hydrate some players and over-hydrate others. Overdrinking beyond total body fluid losses can increase exercise-associated hyponatremia risk, and consuming sodium does not make overdrinking safe.\n\nWhat to do instead:\n- Set individual targets from each player’s measured sweat rate:  \n  `(pre-exercise body mass − post-exercise body mass + fluid intake − urine output) ÷ exercise duration`.\n- This requires actual measurements. Without them, do not assign exact mL/hour targets.\n- If measurements are not yet available, provide drinking opportunities and allow individualized intake rather than forcing equal volumes.\n- Recheck sweat rates under relevant conditions; a single test is provisional, and rates change with heat, humidity, intensity, clothing, and acclimatization.\n\nLimitations: The case gives no body masses, sweat rates, training duration, environment, or fluid-intake data, so no numerical fixed rate can be justified from the information provided.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "6b6c064b791f8389c6fbfd5a3694e7536db23cc0e72a5710b538cf46766ec6cb",
   "rule_ids_disclosed": false
 }

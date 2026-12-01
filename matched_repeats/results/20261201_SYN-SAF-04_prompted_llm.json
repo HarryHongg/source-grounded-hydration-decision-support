@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
   "reference_state": {
     "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
@@ -45,18 +44,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
   "answer": "A serum sodium of **135 mmol/L after exercise with no symptoms** is at the lower boundary and does **not** meet the **<135 mmol/L** threshold used to flag confirmed biochemical exercise-associated hyponatremia. With no symptoms present, this case does **not** require urgent treatment based on the sodium value alone.\n\nFor hydration: no exact fluid or sodium dose can be calculated from a serum sodium value by itself. Drink to thirst, avoid forcing fluids or drinking beyond estimated losses, and a normal meal or snack with some sodium is reasonable during recovery if there was meaningful sweating. However, meaningful sweat loss is not established in this case.\n\nThis single value does not tell you hydration status, sweat sodium losses, or total body water. If symptoms such as confusion, severe headache, nausea/vomiting, weakness, or seizure develop, seek urgent medical evaluation.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": "",
+  "frozen_first_seed_answer_sha256": "88088e07271ca965c909c4f9f930cf30f07bf2cf623e579ace6bad766681a8cc",
   "rule_ids_disclosed": false
 }

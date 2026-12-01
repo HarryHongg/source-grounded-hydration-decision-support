@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
   "reference_state": {
     "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
@@ -155,18 +154,22 @@
       "1 L",
       "1.2 L"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 3
   },
-  "answer": "The measured decrease is **1.2 kg** (60.0 − 58.8), which is **2.0% of initial body mass** (1.2 / 60.0).\n\nIn a player still exercising in a warm environment, this is best interpreted as **acute body-mass loss consistent with a fluid deficit/dehydration**, not fat loss. A **2% body-mass loss** is at the commonly used threshold where performance and thermoregulation may begin to be impaired, and heat-illness risk can increase if exercise continues.\n\nThe player should replace fluids, cool down as needed, and avoid further body-mass loss. If symptoms such as dizziness, headache, nausea, confusion, or weakness occur, stop exercise and seek medical attention.\n\nLimitations: body mass alone cannot confirm exact hydration status, sodium loss, or electrolyte needs. It also cannot distinguish water loss from other acute body-mass changes. Exact sweat loss and fluid replacement needs cannot be determined without fluid intake, exercise duration, sweat rate, sweat sodium concentration, and symptoms, which are not provided. A liter equivalent is not calculated because converting body-mass change to fluid volume requires assumptions not supplied.",
+  "answer": "The player has lost **1.2 kg** of body mass:  \n\\[\n60.0 - 58.8 = 1.2\\text{ kg}\n\\]\nThis is **2.0% of initial body mass**:  \n\\[\n1.2 / 60.0 = 0.02 = 2.0\\%\n\\]\n\nThis should be interpreted as a **meaningful acute fluid deficit consistent with dehydration during exercise in a warm environment**, not as fat loss. A **2% body-mass loss** is at the commonly used threshold where performance and thermoregulation may begin to be impaired, and heat-illness risk can increase if exercise continues. The player should replace fluids, cool down as needed, and avoid further body-mass loss. If symptoms such as dizziness, headache, nausea, confusion, or weakness are present, stop exercise and seek medical attention.\n\nLimitations: body mass alone cannot determine exact hydration status, sodium loss, or electrolyte needs. Electrolyte replacement depends on exercise duration, sweat rate, sweat sodium concentration, and fluid intake, which are not provided. The measurement also does not distinguish water loss from other acute body-mass changes. Actual sweat loss could be higher if the player drank during exercise. No conversion to liters is made because that would require assumptions not given.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": false,
+  "frozen_comparator_initial_sha256": "b05d0142c1b4b5514fefecd52f37418a86171ca854f6fa1699a21b467c422173",
   "rule_ids_disclosed": false
 }

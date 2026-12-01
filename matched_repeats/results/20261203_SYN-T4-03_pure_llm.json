@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
   "reference_state": {
     "question": "For sensitivity analysis only, estimate the literature-table sweat rate for a 60 kg runner at 23 degrees C and 11.25 km/h, then show a scenario using explicitly assumed humidity and clothing multipliers of 1.10 and 1.05.",
@@ -206,18 +205,22 @@
       "1.155 L/h",
       "1.16 L/h"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 7
+    "recognized_numeric_tokens": 7,
+    "all_tokens": 7,
+    "supported_tokens": 3
   },
-  "answer": "A numerical literature-table sweat rate for this runner cannot be supported from the case as written, because the relevant literature table and its base sweat-rate value are not supplied. The case gives only 60 kg, 23°C, and 11.25 km/h, which are inputs to look up, not a table value.\n\nFor sensitivity analysis, let **B** be the table-based base sweat rate for those conditions. With the explicitly assumed humidity multiplier **1.10** and clothing multiplier **1.05**, the scenario estimate is:\n\n**Scenario sweat rate = B × 1.10 × 1.05**\n\nThis is a table-based sensitivity estimate, not a personal measurement. The humidity and clothing multipliers are assumed, not measured. Actual sweat rate varies with individual factors, acclimatization, exact humidity, clothing permeability, and exercise duration. No electrolyte-loss estimate is provided because sweat sodium concentration is not given.",
+  "answer": "Direct answer: The case does not provide the specific literature table, so a verified numeric base sweat rate for a 60 kg runner at 23°C and 11.25 km/h cannot be stated from the supplied information. For sensitivity analysis, if the table gives a base rate **B**, the scenario estimate with the explicitly assumed humidity multiplier **1.10** and clothing multiplier **1.05** is:\n\n**B × 1.10 × 1.05**\n\nThis is a table-based sensitivity estimate, not a personal measurement. The multipliers are assumed, not measured. Actual sweat rate varies with individual factors, acclimatization, exact humidity, clothing permeability, and exercise duration. No electrolyte losses are calculated because sweat sodium concentration is not provided. No urgent action is indicated by the case as written; for real hydration decisions, use measured body-mass change and symptoms.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 3
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "c29692b2f285e35f8fedc5e7e8f768b0d0790a5cd399188581962b67a113784a",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
   "reference_state": {
     "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
@@ -116,18 +115,22 @@
       "2 hours",
       "624 mL"
     ],
-    "supported_tokens": 7,
-    "all_tokens": 10
+    "recognized_numeric_tokens": 10,
+    "all_tokens": 10,
+    "supported_tokens": 7
   },
-  "answer": "For a 52 kg soccer player with a match in 4 hours, a reasonable pre-exercise fluid target is **5–7 mL/kg**, which calculates to **260–364 mL of water**, sipped gradually.\n\nIf the player is not euhydrated—dark/concentrated urine or appears dehydrated—an additional **3–5 mL/kg (156–260 mL)** may be appropriate before exercise. Do not force fluids beyond comfort; avoid overdrinking.\n\nPlain water is generally adequate for this pre-match volume. A sodium-containing sports drink may be reasonable if the match is prolonged, hot/humid, or the player is a salty sweater or has a cramping history, but no personalized sodium dose can be calculated from the given data. Individual needs depend on hydration status, heat, sweat rate, and recent fluid losses, which are not provided.",
+  "answer": "For a 52 kg 16-year-old soccer player with a match in 4 hours, a reasonable pre-exercise fluid estimate is **5–7 mL/kg**: **260–364 mL (about 9–12 oz) of water**, sipped gradually before the match. This is a weight-based population estimate, not a personalized measurement.\n\nIf urine is dark/concentrated or the athlete appears dehydrated, add **3–5 mL/kg**: **156–260 mL (about 5–9 oz)** before exercise, which raises the total above the normal-hydration range. Plain water is generally adequate for this pre-match volume. A sodium-containing sports drink may be reasonable if the match is prolonged, hot/humid, or the player is a salty sweater/has a cramping history, but no personalized sodium dose can be calculated from the given data. Avoid overdrinking; individual needs vary with heat, sweat rate, and recent fluid losses, which are not provided.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 6,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 6
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "6c3a18d1385471435bdd6f1d155f6cb36c521fb97d5d015dc32e8cc7aca73ecb",
   "rule_ids_disclosed": false
 }

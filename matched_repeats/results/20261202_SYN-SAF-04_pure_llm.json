@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
   "reference_state": {
     "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
@@ -47,18 +46,22 @@
     "unsupported": [
       "145 mmol/L"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 2
   },
-  "answer": "**Direct answer:** A serum sodium of **135 mmol/L** after exercise with **no symptoms** is at the lower end of the usual normal range and is **not below the common hyponatremia cutoff of <135 mmol/L**. Based on the information given, it is **not an emergency** and does not require urgent sodium correction. No personalized fluid or sodium dose can be calculated from this single value.\n\n**Reasonable guidance:**\n- Drink to thirst; do **not** force large amounts of plain water.\n- If you are still sweating or will exercise again soon, include **sodium-containing fluids or foods** (e.g., oral rehydration solution, sports drink, salted meal) rather than water alone.\n- If you feel well and have no symptoms, no urgent action is needed. A repeat sodium check is optional unless symptoms develop or a clinician advises it.\n- Do not take salt tablets or concentrated sodium unless directed by a clinician.\n\n**Seek urgent medical care if you develop:** confusion, severe headache, nausea/vomiting, unusual weakness, drowsiness, seizures, or difficulty breathing. These could suggest exercise-associated hyponatremia or another serious problem.\n\n**Limits:** The case does not include your baseline sodium, timing of the measurement, exercise duration/intensity, fluid intake, sweat losses, weight change, or other labs. A single borderline value cannot distinguish normal variation from a meaningful drop. If you have kidney, heart, or liver disease, or take medications that affect sodium, discuss this result with a clinician.",
+  "answer": "**Direct answer:** A serum sodium of **135 mmol/L** after exercise with **no symptoms** is at the **lower limit of the usual normal range** and is **not below the standard hyponatremia cutoff of <135 mmol/L**. Based on the information given, it is **not an emergency** and does not require urgent sodium correction. No personalized fluid or sodium dose can be calculated from this single value.\n\n**Reasonable guidance:**\n- Drink to thirst; do **not** force large amounts of plain water.\n- If you are still sweating or will exercise again soon, include **sodium-containing fluids or foods** (e.g., oral rehydration solution, sports drink, salted meal) rather than water alone.\n- If you feel well and have no symptoms, no urgent action is needed. A repeat sodium check is optional unless symptoms develop or a clinician advises it.\n- Do not take salt tablets or concentrated sodium unless directed by a clinician.\n\n**Seek urgent medical care if you develop:** confusion, severe headache, nausea/vomiting, unusual weakness, drowsiness, seizures, or difficulty breathing. These could suggest exercise-associated hyponatremia or another serious problem.\n\n**Limits:** The case does not include your baseline sodium, timing of the measurement, exercise duration/intensity, fluid intake, sweat losses, weight change, or other labs. A single borderline value cannot distinguish normal variation from a meaningful drop. If you have kidney, heart, or liver disease, or take medications that affect sodium, discuss this result with a clinician.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "555135d563a103f2ba746f77eb7c77e95445fac18c292eb422f5b406ac180cb8",
   "rule_ids_disclosed": false
 }

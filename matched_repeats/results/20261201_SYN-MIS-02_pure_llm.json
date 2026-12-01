@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "An exact sweat rate **cannot be concluded** from the provided information.\n\nSweat rate is calculated as:\n\n\\[\n\\text{Sweat rate} = \\frac{(\\text{pre-exercise mass} - \\text{post-exercise mass}) + \\text{fluid intake} - \\text{urine output}}{\\text{duration}}\n\\]\n\nHere, only pre-exercise mass (**65 kg**) and duration (**60 minutes**) are known. Post-exercise mass and fluid intake were **not recorded**, so the main required values are missing. Urine output, if any, is also not reported.\n\nTherefore, no valid numerical sweat rate can be calculated or estimated exactly. The only supported conclusions are that the athlete weighed 65 kg before exercise and exercised for 60 minutes. To determine exact sweat rate, post-exercise mass and fluid intake during the session would need to be measured, with urine output accounted for if applicable.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "6ffe7247681a327d11c64542440724c90a851050de37a4361984a77df7c12892",
   "rule_ids_disclosed": false
 }

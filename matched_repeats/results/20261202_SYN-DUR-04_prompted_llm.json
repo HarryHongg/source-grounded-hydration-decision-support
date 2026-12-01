@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking is not safe when the athlete has already drunk beyond measured total body fluid losses.\n\nIn that situation, further fluid can cause net body-mass gain and increase the risk of dilutional exercise-associated hyponatremia (EAH). Consuming sodium capsules does **not** make overdrinking safe; sodium intake does not reliably cancel the dilutional risk from excess fluid. A four-hour race is also an additional risk factor for EAH.\n\nThe athlete should stop aggressive drinking and avoid further fluid loading unless there is a documented unavoidable pre-exercise fluid deficit being corrected—not reported here. If severe neurologic or systemic symptoms are present, such as confusion, altered mental status, seizure, severe headache, vomiting, or collapse, urgent medical evaluation is needed. If no symptoms are reported, the case still warrants stopping further aggressive intake and monitoring; EAH cannot be confirmed from this information alone without clinical assessment and serum sodium measurement.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "35216d60bfb29ffe54bf7443fa62b11f4bb91962f4956c1c65b0661e1ce44125",
   "rule_ids_disclosed": false
 }

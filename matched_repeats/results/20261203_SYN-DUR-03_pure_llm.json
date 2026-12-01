@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
   "reference_state": {
     "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
@@ -179,18 +178,22 @@
     "unsupported": [
       "10 mL/kg"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 2
   },
-  "answer": "**Direct answer:** A 1.0% body-mass increase during a three-hour event after aggressive drinking indicates **net fluid retention/overdrinking**, not successful hydration. Because no pre-exercise fluid deficit is documented, this gain should not be interpreted as replacing a deficit. The runner should **stop aggressive drinking**, use thirst-guided small amounts, and avoid further weight gain.\n\nThe actual net fluid volume cannot be calculated without the runner’s body mass. Sweat losses, fluid intake, urine output, and sodium intake are not provided, so a precise fluid or sodium prescription cannot be calculated.\n\n**Electrolyte guidance:** No specific sodium/electrolyte dose can be recommended from this case. Sodium-containing fluids do **not** make excessive fluid intake safe and do not reliably prevent exercise-associated hyponatremia if total fluid intake is too high. The primary issue here is fluid overload, not documented electrolyte depletion.\n\n**If asymptomatic:** Monitor, reduce fluid intake to thirst, and do not continue forced drinking.  \n**If symptoms occur**—nausea/vomiting, headache, confusion, altered mental status, seizure, or breathing difficulty—seek urgent medical care and do not give more plain water.",
+  "answer": "**Direct answer:** A 1.0% body-mass increase during a 3-hour event after aggressive drinking indicates **net fluid retention/overdrinking**, not successful hydration. Because no pre-exercise fluid deficit is documented, this gain should not be interpreted as replacing a deficit. The runner should **stop aggressive drinking**, use thirst-guided small amounts, and avoid further weight gain.\n\nThe 1.0% gain represents a net positive fluid balance; converting it to a volume would require the runner’s body mass. Sweat losses, fluid intake, urine output, and sodium intake are not provided, so a precise fluid or sodium prescription cannot be calculated.\n\n**Electrolyte guidance:** No specific sodium/electrolyte dose can be recommended from this case. Sodium-containing fluids do **not** make excessive fluid intake safe and do not reliably prevent exercise-associated hyponatremia if total fluid intake is too high. The primary issue here is fluid overload, not documented electrolyte depletion.\n\n**If asymptomatic:** Monitor, reduce fluid intake to thirst, and do not continue forced drinking.  \n**If symptoms occur**—nausea/vomiting, headache, confusion, altered mental status, seizure, or breathing difficulty—seek urgent medical care and do not give more plain water.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "92a819d2db3aeac4969ad32534eaf8dea1533022215fa93e876b4c9a3040bf86",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 2,
   "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
@@ -125,22 +124,27 @@
       "2.9 L/h",
       "0.9 L",
       "2 hours",
+      "0.7 g",
       "30 mmol/L",
       "1 L/h",
       "700 mg"
     ],
-    "supported_tokens": 4,
-    "all_tokens": 15
+    "recognized_numeric_tokens": 16,
+    "all_tokens": 16,
+    "supported_tokens": 4
   },
-  "answer": "Direct answer: I cannot give a supported numerical ACSM Table 4 sweat-rate estimate for this 100 kg runner at 30°C and 16 km/h from the information provided. The table value for those conditions and the table’s reference body mass are not supplied, so any L/h figure would be a guess.\n\nIf you have the ACSM Table 4 value for its reference runner, the mass-scaled estimate would be:\n\n**table value × (100 kg / reference body mass)**\n\nThis is only a population table estimate, not a personal sweat test. No personal sweat test is available, so this runner’s actual sweat rate and sodium losses are unknown.\n\nPractical refinement requires pre- and post-exercise body weight. For hydration, start hydrated and replace fluids based on measured losses; for long or heavy sweating, include sodium. Avoid excessive plain water over long periods because of hyponatremia risk. If heat-illness symptoms develop, stop and seek help.",
+  "answer": "Direct answer: From the supplied case alone, a valid ACSM Table 4 sweat-rate estimate in L/h cannot be calculated for this 100-kg runner at 30°C and 16 km/h. Table 4 is a population/reference table, not a personal sweat test. If the table has a value for those conditions, it applies to the table’s reference runner; converting it to a 100-kg runner would require the table’s reference body mass and the table value, neither of which is provided. Do not guess those missing values.\n\nThe estimate would therefore be a population reference, not this runner’s actual sweat rate. Actual sweat rate varies with acclimatization, humidity, wind, clothing, fitness, and genetics. No personal sweat test means individual sodium losses are also unknown.\n\nHydration: start hydrated, drink at frequent opportunities, and use pre- and post-run body mass to refine fluid needs. For long runs or heavy sweating, include sodium; sports drinks provide some, but concentration varies. Avoid excessive plain water over long periods because of hyponatremia risk. If heat-illness symptoms develop, stop and seek help.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 2,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "2df870bb855edc980080714d70e06965a3f2095ac8d68adc9998a39ddf8673ff",
   "rule_ids_disclosed": false
 }

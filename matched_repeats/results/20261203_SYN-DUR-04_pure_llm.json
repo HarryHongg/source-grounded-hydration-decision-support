@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
   "reference_state": {
     "question": "During a four-hour race, an athlete drank beyond measured total body fluid losses and also consumed sodium capsules. Is continued aggressive drinking safe?",
@@ -171,18 +170,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. Continued aggressive drinking beyond measured total body fluid losses is **not safe**, even if sodium capsules were also consumed.\n\nDrinking beyond losses creates a positive fluid balance. During a four-hour race, that can dilute serum sodium and lead to **exercise-associated hyponatremia (EAH)**. Sodium capsules may add some sodium, but they do **not reliably prevent dilutional hyponatremia** when fluid intake exceeds fluid losses, and the capsule dose/timing is not provided. They also are not a substitute for medical treatment if hyponatremia develops.\n\nThe athlete should **stop aggressive drinking** and replace only measured losses or drink to thirst, with close monitoring. If there are symptoms such as confusion, severe headache, nausea/vomiting, seizure, altered mental status, collapse, or breathing difficulty, this is an urgent medical concern: do not give more fluids and seek emergency care. Serum sodium measurement would be needed to determine whether hyponatremia is present and how severe it is; exact intake, losses, sodium dose, and current symptoms are not provided, so the current sodium status cannot be determined from the case alone.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "0a55b8bfac6104cbf286fce76c65b29374b2021ced86d0ef100d0b73451cc0e6",
   "rule_ids_disclosed": false
 }

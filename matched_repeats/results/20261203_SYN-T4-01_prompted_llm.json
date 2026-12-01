@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
   "reference_state": {
     "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
@@ -138,18 +137,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 8,
+    "all_tokens": 8,
+    "supported_tokens": 8
   },
   "answer": "Using the ACSM Table 4 literature grid, a 70 kg runner at 28°C running 12.5 km/h has an approximate predicted sweat rate of **1.12 L/h**.\n\nThis is a **table-based population estimate**, not a personal measurement. Individual variance was not reported, and no personal sweat test is available. It applies within the table’s running domain: **50–90 kg, 18–28°C, 8.5–15 km/h**. Treat **1.12 L/h** as planning guidance only; a condition-matched sweat test would be needed for a personalized sweat rate.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 9,
-    "all_tokens": 9
+    "recognized_numeric_tokens": 8,
+    "all_tokens": 8,
+    "supported_tokens": 8
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "2b01d0942c27b7f4bf9eee475b4b19db0c2bd2130023447fab4e7b8cd62b74ee",
   "rule_ids_disclosed": false
 }

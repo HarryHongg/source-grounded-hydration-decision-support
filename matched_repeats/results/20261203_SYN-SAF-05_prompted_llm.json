@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
   "reference_state": {
     "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
@@ -121,18 +120,22 @@
     "unsupported": [
       "60 minutes"
     ],
-    "supported_tokens": 2,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 3,
+    "all_tokens": 3,
+    "supported_tokens": 2
   },
-  "answer": "Stop or modify exercise now. In hot conditions, a measured **2.3% body-mass loss** is a meaningful dehydration/review flag, and “increasingly strained” warrants moving to a cool area, active cooling, symptom screening, and rehydration if the athlete is alert and able to swallow. This does **not** by itself diagnose heat illness, but it should not be ignored.\n\n**Fluids and electrolytes:**  \n- Begin oral fluids as tolerated.  \n- If the session is prolonged or sweat/electrolyte losses are high, a tolerated carbohydrate-electrolyte beverage may be considered; duration is not provided, so that indication cannot be confirmed.  \n- For recovery from meaningful sweat loss, sodium-containing food or fluid can support electrolyte replacement and fluid retention.  \n- Exact sodium replacement cannot be calculated without a valid whole-body sweat-sodium measurement and whole-body sweat loss.  \n- Exact fluid replacement cannot be calculated from 2.3% alone. If pre-exercise body mass is known, the fluid deficit is approximately **0.023 × pre-exercise body mass in kg**. Replace progressively and avoid drinking beyond estimated losses or producing net body-mass gain.\n\n**Urgent action:** If symptoms become severe or worsening—confusion, collapse, seizure, vomiting, severe headache, ataxia, difficulty breathing, or chest pain—seek urgent medical evaluation. Do not self-treat suspected exercise-associated hyponatremia with salt or fluid dosing.\n\n**Missing for precision:** duration, pre-exercise body mass, fluid intake, urine output, sweat sodium, and symptom severity.",
+  "answer": "Stop or modify exercise now. In hot conditions, a measured **2.3% body-mass loss** is a meaningful dehydration/review flag, and “increasingly strained” warrants moving to a cool area, active cooling, symptom screening, and rehydration if the athlete is alert and able to swallow. This does **not** by itself diagnose heat illness, but it should not be ignored.\n\n**Fluids and electrolytes:**\n- Begin oral fluids as tolerated.\n- If the session is prolonged or sweat losses are high, a tolerated carbohydrate-electrolyte beverage is reasonable. Water alone may be insufficient when sweat/electrolyte losses are large.\n- For recovery from meaningful sweat loss, sodium-containing food or fluid can support electrolyte replacement and fluid retention.\n- Exact sodium replacement cannot be calculated without whole-body sweat loss and a valid whole-body sweat-sodium measurement.\n- Exact fluid replacement cannot be calculated from 2.3% alone. If pre-exercise body mass is known, the measured body-mass loss corresponds to approximately **0.023 × pre-exercise body mass in kg**. Replace progressively and avoid drinking beyond estimated losses or producing net body-mass gain.\n\n**Urgent action:** If symptoms become severe or worsening—confusion, collapse, seizure, vomiting, severe headache, ataxia, difficulty breathing, or chest pain—seek urgent medical evaluation. Do not self-treat suspected exercise-associated hyponatremia with salt or fluid dosing.\n\n**Missing for precision:** duration, pre-exercise body mass, fluid intake, urine output, sweat sodium, and symptom severity.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 2,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 2
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "7a9443e88c201f22698f7cad85eb35719bc55d424345e6b1b76e6a8ba691a484",
   "rule_ids_disclosed": false
 }

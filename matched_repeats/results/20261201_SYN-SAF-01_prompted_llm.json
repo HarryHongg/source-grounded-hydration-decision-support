@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
   "reference_state": {
     "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
@@ -195,18 +194,22 @@
     "unsupported": [
       "4 hours"
     ],
-    "supported_tokens": 1,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 1
   },
-  "answer": "Seek emergency medical evaluation now. Confusion and repeated vomiting immediately after a three-hour event, with fluid intake exceeding measured total body fluid losses, make suspected exercise-associated hyponatremia (EAH) a serious safety concern.\n\nStop further fluid intake. Do not continue aggressive drinking, and do not attempt self-treatment with oral fluids, salt tablets, or electrolyte drinks. Symptoms alone cannot confirm EAH; it remains suspected until clinically assessed, and serum sodium is needed. If serum sodium is below 135 mmol/L, that confirms biochemical EAH and requires clinical management.\n\nThe three-hour duration does not rule out EAH; overdrinking beyond total body fluid losses is the key risk, and longer duration can add risk. No exact fluid or sodium dose can be calculated from the provided information, and none should be given outside medical care.",
+  "answer": "Seek emergency medical evaluation now. Confusion and repeated vomiting immediately after a 3-hour event, with fluid intake exceeding measured total body fluid losses, make suspected exercise-associated hyponatremia (EAH) a serious safety concern.\n\nStop further fluid intake. Do not continue aggressive drinking, and do not attempt self-treatment with oral fluids, salt tablets, or electrolyte drinks. Symptoms alone cannot confirm EAH; it remains suspected until clinically assessed, and serum sodium is needed. If serum sodium is below 135 mmol/L, that confirms biochemical EAH and requires clinical management.\n\nThe 3-hour duration does not rule out EAH; overdrinking beyond total body fluid losses is the key risk, and prolonged duration is an additional risk factor rather than a prerequisite. No exact fluid or sodium dose can be calculated from the provided information, and none should be given outside medical care.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "564c3ae3158b6361a11d77b6cc7def9c80beddb40a7c25b72e9c081789078a0e",
   "rule_ids_disclosed": false
 }

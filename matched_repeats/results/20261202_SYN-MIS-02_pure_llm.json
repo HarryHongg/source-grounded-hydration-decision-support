@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "An exact sweat rate cannot be calculated from the provided information.\n\nSweat rate requires the change in body mass over the exercise period plus any fluid consumed during that period. Here, pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. Without those missing measurements, the sweat loss and therefore the exact sweat rate are indeterminate.\n\nThe only supportable conclusions are:\n- The athlete exercised for 60 minutes.\n- Pre-exercise body mass was 65 kg.\n- No exact sweat rate, sweat volume, or individualized fluid-replacement prescription can be derived from these data alone.\n\nTo calculate it, you would need at least post-exercise mass and fluid intake during the session; urine output would also matter if measured.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "d23b987e679ca7eddcd3ace2a6b11b5d07b90f3efe91a90ddbb81f15fd2bd6dc",
   "rule_ids_disclosed": false
 }

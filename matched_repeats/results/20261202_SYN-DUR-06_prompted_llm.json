@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
   "reference_state": {
     "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
@@ -125,20 +124,24 @@
     "numeric": false,
     "unsupported": [
       "0.3 L/h",
-      "0.3 L"
+      "0.3 L per hour"
     ],
-    "supported_tokens": 4,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 4
   },
-  "answer": "The planned drinking rate is too high relative to the supplied estimate: **1.0 L/h is greater than the estimated total body fluid loss rate of 0.7 L/h**. If that estimate is accurate and there is no documented unavoidable pre-exercise fluid deficit being corrected, this means intake would exceed estimated total body fluid losses.\n\nThat is overdrinking relative to estimated losses and raises the risk of exercise-associated hyponatremia, especially with prolonged exercise. Do not continue aggressive drinking at **1.0 L/h**. Adjust intake downward so it does not exceed estimated losses; **0.7 L/h would match the estimate**, but this is not a universal prescription.\n\nFor a precise individual drinking rate, you need measured pre- and post-exercise body mass, fluid intake, and urine output to calculate sweat loss. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation and do not self-treat by drinking more.",
+  "answer": "Based on the supplied estimate, the planned drinking rate is too high: **1.0 L/h exceeds the estimated total body fluid loss of 0.7 L/h**. If that estimate is accurate and there is no documented unavoidable pre-exercise fluid deficit being corrected, this would create a net positive fluid balance.\n\nThat is overdrinking relative to estimated losses and increases the risk of exercise-associated hyponatremia, especially with prolonged exercise. Do not continue aggressive drinking at 1.0 L/h. Adjust intake downward so it does not exceed estimated losses; **0.7 L/h would match the estimate**, but this is not a universal prescription.\n\nFor a precise individual rate, use measured pre- and post-exercise body mass, fluid intake, and urine output to calculate sweat loss. If severe neurologic or systemic symptoms occur during or after exercise, seek urgent medical evaluation and do not self-treat by drinking more.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
-  "answer_concepts_hit": false,
+  "rewrites": 1,
+  "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "975236e12c2331128a7d34c93169a6606bb452bde1359e450b2bbbb1666386be",
   "rule_ids_disclosed": false
 }

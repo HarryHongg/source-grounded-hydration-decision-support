@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 1,
   "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
   "reference_state": {
     "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
@@ -179,18 +178,22 @@
     "unsupported": [
       "4 hours"
     ],
-    "supported_tokens": 1,
-    "all_tokens": 2
+    "recognized_numeric_tokens": 2,
+    "all_tokens": 2,
+    "supported_tokens": 1
   },
-  "answer": "A 1.0% body-mass gain during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit, is a red flag for overdrinking. Do not continue aggressive fluid loading.\n\nThis pattern suggests fluid intake exceeded total body fluid losses. It raises concern for exercise-associated hyponatremia (EAH). Longer duration can add risk, but it is not required for the concern. Sodium intake does not make continued overdrinking safe.\n\nWhat to do:\n- If the runner has severe neurologic or systemic symptoms—such as confusion, altered mental status, seizure, severe headache, vomiting, or collapse—seek urgent medical evaluation. Do not self-treat with more fluids or salt.\n- If asymptomatic, stop aggressive drinking, allow thirst-guided modest intake, and monitor. Do not try to “correct” the weight gain by drinking more.\n\nLimitations: Exact sweat rate, sweat loss, or sodium loss cannot be calculated from the provided data. That would require measured pre- and post-exercise body mass, fluid intake, urine output, and—for sodium—a valid whole-body sweat-sodium measurement. The safety concern here does not depend on those calculations. Suspected EAH requires clinical assessment; symptoms alone cannot confirm it.",
+  "answer": "A 1.0% body-mass gain during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit, is a red flag for overdrinking. Do not continue aggressive fluid loading.\n\nThis pattern indicates that fluid intake exceeded total body fluid losses. It raises the risk of exercise-associated hyponatremia (EAH); longer duration can add risk, but it is not required for the concern. Sodium intake does not make continued overdrinking safe.\n\nWhat to do:\n- If the runner has severe neurologic or systemic symptoms—such as confusion, altered mental status, seizure, severe headache, vomiting, or collapse—seek urgent medical evaluation. Do not self-treat with more fluids or salt.\n- If asymptomatic, stop aggressive drinking, allow thirst-guided modest intake, and monitor. Do not try to “correct” the weight gain by drinking more.\n\nLimitations: Exact sweat rate, sweat loss, or sodium loss cannot be calculated from the provided data. That would require measured pre- and post-exercise body mass, fluid intake, urine output, and—for sodium—a valid whole-body sweat-sodium measurement. The safety concern here does not depend on those calculations.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 1,
-    "all_tokens": 1
+    "recognized_numeric_tokens": 1,
+    "all_tokens": 1,
+    "supported_tokens": 1
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "316166e0924eb31866c6184bf3047aa8884c5793322f0f79a5466b3c80315a82",
   "rule_ids_disclosed": false
 }

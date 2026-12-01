@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261202,
   "status": "completed",
-  "rewrites": 0,
   "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
   "reference_state": {
     "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
@@ -151,18 +150,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
   "answer": "The measured drop is **1.2 kg** (60.0 − 58.8 kg), which is **2.0% of starting body mass**. This is exercise-associated body-mass loss and sits at the approximate **2% threshold** used as a context-sensitive hydration review flag.\n\nIt suggests meaningful fluid loss, but it does **not by itself diagnose dehydration severity, heat illness, or guaranteed impairment**. Because the player is still exercising in a warm environment, the loss may continue. Monitor symptoms and hydration status, use an individualized drinking plan rather than a fixed universal rate, and avoid drinking enough to gain weight during exercise. If conditions are actually hot or symptoms develop, stop/modify exposure, cool, and screen for heat illness.\n\nExact sweat loss or sweat rate cannot be calculated from these data alone; that would require fluid intake, urine output, and exercise duration.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "0c4f8604caa3b66e293437c6fecf6ec85cb7668a97fb0bba85ee1e851c76da57",
   "rule_ids_disclosed": false
 }

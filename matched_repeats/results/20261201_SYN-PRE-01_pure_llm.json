@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
   "reference_state": {
     "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
@@ -114,18 +113,22 @@
     "unsupported": [
       "2 hours"
     ],
-    "supported_tokens": 5,
-    "all_tokens": 6
+    "recognized_numeric_tokens": 6,
+    "all_tokens": 6,
+    "supported_tokens": 5
   },
-  "answer": "At 4 hours before the match, a reasonable pre-exercise fluid range for this 52-kg adolescent soccer player is about **5–7 mL/kg**:\n\n**260–364 mL** (roughly **9–12 fl oz**, or **1–1.5 cups**) of water, sipped gradually over the next few hours.\n\nIf urine is dark or no urine has been produced, an additional **3–5 mL/kg = 156–260 mL** may be considered before exercise, but it should not be forced. Plain water is usually adequate for this pre-match window. Electrolytes/sodium are mainly relevant with heavy sweating, heat, or a history of cramps; none of these is reported here.\n\nThis is a population-based estimate, not a personalized prescription. Actual needs depend on sweat rate, recent fluid intake, urine color, weather, and medical conditions, which are not provided. Avoid excessive plain water.",
+  "answer": "For this 16-year-old 52-kg soccer player with a match in 4 hours, a reasonable pre-exercise fluid range is **5–7 mL/kg**:\n\n**260–364 mL** (about **9–12 fl oz**, or **1–1.5 cups**) of water, taken gradually now.\n\nIf later, closer to the match, urine is dark or no urine has been produced, add **3–5 mL/kg = 156–260 mL** (about **5–9 fl oz**).\n\nPlain water is usually adequate for this pre-match window. Electrolytes/sodium are mainly relevant if there is heavy sweating, heat, or a history of cramps, none of which is reported here. This is a population-based estimate; actual needs depend on sweat rate, recent fluid intake, urine color, weather, and medical conditions, which are not provided. Avoid forcing excessive plain water.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
+  "rewrites": 1,
   "answer_concepts_hit": false,
   "warning_concepts_hit": "",
+  "frozen_first_seed_answer_sha256": "ce75d845fa9a6acddcfcfeff1aa1ddc0fb80b8262c8ee0c7cdb8c21c161eb264",
   "rule_ids_disclosed": false
 }

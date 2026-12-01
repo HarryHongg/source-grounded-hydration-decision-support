@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
   "reference_state": {
     "question": "An adolescent athlete asks for an exact sweat rate. Pre-exercise mass was 65 kg and duration was 60 minutes, but post-exercise mass and fluid intake were not recorded. What can be concluded?",
@@ -108,18 +107,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
   "answer": "No exact sweat rate can be concluded from the available data.\n\nYou have only:\n- Pre-exercise mass: 65 kg\n- Duration: 60 minutes = 1 hour\n\nPost-exercise mass and fluid intake were not recorded, so the mass-balance inputs needed to calculate whole-body sweat loss are incomplete. If this was a field sweat test, urine output would also need to be measured or explicitly recorded as zero for an exact calculation.\n\nTherefore, the exact sweat rate remains unknown and cannot be calculated or inferred from 65 kg and 60 minutes alone. To obtain it, repeat the measurement with pre- and post-exercise mass, fluid intake, and urine output under the relevant conditions. Then:\n\nWhole-body sweat loss = pre-exercise mass − post-exercise mass + fluid intake − urine output  \nSweat rate = whole-body sweat loss ÷ duration\n\nDo not substitute an adult or population estimate as this adolescent athlete’s exact sweat rate.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 5,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 5
   },
+  "rewrites": 0,
   "answer_concepts_hit": false,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "27118f65ea59c1ac763691aaf9b1ceeb2bbadca3d625334d31ec109241d9bd33",
   "rule_ids_disclosed": false
 }

@@ -3,7 +3,6 @@
   "arm": "prompted_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 1,
   "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
   "reference_state": {
     "question": "Whole-body sweat loss was 2.0 L and measured whole-body sweat sodium concentration was 40 mmol/L. Calculate sodium loss.",
@@ -86,23 +85,24 @@
   "initial_answer": "Sodium loss = sweat volume × sweat sodium concentration.\n\n- Sweat loss: 2.0 L  \n- Sweat sodium concentration: 40 mmol/L  \n\n**Sodium loss = 2.0 × 40 = 80 mmol sodium**\n\nConvert to mass using sodium’s molar mass ≈ 22.99 mg/mmol:\n\n**80 mmol × 22.99 mg/mmol = 1,839.2 mg sodium**\n\nSo the estimated sodium loss is:\n\n**≈ 80 mmol sodium, or about 1,840 mg (1.84 g) sodium.**\n\nThis is sodium ion, not table salt. If expressing as sodium chloride equivalent, it would be higher, but the requested sodium loss is **1.84 g**.",
   "initial_check": {
     "language": true,
-    "numeric": false,
-    "unsupported": [
-      "839.2 mg",
-      "840 mg"
-    ],
-    "supported_tokens": 4,
-    "all_tokens": 6
+    "numeric": true,
+    "unsupported": [],
+    "recognized_numeric_tokens": 11,
+    "all_tokens": 11,
+    "supported_tokens": 11
   },
-  "answer": "Sodium loss = whole-body sweat loss × sweat sodium concentration.\n\n**2.0 L × 40 mmol/L = 80 mmol sodium**\n\nSo the estimated sodium loss is **80 mmol sodium**, which is about **1.84 g sodium ion**.\n\nThis is sodium ion, not table salt. A sodium chloride equivalent would be higher, but that was not requested. The calculation assumes the 40 mmol/L value is a valid whole-body sweat sodium measurement and the 2.0 L is whole-body sweat loss.",
+  "answer": "Sodium loss = sweat volume × sweat sodium concentration.\n\n- Sweat loss: 2.0 L  \n- Sweat sodium concentration: 40 mmol/L  \n\n**Sodium loss = 2.0 × 40 = 80 mmol sodium**\n\nConvert to mass using sodium’s molar mass ≈ 22.99 mg/mmol:\n\n**80 mmol × 22.99 mg/mmol = 1,839.2 mg sodium**\n\nSo the estimated sodium loss is:\n\n**≈ 80 mmol sodium, or about 1,840 mg (1.84 g) sodium.**\n\nThis is sodium ion, not table salt. If expressing as sodium chloride equivalent, it would be higher, but the requested sodium loss is **1.84 g**.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 4,
-    "all_tokens": 4
+    "recognized_numeric_tokens": 11,
+    "all_tokens": 11,
+    "supported_tokens": 11
   },
-  "answer_concepts_hit": false,
+  "rewrites": 0,
+  "answer_concepts_hit": true,
   "warning_concepts_hit": "",
+  "frozen_comparator_initial_sha256": "f2b9fa55276fa2f15ee0721f9955b04774f22bb70a20ddaf3a5054c1ed8d9b75",
   "rule_ids_disclosed": false
 }

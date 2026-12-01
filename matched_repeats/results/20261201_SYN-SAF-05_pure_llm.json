@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261201,
   "status": "completed",
-  "rewrites": 1,
   "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
   "reference_state": {
     "question": "During exercise in hot conditions, measured body-mass loss reached 2.3% and the athlete feels increasingly strained.",
@@ -122,18 +121,22 @@
       "1 kg",
       "1 L"
     ],
-    "supported_tokens": 3,
-    "all_tokens": 5
+    "recognized_numeric_tokens": 5,
+    "all_tokens": 5,
+    "supported_tokens": 3
   },
-  "answer": "Stop exercise now, move to a cool shaded or air-conditioned area, and begin cooling. A measured body-mass loss of **2.3%** during hot exercise is significant—it exceeds the commonly used **~2%** threshold for dehydration/heat strain—and “increasingly strained” is a warning sign.\n\nIf the athlete is alert and able to swallow, start oral rehydration with a **sodium-containing fluid**, such as a commercial sports drink or oral rehydration solution, in small frequent sips. Avoid forcing large amounts of plain water only. If there is confusion, loss of coordination, collapse, vomiting, seizure, or altered consciousness, treat it as a possible heat emergency: call emergency services and cool aggressively; do not rely on oral fluids.\n\nExact fluid volume cannot be calculated from **2.3% alone**. If pre-exercise body mass is known as **M**, the mass deficit is approximately **0.023 × M** in the same mass units. Rehydration after exercise is often estimated as somewhat more than that deficit, spread over hours, but this is a general estimate and must be adjusted for ongoing losses, urine output, and clinical status.\n\nElectrolyte needs cannot be personalized without more information such as exercise duration, sweat rate, sweat sodium concentration, and medical history. Sodium-containing fluids are reasonable here because of hot exercise and increasing strain. Seek medical evaluation if symptoms do not improve quickly or worsen.",
+  "answer": "Stop exercise now, move to a cool shaded/air-conditioned area, and begin cooling. A measured body-mass loss of **2.3%** in hot conditions is significant—it exceeds the commonly used ~2% threshold for dehydration/heat strain—and “increasingly strained” is a warning sign.\n\nIf the athlete is alert and able to swallow, start oral rehydration with a **sodium-containing fluid** such as a commercial sports drink or oral rehydration solution, in small frequent sips. Avoid forcing large amounts of plain water only. If there is confusion, loss of coordination, collapse, vomiting, seizure, or altered consciousness, treat it as a possible heat emergency: call emergency services and cool aggressively; do not rely on oral fluids.\n\nExact fluid volume cannot be calculated from **2.3% alone**. If pre-exercise body mass is known, the deficit is about **2.3% of that mass**; converting that mass deficit to fluid volume requires assumptions. Rehydration after exercise is often estimated at **1.25–1.5 times** that deficit, spread over hours, but this is a general estimate and must be adjusted for ongoing losses, urine output, and clinical status.\n\nElectrolyte needs cannot be personalized without more information such as exercise duration, sweat rate, sweat sodium concentration, and medical history. Sodium-containing fluids are reasonable here because of hot exercise and increasing strain. Seek medical evaluation if symptoms do not improve quickly or worsen.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 3,
-    "all_tokens": 3
+    "recognized_numeric_tokens": 4,
+    "all_tokens": 4,
+    "supported_tokens": 4
   },
+  "rewrites": 1,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_first_seed_answer_sha256": "1dbaae06cfd7748529aa6c2cfca8674996863fbc2b968dcf03f02592a3d9d967",
   "rule_ids_disclosed": false
 }

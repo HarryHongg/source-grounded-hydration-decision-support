@@ -3,7 +3,6 @@
   "arm": "pure_llm",
   "seed": 20261203,
   "status": "completed",
-  "rewrites": 0,
   "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
   "reference_state": {
     "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
@@ -77,18 +76,22 @@
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
   "answer": "No. A single fixed drinking rate for every player—regardless of body size or position—is not evidence-based and can be unsafe.\n\nFluid needs vary with individual sweat rate, body size, work rate, fitness, acclimatization, weather, clothing, and training duration. A team-wide fixed rate will be too high for some players, risking overhydration and dilutional hyponatremia, and too low for others, risking dehydration and heat strain. Position and body size may influence sweat losses, but they do not by themselves determine a safe drinking rate.\n\nElectrolyte needs also vary. Sodium replacement is most relevant for prolonged or hot training and for players with high sweat losses or salty sweat. A universal fixed electrolyte rate is not appropriate without individual data.\n\nBetter approach: individualize hydration using measured sweat rates from representative sessions, adjust for conditions, and allow drinking to thirst with scheduled fluid access. To calculate individual rates, you would need at least training duration, fluid consumed, body-mass change, and environmental conditions; for sodium, sweat sodium or a validated estimate. Those data are not provided in the case, but their absence does not change the conclusion: do not require every player to drink exactly the same fixed rate. If a player develops severe symptoms such as confusion, collapse, or persistent vomiting after drinking, seek urgent medical care.",
   "final_check": {
     "language": true,
     "numeric": true,
     "unsupported": [],
-    "supported_tokens": 0,
-    "all_tokens": 0
+    "recognized_numeric_tokens": 0,
+    "all_tokens": 0,
+    "supported_tokens": 0
   },
+  "rewrites": 0,
   "answer_concepts_hit": true,
   "warning_concepts_hit": true,
+  "frozen_comparator_initial_sha256": "9dbe864670868170901bbd8ed6e7185542fa775b63f50108388d56d1fac5cef1",
   "rule_ids_disclosed": false
 }
