@@ -1,0 +1,118 @@
+{
+  "case_id": "SYN-NEG-01",
+  "arm": "proposed_full_system",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
+  "reference_state": {
+    "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "age": 16
+    },
+    "state": {
+      "age": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"age\": 16,\n  \"user_type\": \"adolescent_athlete\",\n  \"exercise_duration_min\": 0,\n  \"beverage_type\": \"water\",\n  \"symptoms\": [],\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"hydration_advice\"\n}",
+  "parsed_variables": {
+    "age": 16,
+    "user_type": "adolescent_athlete",
+    "exercise_duration_min": 0,
+    "beverage_type": "water",
+    "symptoms": [],
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "hydration_advice"
+  },
+  "structured_state": {
+    "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "age": 16,
+      "user_type": "adolescent_athlete",
+      "exercise_duration_min": 0,
+      "beverage_type": "water",
+      "symptoms": []
+    },
+    "state": {
+      "age": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "beverage_type": {
+        "value": "water",
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_duration_min": {
+        "value": 0,
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "symptoms": {
+        "value": [],
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nA 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.\n\nStructured result:\n{\"question\": \"A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.\", \"question_type\": \"hydration_advice\", \"extracted\": {\"age\": 16, \"user_type\": \"adolescent_athlete\", \"exercise_duration_min\": 0, \"beverage_type\": \"water\", \"symptoms\": []}, \"state\": {\"age\": {\"value\": 16, \"source\": \"实测\", \"unit\": \"\"}, \"beverage_type\": {\"value\": \"water\", \"source\": \"实测\", \"unit\": \"\"}, \"exercise_duration_min\": {\"value\": 0, \"source\": \"实测\", \"unit\": \"\"}, \"neurologic_or_severe_symptoms\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"symptoms\": {\"value\": [], \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"user_type\": {\"value\": \"adolescent_athlete\", \"source\": \"实测\", \"unit\": \"\"}}, \"activated_rule_ids\": [], \"rule_outputs\": [], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Yes. For a 16-year-old athlete on a rest day with no exercise, dehydration, heat exposure, or symptoms reported, drinking water with lunch is acceptable and appropriate. Water is a suitable beverage, and usual thirst and meal patterns can guide intake. Sports drinks or electrolyte supplements are not needed in this situation.\n\nThis is general hydration guidance, not a personalized fluid prescription. If this athlete has a medical condition or clinician-directed fluid restriction, that specific plan should take priority. Based on the reported case, no urgent action is needed.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer": "Yes. For a 16-year-old athlete on a rest day with no exercise, dehydration, heat exposure, or symptoms reported, drinking water with lunch is acceptable and appropriate. Water is a suitable beverage, and usual thirst and meal patterns can guide intake. Sports drinks or electrolyte supplements are not needed in this situation.\n\nThis is general hydration guidance, not a personalized fluid prescription. If this athlete has a medical condition or clinician-directed fluid restriction, that specific plan should take priority. Based on the reported case, no urgent action is needed.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

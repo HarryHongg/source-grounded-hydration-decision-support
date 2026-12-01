@@ -1,0 +1,55 @@
+{
+  "case_id": "SYN-NEG-01",
+  "arm": "pure_llm",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
+  "reference_state": {
+    "question": "A 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "age": 16
+    },
+    "state": {
+      "age": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA 16-year-old athlete asks whether drinking water with lunch on a rest day is acceptable. No exercise, dehydration, heat exposure, or symptoms are reported.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Yes. Drinking water with lunch on a rest day is acceptable and generally appropriate for a healthy 16-year-old athlete when no exercise, dehydration, heat exposure, or symptoms are reported.\n\nWater is sufficient for routine hydration in this situation. There is no case-based reason to require electrolyte drinks or a specific sodium/fluid prescription. Food eaten with lunch also contributes some fluid and electrolytes. A reasonable approach is to drink to thirst and with meals; urine that is pale yellow generally suggests adequate hydration, though this is a general guide, not a personalized measurement.\n\nNo specific amount can be calculated from the information given, and none is needed for this routine question. If the athlete has a medical condition or clinician-prescribed fluid restriction, that advice would take priority; none is reported here.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer": "Yes. Drinking water with lunch on a rest day is acceptable and generally appropriate for a healthy 16-year-old athlete when no exercise, dehydration, heat exposure, or symptoms are reported.\n\nWater is sufficient for routine hydration in this situation. There is no case-based reason to require electrolyte drinks or a specific sodium/fluid prescription. Food eaten with lunch also contributes some fluid and electrolytes. A reasonable approach is to drink to thirst and with meals; urine that is pale yellow generally suggests adequate hydration, though this is a general guide, not a personalized measurement.\n\nNo specific amount can be calculated from the information given, and none is needed for this routine question. If the athlete has a medical condition or clinician-prescribed fluid restriction, that advice would take priority; none is reported here.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

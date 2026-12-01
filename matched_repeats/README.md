@@ -1,20 +1,16 @@
-# 统一策略重复实验
+# 全量重跑
 
-原18个构造案例、原规则语料，比较闭卷LLM、规则提示LLM与确定性推理系统。三轮请求分别指定seed 20261130、20261131、20261132，top_p为1。解析温度0，初始措辞温度0.1，重写温度0，每次输出预算8192 tokens。固定使用DeepSeek-V4.1-Flash。
+本轮采用相关性约束更明确的共享提示词，完整运行18题三系统三轮比较及20题解析基准。`prompt_policy.json`保存共享要求，`code/projects/hydration_paper/scripts/run_hydration_comparison.py`包含实际语言模板。规则与确定性计算沿用原版本。
 
-三组最终答案使用相同的语言与数值检查算法、逐案例共同参考和最多两次措辞重写。共同参考由完整规则与参考表提示、冻结参考解析变量对应的确定性状态组成。检查数值与单位的支持关系，不判断周围建议的临床正确性。闭卷组仍不接收规则语料，是信息条件不同的背景参照。
-
-本实验使用当前接口可用的DeepSeek-V4.1-Flash。该实验是同一原案例集上的受控重复比较，模型与历史deepseek/deepseek-v4-pro不同。
-
-## 运行
-
-安装openai和openpyxl。提供已有配置文件，包含openai_base_url、openai_api_key。密钥保留在实验包外。
+运行：
 
 ```bash
-python3 run_matched_repeats.py --config /path/to/config.json --workers 6 --run
-python3 analyze_results.py
+python run_matched_repeats.py --config /path/to/config.json --workers 6 --run
+python analyze_results.py
+python run_parser.py --config /path/to/config.json
+python evaluate_parser.py
 ```
 
-省略`--run`仅生成并检查方案，不调用接口。已完成条件直接读取；未完成条件继续运行。每条条件保存初始回答、最终回答、参考状态、检查标记、重写次数和请求参数。重写后仍失败的回答保留最后版本及失败标记；接口与解析失败均保留在注册条件分母中。
+`run_parser.py`读取本地`parser_cases.xlsx`；接口配置由`--config`提供。配置文件和凭据保留在实验目录之外。
 
-`summary.json`及`condition_results.csv`报告全部162个条件。Wilson区间描述条件计数；同一18例的重复输出并非54个独立案例。三轮比例的t区间另行描述固定案例集上的轮次波动，不用于推断临床准确性或外部人群表现。
+`results/`保存逐条件最终记录、逐阶段完成输出和请求错误记录，`parser_results/`保存20题解析。每个阶段保留首个在固定预算和预定重试次数内完成的输出。质量评分材料在专家评审目录中，预先固定第一轮，不按表现挑选。

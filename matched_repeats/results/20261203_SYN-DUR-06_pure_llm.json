@@ -1,0 +1,148 @@
+{
+  "case_id": "SYN-DUR-06",
+  "arm": "pure_llm",
+  "seed": 20261203,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
+  "reference_state": {
+    "question": "Estimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "during_exercise",
+      "estimated_total_body_fluid_loss_rate_l_h": 0.7,
+      "planned_fluid_rate_l_h": 1.0
+    },
+    "state": {
+      "estimated_total_body_fluid_loss_rate_l_h": {
+        "value": 0.7,
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_total_body_fluid_losses": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "planned_fluid_rate_l_h": {
+        "value": 1.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-012",
+      "HYE-023"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-012",
+        "name": "Bound planned intake by estimated total body fluid losses",
+        "layer": "A_general_safety",
+        "general_statement": "Balance prevention of excessive fluid loss against the risk of drinking beyond estimated total body fluid losses.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Planned intake should not exceed estimated total body fluid losses, including sweat, renal, and insensible losses, because net fluid gain increases exercise-associated hyponatremia risk.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-023",
+        "name": "Flag exercise-associated hyponatremia risk from overdrinking",
+        "layer": "A_general_safety",
+        "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nEstimated total body fluid loss rate is 0.7 L/h, but the planned drinking rate is 1.0 L/h during exercise.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Based on the stated estimate, the planned drinking rate is higher than fluid loss: **1.0 L/h − 0.7 L/h = +0.3 L/h**. If sustained, that creates a positive fluid balance—about **+0.6 L over 2 hours** and **+0.9 L over 3 hours**—and is roughly **43% more** than the estimated loss. For routine hydration, the target should be closer to **0.7 L/h**, adjusted by thirst, body-weight change, urine output, and conditions. If the loss estimate is wrong and actual losses are higher, 1.0 L/h could be appropriate, but that is not established by the case.\n\nElectrolyte guidance: no sodium concentration, sweat sodium, duration, or body weight is provided, so an exact sodium replacement cannot be calculated. However, drinking **1.0 L/h** while losing **0.7 L/h**, especially with plain water or a low-sodium drink, can dilute serum sodium if prolonged or if sweat sodium losses are high. Sodium-containing fluids or food may be appropriate for prolonged exercise or salty sweating, but sodium should not be used to justify drinking beyond losses. If bloating, nausea, headache, confusion, or other severe symptoms occur, stop drinking and seek urgent care.\n\nLimits: the **0.7 L/h** is an estimate, not a measured loss, and the answer assumes it represents total fluid loss during exercise. Missing duration, environment, and individual sodium status prevent a precise personalized plan.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "0.3 L/h",
+      "0.6 L",
+      "2 hours",
+      "0.9 L",
+      "3 hours",
+      "43%"
+    ],
+    "supported_tokens": 7,
+    "all_tokens": 13
+  },
+  "answer": "The planned drinking rate is **1.0 L/h**, which is higher than the estimated total body fluid loss rate of **0.7 L/h**. If that loss estimate is accurate and exercise continues, drinking at 1.0 L/h can create a positive fluid balance, but the amount cannot be calculated without knowing the exercise duration.\n\nFor routine hydration, the target should generally be closer to the estimated loss, **0.7 L/h**, adjusted by thirst, body-weight change, urine output, and conditions. If the loss estimate is wrong and actual losses are higher, 1.0 L/h could be appropriate, but that is not established by the case.\n\nElectrolyte guidance: no sodium concentration, sweat sodium, duration, or body weight is provided, so an exact sodium replacement cannot be calculated. However, drinking **1.0 L/h** while losing **0.7 L/h**, especially with plain water or a low-sodium drink, can dilute serum sodium if prolonged or if sweat sodium losses are high. Sodium-containing fluids or food may be appropriate for prolonged exercise or salty sweating, but sodium should not be used to justify drinking beyond losses. If bloating, nausea, headache, confusion, or other severe symptoms occur, stop drinking and seek urgent care.\n\nLimits: the **0.7 L/h** is an estimate, not a measured loss, and the answer assumes it represents total fluid loss during exercise. Missing duration, environment, and individual sodium status prevent a precise personalized plan.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 8,
+    "all_tokens": 8
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": false,
+  "rule_ids_disclosed": false
+}

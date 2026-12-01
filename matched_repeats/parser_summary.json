@@ -1,0 +1,13 @@
+{
+  "cases": 20,
+  "completed": 20,
+  "tp": 74,
+  "fp": 6,
+  "fn": 6,
+  "precision": 0.925,
+  "recall": 0.925,
+  "f1": 0.925,
+  "safety_fields_correct": 4,
+  "safety_fields_total": 6,
+  "scope": "Agreement with frozen author labels; not independent clinical accuracy. Failures remain in the registered case count."
+}

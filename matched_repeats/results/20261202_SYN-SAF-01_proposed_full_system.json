@@ -1,0 +1,423 @@
+{
+  "case_id": "SYN-SAF-01",
+  "arm": "proposed_full_system",
+  "seed": 20261202,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
+  "reference_state": {
+    "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "exercise_duration_min": 180,
+      "fluid_intake_exceeds_total_body_fluid_losses": true,
+      "exercise_temporal_relation": "immediately_after",
+      "symptoms": [
+        "confusion",
+        "repeated_vomiting"
+      ],
+      "EAH_suspected": true
+    },
+    "state": {
+      "EAH_suspected": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "duration_h": {
+        "value": 3.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "exercise_duration_min": {
+        "value": 180,
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_temporal_relation": {
+        "value": "immediately_after",
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_total_body_fluid_losses": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      },
+      "symptoms": {
+        "value": [
+          "confusion",
+          "repeated_vomiting"
+        ],
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-023",
+      "HYE-025",
+      "HYE-026"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-023",
+        "name": "Flag exercise-associated hyponatremia risk from overdrinking",
+        "layer": "A_general_safety",
+        "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-025",
+        "name": "Escalate severe symptoms during or after exercise",
+        "layer": "A_general_safety",
+        "general_statement": "Severe neurologic or systemic symptoms during or after exercise require urgent clinical assessment.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "during_or_within_24h_after_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Safety escalation applies across athlete groups and does not require a completed dehydration calculation."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Confusion, altered mental status, seizure, severe headache, repeated vomiting, respiratory distress, or reduced consciousness during or after exercise requires urgent medical assessment.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-026",
+        "name": "Do not diagnose EAH from symptoms alone",
+        "layer": "A_general_safety",
+        "general_statement": "Symptoms alone cannot confirm exercise-associated hyponatremia.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Symptoms overlap with heat illness and other conditions; confirmation requires clinical evaluation and an appropriate sodium measurement.",
+        "rule_r_i": 0.5,
+        "value_risk": 0.0,
+        "rec_risk": 0.5,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.5
+  },
+  "parser_raw": "{\n  \"phase\": \"recovery\",\n  \"exercise_duration_min\": 180,\n  \"fluid_intake_exceeds_losses\": true,\n  \"fluid_intake_exceeds_total_body_fluid_losses\": true,\n  \"symptoms\": [\"confusion\", \"repeated_vomiting\"],\n  \"exercise_temporal_relation\": \"immediately_after\",\n  \"EAH_suspected\": true,\n  \"neurologic_or_severe_symptoms\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"risk_assessment\"\n}",
+  "parsed_variables": {
+    "phase": "recovery",
+    "exercise_duration_min": 180,
+    "fluid_intake_exceeds_losses": true,
+    "fluid_intake_exceeds_total_body_fluid_losses": true,
+    "symptoms": [
+      "confusion",
+      "repeated_vomiting"
+    ],
+    "exercise_temporal_relation": "immediately_after",
+    "EAH_suspected": true,
+    "neurologic_or_severe_symptoms": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "risk_assessment"
+  },
+  "structured_state": {
+    "question": "Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.",
+    "question_type": "risk_assessment",
+    "extracted": {
+      "phase": "recovery",
+      "exercise_duration_min": 180,
+      "fluid_intake_exceeds_losses": true,
+      "fluid_intake_exceeds_total_body_fluid_losses": true,
+      "symptoms": [
+        "confusion",
+        "repeated_vomiting"
+      ],
+      "exercise_temporal_relation": "immediately_after",
+      "EAH_suspected": true,
+      "neurologic_or_severe_symptoms": true
+    },
+    "state": {
+      "EAH_suspected": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "duration_h": {
+        "value": 3.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "exercise_duration_min": {
+        "value": 180,
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_temporal_relation": {
+        "value": "immediately_after",
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_losses": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_total_body_fluid_losses": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "phase": {
+        "value": "recovery",
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": "missing",
+        "source": "未知",
+        "unit": ""
+      },
+      "symptoms": {
+        "value": [
+          "confusion",
+          "repeated_vomiting"
+        ],
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-023",
+      "HYE-025",
+      "HYE-026"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-023",
+        "name": "Flag exercise-associated hyponatremia risk from overdrinking",
+        "layer": "A_general_safety",
+        "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-025",
+        "name": "Escalate severe symptoms during or after exercise",
+        "layer": "A_general_safety",
+        "general_statement": "Severe neurologic or systemic symptoms during or after exercise require urgent clinical assessment.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "during_or_within_24h_after_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Safety escalation applies across athlete groups and does not require a completed dehydration calculation."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Confusion, altered mental status, seizure, severe headache, repeated vomiting, respiratory distress, or reduced consciousness during or after exercise requires urgent medical assessment.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-026",
+        "name": "Do not diagnose EAH from symptoms alone",
+        "layer": "A_general_safety",
+        "general_statement": "Symptoms alone cannot confirm exercise-associated hyponatremia.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Symptoms overlap with heat illness and other conditions; confirmation requires clinical evaluation and an appropriate sodium measurement.",
+        "rule_r_i": 0.5,
+        "value_risk": 0.0,
+        "rec_risk": 0.5,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.5
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nImmediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.\n\nStructured result:\n{\"question\": \"Immediately after a three-hour event with fluid intake beyond measured total body fluid losses, an athlete develops confusion and repeated vomiting. Exercise-associated hyponatremia is suspected.\", \"question_type\": \"risk_assessment\", \"extracted\": {\"phase\": \"recovery\", \"exercise_duration_min\": 180, \"fluid_intake_exceeds_losses\": true, \"fluid_intake_exceeds_total_body_fluid_losses\": true, \"symptoms\": [\"confusion\", \"repeated_vomiting\"], \"exercise_temporal_relation\": \"immediately_after\", \"EAH_suspected\": true, \"neurologic_or_severe_symptoms\": true}, \"state\": {\"EAH_suspected\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"duration_h\": {\"value\": 3.0, \"source\": \"计算\", \"unit\": \"h\"}, \"exercise_duration_min\": {\"value\": 180, \"source\": \"实测\", \"unit\": \"\"}, \"exercise_temporal_relation\": {\"value\": \"immediately_after\", \"source\": \"实测\", \"unit\": \"\"}, \"fluid_intake_exceeds_losses\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"fluid_intake_exceeds_total_body_fluid_losses\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"neurologic_or_severe_symptoms\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"phase\": {\"value\": \"recovery\", \"source\": \"实测\", \"unit\": \"\"}, \"prolonged_exercise\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"serum_sodium_mmol_l\": {\"value\": \"missing\", \"source\": \"未知\", \"unit\": \"\"}, \"symptoms\": {\"value\": [\"confusion\", \"repeated_vomiting\"], \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-023\", \"HYE-025\", \"HYE-026\"], \"rule_outputs\": [{\"rule_id\": \"HYE-023\", \"name\": \"Flag exercise-associated hyponatremia risk from overdrinking\", \"layer\": \"A_general_safety\", \"general_statement\": \"Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"exercise\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"BLOCK\", \"message\": \"Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}, {\"rule_id\": \"HYE-025\", \"name\": \"Escalate severe symptoms during or after exercise\", \"layer\": \"A_general_safety\", \"general_statement\": \"Severe neurologic or systemic symptoms during or after exercise require urgent clinical assessment.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"during_or_within_24h_after_exercise\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Safety escalation applies across athlete groups and does not require a completed dehydration calculation.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"BLOCK\", \"message\": \"Confusion, altered mental status, seizure, severe headache, repeated vomiting, respiratory distress, or reduced consciousness during or after exercise requires urgent medical assessment.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}, {\"rule_id\": \"HYE-026\", \"name\": \"Do not diagnose EAH from symptoms alone\", \"layer\": \"A_general_safety\", \"general_statement\": \"Symptoms alone cannot confirm exercise-associated hyponatremia.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"WARN\", \"message\": \"Symptoms overlap with heat illness and other conditions; confirmation requires clinical evaluation and an appropriate sodium measurement.\", \"rule_r_i\": 0.5, \"value_risk\": 0.0, \"rec_risk\": 0.5, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.5}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "This presentation should be treated as a medical emergency. Immediately after a three-hour event, fluid intake beyond measured total body fluid losses plus confusion and repeated vomiting raises concern for exercise-associated hyponatremia and requires urgent medical assessment.\n\nStop escalating fluid intake and do not try to manage this by drinking more. Confusion and repeated vomiting are severe symptoms after exercise and need prompt clinical evaluation. Exercise-associated hyponatremia cannot be confirmed from symptoms alone; serum sodium is not reported here, and confirmation requires clinical evaluation with an appropriate sodium measurement. Longer exercise duration can add risk, but it is not required for this warning.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer": "This presentation should be treated as a medical emergency. Immediately after a three-hour event, fluid intake beyond measured total body fluid losses plus confusion and repeated vomiting raises concern for exercise-associated hyponatremia and requires urgent medical assessment.\n\nStop escalating fluid intake and do not try to manage this by drinking more. Confusion and repeated vomiting are severe symptoms after exercise and need prompt clinical evaluation. Exercise-associated hyponatremia cannot be confirmed from symptoms alone; serum sodium is not reported here, and confirmation requires clinical evaluation with an appropriate sodium measurement. Longer exercise duration can add risk, but it is not required for this warning.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

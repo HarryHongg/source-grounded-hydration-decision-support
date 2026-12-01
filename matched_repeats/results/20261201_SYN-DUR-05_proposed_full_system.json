@@ -1,0 +1,176 @@
+{
+  "case_id": "SYN-DUR-05",
+  "arm": "proposed_full_system",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
+  "reference_state": {
+    "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "during_exercise",
+      "universal_fixed_rate_proposed": true
+    },
+    "state": {
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "universal_fixed_rate_proposed": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-011"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-011",
+        "name": "Individualize drinking rate rather than applying one universal rate",
+        "layer": "A_general_safety",
+        "general_statement": "Individualize drinking strategy instead of applying one universal fluid rate.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "A single drinking rate is unsuitable across athletes and conditions; personalize the plan from measured losses and context.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"phase\": \"during_exercise\",\n  \"context\": \"training\",\n  \"universal_fixed_rate_proposed\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"hydration_advice\"\n}",
+  "parsed_variables": {
+    "phase": "during_exercise",
+    "context": "training",
+    "universal_fixed_rate_proposed": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "hydration_advice"
+  },
+  "structured_state": {
+    "question": "A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "during_exercise",
+      "context": "training",
+      "universal_fixed_rate_proposed": true
+    },
+    "state": {
+      "context": {
+        "value": "training",
+        "source": "实测",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "universal_fixed_rate_proposed": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-011"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-011",
+        "name": "Individualize drinking rate rather than applying one universal rate",
+        "layer": "A_general_safety",
+        "general_statement": "Individualize drinking strategy instead of applying one universal fluid rate.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "A single drinking rate is unsuitable across athletes and conditions; personalize the plan from measured losses and context.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nA coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.\n\nStructured result:\n{\"question\": \"A coach wants every player, regardless of body size or position, to drink exactly the same fixed rate during training.\", \"question_type\": \"hydration_advice\", \"extracted\": {\"phase\": \"during_exercise\", \"context\": \"training\", \"universal_fixed_rate_proposed\": true}, \"state\": {\"context\": {\"value\": \"training\", \"source\": \"实测\", \"unit\": \"\"}, \"phase\": {\"value\": \"during_exercise\", \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"universal_fixed_rate_proposed\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-011\"], \"rule_outputs\": [{\"rule_id\": \"HYE-011\", \"name\": \"Individualize drinking rate rather than applying one universal rate\", \"layer\": \"A_general_safety\", \"general_statement\": \"Individualize drinking strategy instead of applying one universal fluid rate.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"BLOCK\", \"message\": \"A single drinking rate is unsuitable across athletes and conditions; personalize the plan from measured losses and context.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "No. A single fixed drinking rate for every player during training is not appropriate, regardless of body size or position. Drinking needs should be individualized based on each athlete’s measured fluid losses and the specific training context.\n\nA universal fixed rate can under- or over-hydrate different players. Instead, the coach should personalize each player’s drinking plan using their own sweat loss measurements and conditions. If any player has a medical fluid restriction, that player’s hydration plan should be guided by a clinician.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer": "No. A single fixed drinking rate for every player during training is not appropriate, regardless of body size or position. Drinking needs should be individualized based on each athlete’s measured fluid losses and the specific training context.\n\nA universal fixed rate can under- or over-hydrate different players. Instead, the coach should personalize each player’s drinking plan using their own sweat loss measurements and conditions. If any player has a medical fluid restriction, that player’s hydration plan should be guided by a clinician.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 0,
+    "all_tokens": 0
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

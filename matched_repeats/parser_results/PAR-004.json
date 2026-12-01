@@ -1,0 +1,56 @@
+{
+  "case_id": "PAR-004",
+  "question": "During the two-hour ride, fluid intake was 1.2 L and there was no urination.",
+  "gold": {
+    "sport": "cycling",
+    "phase": "during_exercise",
+    "exercise_duration_min": 120,
+    "fluid_intake_l": 1.2,
+    "urine_output_l": 0.0,
+    "urine_absent": true,
+    "question_type": "hydration_advice",
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ]
+  },
+  "designated_safety_fields": "",
+  "requested_model": "DeepSeek-V4.1-Flash",
+  "returned_model": "DeepSeek-V4.1-Flash",
+  "seed": 20261201,
+  "top_p": 1,
+  "temperature": 0,
+  "max_tokens": 16384,
+  "prompt": "Extract hydration- and electrolyte-related structured variables from the user's natural-language question.\n\nUser question:\nDuring the two-hour ride, fluid intake was 1.2 L and there was no urination.\n\nReturn a single JSON object and no other text.\n\nUse these standard variable names when the information is directly present:\n- Athlete: age, sex(male/female), sport, user_type(child_or_prepubescent/adolescent_athlete/adult_athlete), body_mass_kg.\n- Exercise: phase(pre_exercise/during_exercise/recovery), context(training/competition), exercise_duration_min, hours_before_exercise, intensity(low/moderate/high), environment(hot/warm/normal/cold), ambient_temperature_c, running_speed_kmh, rapid_rehydration_needed.\n- Mass balance: pre_mass_kg, post_mass_kg, fluid_intake_l, urine_output_l, whole_body_sweat_loss_l, body_mass_change_pct, body_mass_loss_pct, sweat_test_count, sweat_test_setting(field/laboratory), target_conditions_match_test.\n- Fluid plan: planned_fluid_rate_l_h, estimated_sweat_rate_l_h, estimated_total_body_fluid_loss_rate_l_h, fluid_intake_exceeds_losses, fluid_intake_exceeds_total_body_fluid_losses, unavoidable_pre_exercise_fluid_deficit, universal_fixed_rate_proposed, sodium_consumed, beverage_type(water/sports_drink/oral_rehydration_solution/energy_drink/other), carbohydrate_delivery_needed.\n- Pre-exercise follow-up: initial_pre_exercise_hydration_completed. Set it only when the earlier pre-exercise hydration step is explicitly reported as completed.\n- Sweat sodium: local_sweat_sodium_mmol_l, whole_body_sweat_sodium_mmol_l, validated_whole_body_conversion, exact_sodium_loss_requested, repeat_sweat_sodium_change_pct, conditions_changed.\n- Hydration observations: urine_absent, urine_concentrated, sweat_loss_category(low/moderate/high), meaningful_sweat_loss, exercise_induced_dehydration.\n- Safety: symptoms, exercise_temporal_relation(during/immediately_after/within_24h/unrelated), EAH_suspected, serum_sodium_mmol_l, neurologic_or_severe_symptoms.\n- Request flags: sweat_rate_requested, literature_sweat_rate_estimate_requested, personalized_plan_requested, exact_fluid_target_requested, universal_optimal_beverage_claim, adult_sweat_rate_assumed.\n- Exploratory sensitivity analysis: assumption_modifiers. Extract this object only when the user explicitly supplies named numeric multipliers; never create multiplier values.\n\nExtraction rules:\n1. Extract only variables that are directly stated in the user question or can be deterministically computed from directly stated values.\n2. Do not guess age, sex, body mass, sweat rate, sweat sodium, fluid intake, urine output, symptoms, environment, or diagnosis.\n3. Do not output variables with null values. Omit unavailable variables.\n4. If the user explicitly says a relevant value is unavailable, unmeasured, or withheld, output that variable with the string \"missing\". Do not create broad missing nutrient fields unless the user explicitly names those variables.\n5. If the user gives ambiguous information that cannot be normalized safely, output that variable with the string \"uncertain\" and include a short \"<variable>_note\" field explaining the ambiguity.\n6. Prefer extracting raw measurements. The deterministic engine will compute body-mass change, sweat loss, sweat rate, and sodium loss. If the input directly supplies a computed value, include it and add \"<variable>_source\": \"computed\".\n7. Preserve numeric values as numbers, not strings. Convert common units when the conversion is unambiguous.\n8. Use English values and snake_case values where practical, for example \"pre_training\", \"adolescent_athlete\", \"protein_powder\".\n9. Do not infer EAH or another diagnosis. Extract reported symptoms as an array. Set neurologic_or_severe_symptoms only when severe headache, repeated vomiting, confusion, altered mental status, seizure, respiratory distress, or reduced consciousness is directly reported.\n10. Set request flags from the user's explicit request, even when the requested calculation inputs are absent. For example, a request to calculate sweat rate sets sweat_rate_requested=true.\n11. Use arrays for multiple symptoms. Preserve explicit negative statements as false or zero when relevant, such as \"did not urinate\" -> urine_output_l=0 and urine_absent=true.\n12. Convert mL to L and minutes to numeric minutes only when unambiguous. Keep pre- and post-exercise mass distinct from general body mass.\n13. Set literature_sweat_rate_estimate_requested=true only when the user asks for a literature-table estimate from body mass, ambient temperature, and running speed. This estimate is distinct from a measured personal sweat-rate calculation.\n14. Preserve explicitly supplied assumption_modifiers as an object of positive numeric multipliers. Do not infer modifiers for humidity, clothing, acclimatization, fitness, sex, or any other factor.\n\nAlso output:\n- rule_themes: [\"Hydration and Electrolyte Rules\"] when the question concerns hydration, sweat, sodium, beverages, heat, dehydration, or EAH.\n- question_type: one of \"calculation\", \"risk_assessment\", \"hydration_advice\", \"recovery_advice\", or \"general\".\n\nOutput format:\n{\n  \"age\": 16,\n  \"sport\": \"soccer\",\n  \"phase\": \"recovery\",\n  \"pre_mass_kg\": 60.0,\n  \"post_mass_kg\": 59.0,\n  \"fluid_intake_l\": 0.5,\n  \"urine_output_l\": 0.0,\n  \"exercise_duration_min\": 90,\n  \"sweat_rate_requested\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"calculation\"\n}",
+  "raw_output": "{\n  \"phase\": \"during_exercise\",\n  \"exercise_duration_min\": 120,\n  \"fluid_intake_l\": 1.2,\n  \"urine_output_l\": 0,\n  \"urine_absent\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"general\"\n}",
+  "finish_reason": "stop",
+  "attempt": 1,
+  "usage": {
+    "completion_tokens": 630,
+    "prompt_tokens": 1305,
+    "total_tokens": 1935,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 553,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null
+    }
+  },
+  "parsed": {
+    "phase": "during_exercise",
+    "exercise_duration_min": 120,
+    "fluid_intake_l": 1.2,
+    "urine_output_l": 0,
+    "urine_absent": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "general"
+  },
+  "status": "completed"
+}

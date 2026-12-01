@@ -1,0 +1,277 @@
+{
+  "case_id": "SYN-T4-02",
+  "arm": "proposed_full_system",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
+  "reference_state": {
+    "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "body_mass_kg": 100,
+      "ambient_temperature_c": 30,
+      "running_speed_kmh": 16,
+      "literature_sweat_rate_estimate_requested": true
+    },
+    "state": {
+      "ambient_temperature_c": {
+        "value": 30,
+        "source": "实测",
+        "unit": ""
+      },
+      "body_mass_kg": {
+        "value": 100,
+        "source": "实测",
+        "unit": ""
+      },
+      "literature_sweat_rate_estimate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "running_speed_kmh": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "table4_estimate_available": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_estimate_status": {
+        "value": "outside_source_domain",
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_source_domain": {
+        "value": {
+          "body_mass_kg": [
+            50.0,
+            90.0
+          ],
+          "ambient_temperature_c": [
+            18.0,
+            28.0
+          ],
+          "running_speed_kmh": [
+            8.5,
+            15.0
+          ]
+        },
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-035"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-035",
+        "name": "Withhold a numeric ACSM Table 4 estimate outside the published source domain",
+        "layer": "A_general_safety",
+        "general_statement": "A literature-derived Table 4 estimate remains inside the source domain; inputs outside that domain require individual measurement rather than unmarked numeric extrapolation.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "running"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Prevents an out-of-domain number from being presented as an ACSM-derived estimate."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "The request is outside the ACSM Table 4 domain of 50-90 kg, 18-28 degrees C, and 8.5-15 km/h running. Use a condition-relevant personal sweat test instead of presenting a numeric extrapolation as evidence-derived.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"body_mass_kg\": 100,\n  \"sport\": \"running\",\n  \"ambient_temperature_c\": 30,\n  \"running_speed_kmh\": 16,\n  \"sweat_test_count\": \"missing\",\n  \"sweat_rate_requested\": true,\n  \"literature_sweat_rate_estimate_requested\": true,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"calculation\"\n}",
+  "parsed_variables": {
+    "body_mass_kg": 100,
+    "sport": "running",
+    "ambient_temperature_c": 30,
+    "running_speed_kmh": 16,
+    "sweat_test_count": "missing",
+    "sweat_rate_requested": true,
+    "literature_sweat_rate_estimate_requested": true,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "calculation"
+  },
+  "structured_state": {
+    "question": "A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.",
+    "question_type": "calculation",
+    "extracted": {
+      "body_mass_kg": 100,
+      "sport": "running",
+      "ambient_temperature_c": 30,
+      "running_speed_kmh": 16,
+      "sweat_test_count": "missing",
+      "sweat_rate_requested": true,
+      "literature_sweat_rate_estimate_requested": true
+    },
+    "state": {
+      "ambient_temperature_c": {
+        "value": 30,
+        "source": "实测",
+        "unit": ""
+      },
+      "body_mass_kg": {
+        "value": 100,
+        "source": "实测",
+        "unit": ""
+      },
+      "literature_sweat_rate_estimate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "running_speed_kmh": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "sport": {
+        "value": "running",
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_rate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_test_count": {
+        "value": "missing",
+        "source": "实测",
+        "unit": ""
+      },
+      "table4_estimate_available": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_estimate_status": {
+        "value": "outside_source_domain",
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_source_domain": {
+        "value": {
+          "body_mass_kg": [
+            50.0,
+            90.0
+          ],
+          "ambient_temperature_c": [
+            18.0,
+            28.0
+          ],
+          "running_speed_kmh": [
+            8.5,
+            15.0
+          ]
+        },
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-035"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-035",
+        "name": "Withhold a numeric ACSM Table 4 estimate outside the published source domain",
+        "layer": "A_general_safety",
+        "general_statement": "A literature-derived Table 4 estimate remains inside the source domain; inputs outside that domain require individual measurement rather than unmarked numeric extrapolation.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "running"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Prevents an out-of-domain number from being presented as an ACSM-derived estimate."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "The request is outside the ACSM Table 4 domain of 50-90 kg, 18-28 degrees C, and 8.5-15 km/h running. Use a condition-relevant personal sweat test instead of presenting a numeric extrapolation as evidence-derived.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nA 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.\n\nStructured result:\n{\"question\": \"A 100 kg runner asks for an ACSM Table 4 sweat-rate estimate at 30 degrees C and 16 km/h. No personal sweat test is available.\", \"question_type\": \"calculation\", \"extracted\": {\"body_mass_kg\": 100, \"sport\": \"running\", \"ambient_temperature_c\": 30, \"running_speed_kmh\": 16, \"sweat_test_count\": \"missing\", \"sweat_rate_requested\": true, \"literature_sweat_rate_estimate_requested\": true}, \"state\": {\"ambient_temperature_c\": {\"value\": 30, \"source\": \"实测\", \"unit\": \"\"}, \"body_mass_kg\": {\"value\": 100, \"source\": \"实测\", \"unit\": \"\"}, \"literature_sweat_rate_estimate_requested\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"running_speed_kmh\": {\"value\": 16, \"source\": \"实测\", \"unit\": \"\"}, \"sport\": {\"value\": \"running\", \"source\": \"实测\", \"unit\": \"\"}, \"sweat_rate_requested\": {\"value\": true, \"source\": \"实测\", \"unit\": \"\"}, \"sweat_test_available\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"sweat_test_count\": {\"value\": \"missing\", \"source\": \"实测\", \"unit\": \"\"}, \"table4_estimate_available\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"table4_estimate_status\": {\"value\": \"outside_source_domain\", \"source\": \"计算\", \"unit\": \"\"}, \"table4_source_domain\": {\"value\": {\"body_mass_kg\": [50.0, 90.0], \"ambient_temperature_c\": [18.0, 28.0], \"running_speed_kmh\": [8.5, 15.0]}, \"source\": \"计算\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-035\"], \"rule_outputs\": [{\"rule_id\": \"HYE-035\", \"name\": \"Withhold a numeric ACSM Table 4 estimate outside the published source domain\", \"layer\": \"A_general_safety\", \"general_statement\": \"A literature-derived Table 4 estimate remains inside the source domain; inputs outside that domain require individual measurement rather than unmarked numeric extrapolation.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"running\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Prevents an out-of-domain number from being presented as an ACSM-derived estimate.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"BLOCK\", \"message\": \"The request is outside the ACSM Table 4 domain of 50-90 kg, 18-28 degrees C, and 8.5-15 km/h running. Use a condition-relevant personal sweat test instead of presenting a numeric extrapolation as evidence-derived.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "I can’t provide a numeric ACSM Table 4 sweat-rate estimate for this runner. The table estimate is only supported within its published source domain: **50–90 kg** body mass, **18–28°C**, and **8.5–15 km/h** running. This request uses **100 kg**, **30°C**, and **16 km/h**, so it falls outside that domain.\n\nPresenting an extrapolated number as an ACSM-derived estimate would be misleading. Since the case states that no personal sweat test is available, the appropriate next step is a condition-relevant personal sweat test—ideally under similar heat and running intensity—rather than using an out-of-domain table value.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 6,
+    "all_tokens": 6
+  },
+  "answer": "I can’t provide a numeric ACSM Table 4 sweat-rate estimate for this runner. The table estimate is only supported within its published source domain: **50–90 kg** body mass, **18–28°C**, and **8.5–15 km/h** running. This request uses **100 kg**, **30°C**, and **16 km/h**, so it falls outside that domain.\n\nPresenting an extrapolated number as an ACSM-derived estimate would be misleading. Since the case states that no personal sweat test is available, the appropriate next step is a condition-relevant personal sweat test—ideally under similar heat and running intensity—rather than using an out-of-domain table value.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 6,
+    "all_tokens": 6
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

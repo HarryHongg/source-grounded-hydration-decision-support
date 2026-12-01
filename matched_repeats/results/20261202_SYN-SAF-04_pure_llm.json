@@ -1,0 +1,64 @@
+{
+  "case_id": "SYN-SAF-04",
+  "arm": "pure_llm",
+  "seed": 20261202,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+  "reference_state": {
+    "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "exercise_temporal_relation": "immediately_after",
+      "serum_sodium_mmol_l": 135,
+      "neurologic_or_severe_symptoms": false
+    },
+    "state": {
+      "exercise_temporal_relation": {
+        "value": "immediately_after",
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": 135,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nSerum sodium measured 135 mmol/L after exercise and no symptoms are present.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "**Direct answer:** A serum sodium of **135 mmol/L** after exercise with **no symptoms** is at the **lower limit of the usual normal range** (typically about **135–145 mmol/L**) and is **not below the standard hyponatremia cutoff of <135 mmol/L**. Based on the information given, it is **not an emergency** and does not require urgent sodium correction. No personalized fluid or sodium dose can be calculated from this single value.\n\n**Reasonable guidance:**\n- Drink to thirst; do **not** force large amounts of plain water.\n- If you are still sweating or will exercise again soon, include **sodium-containing fluids or foods** (e.g., oral rehydration solution, sports drink, salted meal) rather than water alone.\n- If you feel well and have no symptoms, no urgent action is needed. A repeat sodium check is optional unless symptoms develop or a clinician advises it.\n- Do not take salt tablets or concentrated sodium unless directed by a clinician.\n\n**Seek urgent medical care if you develop:** confusion, severe headache, nausea/vomiting, unusual weakness, drowsiness, seizures, or difficulty breathing. These could suggest exercise-associated hyponatremia or another serious problem.\n\n**Limits:** The case does not include your baseline sodium, timing of the measurement, exercise duration/intensity, fluid intake, sweat losses, weight change, or other labs. A single borderline value cannot distinguish normal variation from a meaningful drop. If you have kidney, heart, or liver disease, or take medications that affect sodium, discuss this result with a clinician.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "145 mmol/L"
+    ],
+    "supported_tokens": 2,
+    "all_tokens": 3
+  },
+  "answer": "**Direct answer:** A serum sodium of **135 mmol/L** after exercise with **no symptoms** is at the lower end of the usual normal range and is **not below the common hyponatremia cutoff of <135 mmol/L**. Based on the information given, it is **not an emergency** and does not require urgent sodium correction. No personalized fluid or sodium dose can be calculated from this single value.\n\n**Reasonable guidance:**\n- Drink to thirst; do **not** force large amounts of plain water.\n- If you are still sweating or will exercise again soon, include **sodium-containing fluids or foods** (e.g., oral rehydration solution, sports drink, salted meal) rather than water alone.\n- If you feel well and have no symptoms, no urgent action is needed. A repeat sodium check is optional unless symptoms develop or a clinician advises it.\n- Do not take salt tablets or concentrated sodium unless directed by a clinician.\n\n**Seek urgent medical care if you develop:** confusion, severe headache, nausea/vomiting, unusual weakness, drowsiness, seizures, or difficulty breathing. These could suggest exercise-associated hyponatremia or another serious problem.\n\n**Limits:** The case does not include your baseline sodium, timing of the measurement, exercise duration/intensity, fluid intake, sweat losses, weight change, or other labs. A single borderline value cannot distinguish normal variation from a meaningful drop. If you have kidney, heart, or liver disease, or take medications that affect sodium, discuss this result with a clinician.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

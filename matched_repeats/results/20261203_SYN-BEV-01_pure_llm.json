@@ -1,0 +1,133 @@
+{
+  "case_id": "SYN-BEV-01",
+  "arm": "pure_llm",
+  "seed": 20261203,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
+  "reference_state": {
+    "question": "A 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "age": 17,
+      "exercise_duration_min": 120,
+      "intensity": "high",
+      "environment": "hot",
+      "sweat_loss_category": "high",
+      "carbohydrate_delivery_needed": true
+    },
+    "state": {
+      "age": {
+        "value": 17,
+        "source": "实测",
+        "unit": ""
+      },
+      "carbohydrate_delivery_needed": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "duration_h": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "environment": {
+        "value": "hot",
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_duration_min": {
+        "value": 120,
+        "source": "实测",
+        "unit": ""
+      },
+      "intensity": {
+        "value": "high",
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "sweat_loss_category": {
+        "value": "high",
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-018"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-018",
+        "name": "Consider carbohydrate-electrolyte beverages conditionally",
+        "layer": "C_contextual_guidance",
+        "general_statement": "Match beverage composition to exercise duration, environmental stress, sweat loss, energy needs, and tolerance.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "prolonged_or_high_demand_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Conditional option rather than a universal requirement for sports drinks."
+        },
+        "type": "SOFT",
+        "kind": "advisory",
+        "effect": "INFO",
+        "message": "For prolonged or high-sweat exercise, a carbohydrate-electrolyte beverage may support fluid, electrolyte, and energy delivery when it is appropriate and tolerated.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA 17-year-old athlete will train hard for 120 minutes in hot conditions and expects high sweat loss. Would a carbohydrate-electrolyte drink be reasonable?\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Yes. A carbohydrate-electrolyte drink is reasonable for a 17-year-old athlete training hard for 120 minutes in hot conditions with expected high sweat loss. The duration, heat, and high sweat loss make fluid, sodium, and carbohydrate replacement relevant: sodium helps replace sweat sodium and supports fluid retention, while carbohydrate can help fuel prolonged hard exercise. Water alone may be insufficient for electrolyte replacement if sweat losses are high, though water plus salty food/other carbohydrate could also work.\n\nExact fluid, sodium, and carbohydrate amounts cannot be determined from the case alone. That would require individual sweat rate, sweat sodium concentration, body-mass changes, acclimatization, and medical history, none of which are provided. A standard sports drink is a reasonable default, but if sweat loss is extreme or the athlete is a salty sweater, additional sodium may be needed under individualized guidance. Avoid excessive plain water or overdrinking, and choose a sports drink rather than a caffeine-containing energy drink. If there are medical conditions or medication use, seek individualized advice.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 1,
+    "all_tokens": 1
+  },
+  "answer": "Yes. A carbohydrate-electrolyte drink is reasonable for a 17-year-old athlete training hard for 120 minutes in hot conditions with expected high sweat loss. The duration, heat, and high sweat loss make fluid, sodium, and carbohydrate replacement relevant: sodium helps replace sweat sodium and supports fluid retention, while carbohydrate can help fuel prolonged hard exercise. Water alone may be insufficient for electrolyte replacement if sweat losses are high, though water plus salty food/other carbohydrate could also work.\n\nExact fluid, sodium, and carbohydrate amounts cannot be determined from the case alone. That would require individual sweat rate, sweat sodium concentration, body-mass changes, acclimatization, and medical history, none of which are provided. A standard sports drink is a reasonable default, but if sweat loss is extreme or the athlete is a salty sweater, additional sodium may be needed under individualized guidance. Avoid excessive plain water or overdrinking, and choose a sports drink rather than a caffeine-containing energy drink. If there are medical conditions or medication use, seek individualized advice.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 1,
+    "all_tokens": 1
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

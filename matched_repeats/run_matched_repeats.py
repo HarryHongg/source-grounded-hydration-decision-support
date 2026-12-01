@@ -6,6 +6,10 @@ sys.path.insert(0,str(ROOT/'code'))
 from projects.hydration_paper.scripts import run_hydration_comparison as base
 from projects.hydration_paper.scripts import evaluate_current_trace_fidelity as audit
 
+POLICY=json.loads((ROOT/'prompt_policy.json').read_text())
+base.BASE_PROMPT=POLICY['base_prompt']
+base.VERBALIZER_PROMPT=POLICY['verbalizer_prefix']+'NUMERIC FIDELITY CONTRACT:'+base.VERBALIZER_PROMPT.split('NUMERIC FIDELITY CONTRACT:',1)[1]
+
 CONTRACT='''\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n'''
 
 def main():
@@ -19,8 +23,8 @@ def main():
  cases=base.load_cases(ROOT/'cases.xlsx')
  rules=(ROOT/'code/projects/hydration_paper/knowledge_base/hydration_electrolyte_rules.md').read_text()
  out=ROOT/'results';out.mkdir(exist_ok=True)
- seeds=[20261130,20261131,20261132]
- protocol={'model':args.model,'seeds':seeds,'top_p':1,'parser_temperature':0,'initial_wording_temperature':.1,'rewrite_temperature':0,'max_tokens':8192,'max_answer_rewrites':2,'transport_attempts':3,'cases':len(cases),'arms':list(base.SYSTEMS),'runs':3,'expected_conditions':len(cases)*9,'reference':'Identical per-case support for every arm: full rule/grid prompt plus deterministic state from the frozen reference parser JSON. This is an implementation-derived reference.','evidence_access':base.EVIDENCE_ACCESS,'retry_exhaustion':'Retain last answer with failed flags and keep condition in denominator.','case_sha256':hashlib.sha256((ROOT/'cases.xlsx').read_bytes()).hexdigest(),'readable_rules_sha256':hashlib.sha256(rules.encode()).hexdigest()}
+ seeds=[20261201,20261202,20261203]
+ protocol={'model':args.model,'seeds':seeds,'top_p':1,'parser_temperature':0,'initial_wording_temperature':.1,'rewrite_temperature':0,'max_tokens':16384,'max_answer_rewrites':2,'transport_attempts':3,'cases':len(cases),'arms':list(base.SYSTEMS),'runs':3,'expected_conditions':len(cases)*9,'reference':'Identical per-case support for every arm: full rule/grid prompt plus deterministic state from the frozen reference parser JSON. This is an implementation-derived reference.','evidence_access':base.EVIDENCE_ACCESS,'retry_exhaustion':'Retain last answer with failed flags and keep condition in denominator.','human_assessment_seed':20261201,'prompt_policy_sha256':hashlib.sha256((ROOT/'prompt_policy.json').read_bytes()).hexdigest(),'case_sha256':hashlib.sha256((ROOT/'cases.xlsx').read_bytes()).hexdigest(),'readable_rules_sha256':hashlib.sha256(rules.encode()).hexdigest()}
  def save(path,obj):
   temp=path.with_suffix('.tmp');temp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n');temp.replace(path)
  if (ROOT/'protocol.json').exists():
@@ -35,11 +39,11 @@ def main():
   for attempt in range(3):
    start=time.monotonic()
    try:
-    r=client.chat.completions.create(model=args.model,messages=[{'role':'user','content':prompt}],temperature=temp,top_p=1,seed=seed,max_tokens=8192)
-    record={'requested_model':args.model,'returned_model':r.model,'temperature':temp,'seed':seed,'top_p':1,'max_tokens':8192,'attempt':attempt+1,'elapsed_seconds':time.monotonic()-start,'finish_reason':r.choices[0].finish_reason,'usage':r.usage.model_dump() if r.usage else None,'content':r.choices[0].message.content or ''}
+    r=client.chat.completions.create(model=args.model,messages=[{'role':'user','content':prompt}],temperature=temp,top_p=1,seed=seed,max_tokens=16384)
+    record={'requested_model':args.model,'returned_model':r.model,'temperature':temp,'seed':seed,'top_p':1,'max_tokens':16384,'attempt':attempt+1,'elapsed_seconds':time.monotonic()-start,'finish_reason':r.choices[0].finish_reason,'usage':r.usage.model_dump() if r.usage else None,'content':r.choices[0].message.content or ''}
     save(out/(stem+'_'+stage+'_request.json'),record)
     with lock:stats['requests']+=1
-    if not record['content'].strip():raise ValueError('Empty generation: '+str(record['finish_reason']))
+    if not record['content'].strip() or record['finish_reason']!='stop':raise ValueError('Incomplete generation: '+str(record['finish_reason']))
     return record['content']
    except Exception as e:
     message=str(e).replace(cfg['openai_api_key'],'[REDACTED]')[:1000]
@@ -74,7 +78,7 @@ def main():
     rec['rewrites']+=1
     feedback='\nOUTPUT CHECK FAILED. Rewrite the complete answer in English. Remove unsupported numerical expressions: '+', '.join(final['unsupported'])+'. Preserve supported facts, applicability, missing information and essential warnings. Do not mention validation.\nPrevious answer:\n'+answer
     answer=request(prompt+feedback,0,seed,stem,f'rewrite{rec["rewrites"]}');final=check(answer)
-   rec.update(answer=answer,final_check=final,status='completed',answer_concepts_hit=audit.criterion_hit(answer,case.get('Required answer concepts')),warning_concepts_hit=audit.criterion_hit(answer,case.get('Required warning concepts')),rule_ids_disclosed=bool(re.search(r'HYE-\d+',answer)))
+   rec.update(answer=answer,final_check=final,status='completed',answer_concepts_hit=audit.criterion_hit(answer,case.get('Required answer concepts')),warning_concepts_hit=audit.criterion_hit(answer,case.get('Required warning concepts')),rule_ids_disclosed=bool(re.search(r'HYE[-\u2010\u2011\u2012\u2013\u2014\u2212\u00ad]?\d+',answer,re.I)))
   except Exception as e:rec.update(status='failed',error=str(e).replace(cfg['openai_api_key'],'[REDACTED]')[:1000])
   save(path,rec);return rec
  jobs=[(case,arm,seed) for seed in seeds for case in cases for arm in base.SYSTEMS]

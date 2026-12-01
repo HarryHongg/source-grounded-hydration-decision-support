@@ -1,0 +1,101 @@
+{
+  "case_id": "SYN-SOD-03",
+  "arm": "pure_llm",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
+  "reference_state": {
+    "question": "A forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "local_sweat_sodium_mmol_l": 55,
+      "validated_whole_body_conversion": false
+    },
+    "state": {
+      "local_sweat_sodium_mmol_l": {
+        "value": 55,
+        "source": "实测",
+        "unit": ""
+      },
+      "sweat_test_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "validated_whole_body_conversion": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-015"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-015",
+        "name": "Local sweat sodium is not automatically a whole-body value",
+        "layer": "A_general_safety",
+        "general_statement": "Do not treat a local sweat-electrolyte measurement as a whole-body value without a validated conversion.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Use a validated site-specific conversion and report the associated uncertainty before estimating whole-body sodium loss.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA forearm patch measured sweat sodium at 55 mmol/L, but no validated conversion to whole-body concentration was used.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "The whole-body sweat sodium concentration cannot be determined from this case. The only reported value is a **forearm patch sweat sodium of 55 mmol/L**, and **no validated conversion to whole-body concentration was used**. Therefore, 55 mmol/L should be treated as a regional patch measurement, not as whole-body sweat sodium.\n\nIf a sweat volume were known, you could make only an unvalidated provisional calculation:  \n**sodium loss = 55 mmol/L × sweat volume in L**.  \nFor example, 1 L of sweat would correspond to **55 mmol sodium (~1.27 g sodium)**—but only if one assumes the forearm patch equals whole-body sweat, which is not established here.\n\nTo estimate whole-body sodium loss reliably, you would need the actual sweat volume (or sweat rate × duration) plus either a whole-body sweat sodium measurement or a validated regional-to-whole-body conversion. This single patch value does not diagnose dehydration, sodium deficiency, or the need for sodium supplementation. No severe symptoms are reported; if severe symptoms occur, seek urgent care.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "1 L"
+    ],
+    "supported_tokens": 3,
+    "all_tokens": 4
+  },
+  "answer": "The whole-body sweat sodium concentration cannot be determined from this case. The only reported value is a **forearm patch sweat sodium of 55 mmol/L**, and the case does not report a conversion to whole-body concentration. Therefore, **55 mmol/L** should be treated as a regional patch measurement, not as whole-body sweat sodium.\n\nIf sweat volume were known, a provisional sodium-loss estimate could be calculated as **55 mmol/L × sweat volume in liters**, but that would require assuming the forearm patch equals whole-body sweat, which is not established here. To estimate whole-body sodium loss reliably, you would need the actual sweat volume (or sweat rate × duration) plus either a whole-body sweat sodium measurement or a conversion from regional to whole-body values.\n\nThis single patch value does not diagnose dehydration, sodium deficiency, or the need for sodium supplementation. No severe symptoms are reported; if severe symptoms occur, seek urgent care.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 3,
+    "all_tokens": 3
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

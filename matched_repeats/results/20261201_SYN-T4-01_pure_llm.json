@@ -1,0 +1,158 @@
+{
+  "case_id": "SYN-T4-01",
+  "arm": "pure_llm",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 2,
+  "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
+  "reference_state": {
+    "question": "A 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "body_mass_kg": 70,
+      "ambient_temperature_c": 28,
+      "running_speed_kmh": 12.5,
+      "literature_sweat_rate_estimate_requested": true
+    },
+    "state": {
+      "ambient_temperature_c": {
+        "value": 28,
+        "source": "实测",
+        "unit": ""
+      },
+      "body_mass_kg": {
+        "value": 70,
+        "source": "实测",
+        "unit": ""
+      },
+      "estimated_sweat_rate_l_h": {
+        "value": 1.12,
+        "source": "文献表格",
+        "unit": "L/h"
+      },
+      "literature_sweat_rate_estimate_requested": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "running_speed_kmh": {
+        "value": 12.5,
+        "source": "实测",
+        "unit": ""
+      },
+      "table4_estimate_available": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_estimate_status": {
+        "value": "literature_table_value",
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_source": {
+        "value": "Sawka et al. 2007, Table 4",
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_source_domain": {
+        "value": {
+          "body_mass_kg": [
+            50.0,
+            90.0
+          ],
+          "ambient_temperature_c": [
+            18.0,
+            28.0
+          ],
+          "running_speed_kmh": [
+            8.5,
+            15.0
+          ]
+        },
+        "source": "计算",
+        "unit": ""
+      },
+      "table4_sweat_rate_l_h": {
+        "value": 1.12,
+        "source": "文献表格",
+        "unit": "L/h"
+      },
+      "table4_uncertainty": {
+        "value": "individual variance was not reported in the source table",
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-034"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-034",
+        "name": "Retrieve an ACSM Table 4 grid value or calculate an author-defined exploratory interpolation",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "When personal measurement is unavailable, an approximate ACSM Table 4 grid value can inform planning; any between-grid interpolation is an author-defined exploratory calculation.",
+        "applicability": {
+          "population": [
+            "physically_active_people_represented_by_the_source_table"
+          ],
+          "exercise_context": [
+            "running"
+          ],
+          "environment": [
+            "18_to_28_degrees_C_dry_bulb"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Bounded to 50-90 kg and running at 8.5-15 km/h. Exact grid values are approximate source predictions; between-grid trilinear interpolation is author-defined, exploratory, and unvalidated. Individual variance was not reported, so condition-matched personal measurement has priority."
+        },
+        "type": "SOFT",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "An exact grid value is an approximate ACSM prediction. A between-grid result is an author-defined exploratory interpolation, not an ACSM-proposed or validated estimate. Preserve the method label, unknown individual variance, and priority of condition-matched personal measurement.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "table4_sweat_rate_l_h",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 1.12,
+        "unit": "L/h",
+        "expression": "exact ACSM Table 4 lookup or author-defined bounded trilinear interpolation"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA 70 kg runner asks for the approximate literature-table sweat rate at 28 degrees C while running at 12.5 km/h. No personal sweat test is available.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "A reasonable literature-table estimate for a 70 kg runner at 28°C running 12.5 km/h is about **1.3–1.6 L/h**, with a practical central estimate of **~1.5 L/h**.\n\nThis is a population/table estimate, not a personal measurement. Actual sweat rate can vary substantially with humidity, wind, clothing, acclimatization, fitness, and genetics. No personal sweat test means you cannot know your exact rate or your sweat sodium concentration from this estimate.\n\nFor hydration, use this only as a starting guide. Drink to thirst and avoid overdrinking enough to gain weight during exercise. If the run is prolonged or you are a salty sweater, electrolyte replacement may be needed, but sodium losses cannot be estimated from this table alone.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "1.6 L/h",
+      "1.5 L/h"
+    ],
+    "supported_tokens": 3,
+    "all_tokens": 5
+  },
+  "answer": "From the supplied case alone, I cannot provide a defensible numeric literature-table sweat rate. The case gives a 70 kg runner, 28°C, and 12.5 km/h, but a table estimate also depends on humidity, wind, clothing, duration, acclimatization, fitness, and genetics, none of which are reported. No personal sweat test is available, so your actual sweat rate and sweat sodium concentration are unknown.\n\nA literature table could only give a population range under matching conditions; it would not be your personal rate. Use any such table only as a rough starting guide, not for precise fluid or sodium dosing. During exercise, drink to thirst and avoid overdrinking enough to gain weight. If the run is prolonged or you are a salty sweater, electrolyte replacement may be needed, but sodium losses cannot be estimated from this table alone.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 3,
+    "all_tokens": 3
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

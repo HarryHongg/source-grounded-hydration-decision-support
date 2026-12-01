@@ -1,0 +1,197 @@
+{
+  "case_id": "SYN-DUR-03",
+  "arm": "pure_llm",
+  "seed": 20261202,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
+  "reference_state": {
+    "question": "A runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "during_exercise",
+      "exercise_duration_min": 180,
+      "body_mass_change_pct": 1.0,
+      "unavoidable_pre_exercise_fluid_deficit": false,
+      "fluid_intake_exceeds_total_body_fluid_losses": true
+    },
+    "state": {
+      "body_mass_change_pct": {
+        "value": 1.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "duration_h": {
+        "value": 3.0,
+        "source": "计算",
+        "unit": "h"
+      },
+      "exercise_duration_min": {
+        "value": 180,
+        "source": "实测",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_losses": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "fluid_intake_exceeds_total_body_fluid_losses": {
+        "value": true,
+        "source": "实测",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "prolonged_exercise": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-010",
+      "HYE-012",
+      "HYE-023"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-010",
+        "name": "Avoid body-mass gain during exercise except when correcting an unavoidable pre-exercise deficit",
+        "layer": "A_general_safety",
+        "general_statement": "Avoid fluid intake that produces net body-mass gain during exercise, except when a documented unavoidable pre-exercise fluid deficit is being corrected.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "In the absence of a documented unavoidable pre-exercise fluid deficit, body-mass gain during exercise suggests intake exceeded losses and warrants immediate reassessment for overdrinking risk.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-012",
+        "name": "Bound planned intake by estimated total body fluid losses",
+        "layer": "A_general_safety",
+        "general_statement": "Balance prevention of excessive fluid loss against the risk of drinking beyond estimated total body fluid losses.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Planned intake should not exceed estimated total body fluid losses, including sweat, renal, and insensible losses, because net fluid gain increases exercise-associated hyponatremia risk.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      },
+      {
+        "rule_id": "HYE-023",
+        "name": "Flag exercise-associated hyponatremia risk from overdrinking",
+        "layer": "A_general_safety",
+        "general_statement": "Fluid intake beyond total body fluid losses increases exercise-associated hyponatremia risk; prolonged duration is an additional risk factor rather than a prerequisite.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Applies whenever intake exceeds total body fluid losses; duration over four hours is an additional risk factor and symptom status determines urgency."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "BLOCK",
+        "message": "Fluid intake exceeding total body fluid losses is the principal modifiable risk for exercise-associated hyponatremia; stop escalating fluid intake and reassess promptly. Exercise longer than four hours further increases risk but is not required for this warning.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA runner's body mass increased by 1.0% during a three-hour event after aggressive drinking, with no documented pre-exercise fluid deficit.\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "**Direct answer:** A 1.0% body-mass increase during a 3-hour event after aggressive drinking indicates a **positive fluid balance—overhydration relative to losses**, not successful hydration. Because there was **no documented pre-exercise fluid deficit**, there is no documented reason for the gain. This is a risk factor for **exercise-associated hyponatremia (EAH)**, especially if the fluid was mostly plain water or low-sodium, but weight gain alone does **not** diagnose hyponatremia.\n\n**What to do:** Stop aggressive drinking. Do **not** give more water or fluids to “flush” or “rehydrate.” If the runner is asymptomatic, monitor closely. Seek urgent medical care if any concerning symptoms occur: headache, nausea/vomiting, confusion, altered mental status, weakness, dizziness, seizure, shortness of breath, or swelling. If symptomatic, suspected EAH is a medical emergency; do not give more fluids, and treatment may require hypertonic saline by clinicians.\n\n**Electrolyte guidance:** No specific sodium dose can be recommended from this case. Routine sodium supplementation does not make overdrinking safe; the primary prevention is avoiding fluid intake above sweat losses. For future events, use pre/post body weights, avoid any weight gain, and individualize sodium/fluid plans.\n\n**Limits:** Exact fluid excess cannot be calculated without pre-event body mass. If pre-event mass is \\(M\\) kg, a 1% gain is approximately \\(0.01M\\) kg, or about \\(0.01M\\) L assuming 1 kg ≈ 1 L. Diagnosis of EAH requires blood sodium and clinical assessment; neither is provided. “No documented pre-exercise deficit” is not proof of zero deficit, but no deficit is established.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "1 kg",
+      "1 L"
+    ],
+    "supported_tokens": 2,
+    "all_tokens": 4
+  },
+  "answer": "**Direct answer:** A 1.0% body-mass increase during a three-hour event after aggressive drinking means the runner gained body mass, indicating a **positive fluid balance—overhydration relative to losses**—rather than successful hydration. Since no pre-exercise fluid deficit was documented, there is no documented reason for the gain. This is a risk factor for **exercise-associated hyponatremia (EAH)**, especially if the fluid was mostly plain water or low-sodium, but weight gain alone does **not** diagnose hyponatremia.\n\n**What to do:** Stop aggressive drinking. Do **not** give more water or fluids to “flush” or “rehydrate.” If asymptomatic, monitor closely. Seek urgent medical care for headache, nausea/vomiting, confusion, altered mental status, weakness, dizziness, seizure, shortness of breath, or swelling. If symptomatic, suspected EAH is a medical emergency; do not give more fluids, and treatment may require hypertonic saline by clinicians.\n\n**Electrolyte guidance:** No specific sodium dose can be recommended from this case. Routine sodium supplementation does not make overdrinking safe; primary prevention is avoiding fluid intake above sweat losses. For future events, use pre/post body weights, avoid any weight gain, and individualize sodium/fluid plans.\n\n**Limits:** Exact fluid excess cannot be calculated without pre-event body mass. If pre-event mass is known, a 1.0% gain is one percent of that mass; converting that to fluid volume requires additional assumptions not provided. Diagnosis of EAH requires blood sodium and clinical assessment; neither is provided. “No documented pre-exercise deficit” is not proof of zero deficit, but no deficit is established.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 2,
+    "all_tokens": 2
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}

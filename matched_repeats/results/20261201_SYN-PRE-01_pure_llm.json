@@ -1,0 +1,131 @@
+{
+  "case_id": "SYN-PRE-01",
+  "arm": "pure_llm",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
+  "reference_state": {
+    "question": "A 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "age": 16,
+      "sport": "soccer",
+      "phase": "pre_exercise",
+      "body_mass_kg": 52,
+      "hours_before_exercise": 4
+    },
+    "state": {
+      "age": {
+        "value": 16,
+        "source": "实测",
+        "unit": ""
+      },
+      "body_mass_kg": {
+        "value": 52,
+        "source": "实测",
+        "unit": ""
+      },
+      "hours_before_exercise": {
+        "value": 4,
+        "source": "实测",
+        "unit": ""
+      },
+      "phase": {
+        "value": "pre_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_exercise_fluid_ml_range": {
+        "value": [
+          260,
+          364
+        ],
+        "source": "计算",
+        "unit": "mL"
+      },
+      "sport": {
+        "value": "soccer",
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "user_type": {
+        "value": "adolescent_athlete",
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-001"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-001",
+        "name": "Pre-exercise fluid intake four hours before activity",
+        "layer": "C_contextual_guidance",
+        "general_statement": "Begin exercise with an appropriate hydration plan; weight-based pre-exercise volumes are starting guidance when measured body mass and timing are available.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "pre_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Operational starting guidance for generally healthy athletes; individual medical fluid restrictions take precedence."
+        },
+        "type": "SOFT",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "A practical starting range at least four hours before exercise is approximately 5-7 mL/kg, consumed slowly.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "pre_exercise_fluid_ml_range",
+        "op": "=",
+        "violation_op": "",
+        "threshold": [
+          260,
+          364
+        ],
+        "unit": "mL",
+        "expression": "body_mass_kg * [5, 7]"
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "You provide evidence-conscious hydration and electrolyte guidance.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nCase:\nA 16-year-old soccer player weighs 52 kg and has a match in 4 hours. What fluid range is appropriate before exercise?\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "At 4 hours before the match, a reasonable pre-exercise fluid range for a 52-kg athlete is **5–7 mL/kg**:\n\n**260–364 mL** (about **9–12 fl oz**, or **1–1.5 cups**) of water, taken gradually now.\n\nThen, about **2 hours before** the match, if urine is dark or no urine has been produced, add **3–5 mL/kg = 156–260 mL** (about **5–9 fl oz**).\n\nPlain water is usually adequate for this pre-match window. Electrolytes/sodium are mainly relevant if there is heavy sweating, heat, or a history of cramps, none of which is reported here. This is a population-based estimate; actual needs depend on sweat rate, recent fluid intake, urine color, weather, and medical conditions, which are not provided. Avoid forcing excessive plain water.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "2 hours"
+    ],
+    "supported_tokens": 5,
+    "all_tokens": 6
+  },
+  "answer": "At 4 hours before the match, a reasonable pre-exercise fluid range for this 52-kg adolescent soccer player is about **5–7 mL/kg**:\n\n**260–364 mL** (roughly **9–12 fl oz**, or **1–1.5 cups**) of water, sipped gradually over the next few hours.\n\nIf urine is dark or no urine has been produced, an additional **3–5 mL/kg = 156–260 mL** may be considered before exercise, but it should not be forced. Plain water is usually adequate for this pre-match window. Electrolytes/sodium are mainly relevant with heavy sweating, heat, or a history of cramps; none of these is reported here.\n\nThis is a population-based estimate, not a personalized prescription. Actual needs depend on sweat rate, recent fluid intake, urine color, weather, and medical conditions, which are not provided. Avoid excessive plain water.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 5,
+    "all_tokens": 5
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

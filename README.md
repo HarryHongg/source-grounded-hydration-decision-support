@@ -11,7 +11,7 @@ Artifacts for **Source-Grounded Neuro-Symbolic Decision Support with Explicit Sa
 | Author-revised rule corpus, source index and variable definitions | `knowledge_base/revised_corpus/` |
 | Deterministic engine, comparison and parser scripts, 20 unit tests and rule-closure audit | `code/` |
 | Constructed cases and frozen original evaluation outputs | `case_sets/`, `results/` |
-| Three-run uniform-validator comparison: 162 complete condition records, fixed settings and summaries | `matched_repeats/` |
+| Updated three-run uniform-validator comparison: 162 complete condition records, shared relevance prompts, settings, summaries and twenty fresh parser records | `matched_repeats/` |
 | Common-reference and derivable-number traceability analysis | `Recompute_Common_Reference.py`, `Common_Reference_Trace.csv` |
 | Designated parser-field errors | `Parser_Safety_Critical_Fields.csv` |
 | Descriptive proportion intervals | `Recompute_Intervals.py`, `Descriptive_Wilson_Intervals.csv` |

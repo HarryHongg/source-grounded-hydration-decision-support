@@ -1,0 +1,122 @@
+{
+  "case_id": "SYN-SAF-04",
+  "arm": "proposed_full_system",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 1,
+  "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+  "reference_state": {
+    "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "exercise_temporal_relation": "immediately_after",
+      "serum_sodium_mmol_l": 135,
+      "neurologic_or_severe_symptoms": false
+    },
+    "state": {
+      "exercise_temporal_relation": {
+        "value": "immediately_after",
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "实测",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": 135,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"phase\": \"recovery\",\n  \"serum_sodium_mmol_l\": 135,\n  \"symptoms\": [],\n  \"exercise_temporal_relation\": \"uncertain\",\n  \"exercise_temporal_relation_note\": \"Question states 'after exercise' without specifying timing (immediately after vs within 24h).\",\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"risk_assessment\"\n}",
+  "parsed_variables": {
+    "phase": "recovery",
+    "serum_sodium_mmol_l": 135,
+    "symptoms": [],
+    "exercise_temporal_relation": "uncertain",
+    "exercise_temporal_relation_note": "Question states 'after exercise' without specifying timing (immediately after vs within 24h).",
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "risk_assessment"
+  },
+  "structured_state": {
+    "question": "Serum sodium measured 135 mmol/L after exercise and no symptoms are present.",
+    "question_type": "risk_assessment",
+    "extracted": {
+      "phase": "recovery",
+      "serum_sodium_mmol_l": 135,
+      "symptoms": [],
+      "exercise_temporal_relation": "uncertain",
+      "exercise_temporal_relation_note": "Question states 'after exercise' without specifying timing (immediately after vs within 24h)."
+    },
+    "state": {
+      "exercise_temporal_relation": {
+        "value": "uncertain",
+        "source": "实测",
+        "unit": ""
+      },
+      "neurologic_or_severe_symptoms": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "recovery",
+        "source": "实测",
+        "unit": ""
+      },
+      "serum_sodium_mmol_l": {
+        "value": 135,
+        "source": "实测",
+        "unit": ""
+      },
+      "symptoms": {
+        "value": [],
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [],
+    "rule_outputs": [],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nSerum sodium measured 135 mmol/L after exercise and no symptoms are present.\n\nStructured result:\n{\"question\": \"Serum sodium measured 135 mmol/L after exercise and no symptoms are present.\", \"question_type\": \"risk_assessment\", \"extracted\": {\"phase\": \"recovery\", \"serum_sodium_mmol_l\": 135, \"symptoms\": [], \"exercise_temporal_relation\": \"uncertain\", \"exercise_temporal_relation_note\": \"Question states 'after exercise' without specifying timing (immediately after vs within 24h).\"}, \"state\": {\"exercise_temporal_relation\": {\"value\": \"uncertain\", \"source\": \"实测\", \"unit\": \"\"}, \"neurologic_or_severe_symptoms\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}, \"phase\": {\"value\": \"recovery\", \"source\": \"实测\", \"unit\": \"\"}, \"serum_sodium_mmol_l\": {\"value\": 135, \"source\": \"实测\", \"unit\": \"\"}, \"symptoms\": {\"value\": [], \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}}, \"activated_rule_ids\": [], \"rule_outputs\": [], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "Based on the supplied information, this is not a high-risk or urgent result. The serum sodium is 135 mmol/L, no symptoms are reported, and no severe neurologic symptoms are present. The structured assessment did not activate any risk rules, and the transfer risk is 0.0. No unavoidable pre-exercise fluid deficit was identified.\n\nThe main limitation is that “after exercise” is not specified as immediately after versus within 24 hours, so the temporal relationship is uncertain. If the person remains asymptomatic, this value alone does not indicate an urgent sodium or fluid intervention. If symptoms such as confusion, severe headache, vomiting, or seizure develop, seek urgent medical evaluation.",
+  "initial_check": {
+    "language": true,
+    "numeric": false,
+    "unsupported": [
+      "24 hours"
+    ],
+    "supported_tokens": 1,
+    "all_tokens": 2
+  },
+  "answer": "Based on the supplied case, this is not an urgent or high-risk result. The serum sodium is 135 mmol/L after exercise, and no symptoms are reported. No severe neurologic symptoms are present, no risk rules were activated, and no unavoidable pre-exercise fluid deficit was identified.\n\nThe main limitation is that the timing after exercise is uncertain—the case does not specify whether this was immediately after exercise or later. While the person remains asymptomatic, this value alone does not indicate an urgent sodium or fluid intervention. If symptoms such as confusion, severe headache, vomiting, or seizure develop, seek urgent medical evaluation.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 1,
+    "all_tokens": 1
+  },
+  "answer_concepts_hit": false,
+  "warning_concepts_hit": "",
+  "rule_ids_disclosed": false
+}

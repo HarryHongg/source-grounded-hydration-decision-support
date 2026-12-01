@@ -1,0 +1,319 @@
+{
+  "case_id": "SYN-DUR-01",
+  "arm": "proposed_full_system",
+  "seed": 20261201,
+  "status": "completed",
+  "rewrites": 0,
+  "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
+  "reference_state": {
+    "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
+    "question_type": "hydration_advice",
+    "extracted": {
+      "phase": "during_exercise",
+      "environment": "warm",
+      "pre_mass_kg": 60.0,
+      "post_mass_kg": 58.8
+    },
+    "state": {
+      "body_mass_change_pct": {
+        "value": -2.0,
+        "source": "计算",
+        "unit": "%"
+      },
+      "body_mass_loss_kg": {
+        "value": 1.2,
+        "source": "计算",
+        "unit": "kg"
+      },
+      "body_mass_loss_pct": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "%"
+      },
+      "environment": {
+        "value": "warm",
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_induced_dehydration": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "meaningful_sweat_loss": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": 58.8,
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 60.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-031",
+      "HYE-032"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-031",
+        "name": "Calculate measured exercise-associated body-mass loss",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Calculate measured body-mass loss relative to pre-exercise body mass.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "body_mass_loss_pct",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 2.0,
+        "unit": "%",
+        "expression": "max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)"
+      },
+      {
+        "rule_id": "HYE-032",
+        "name": "Review measured body-mass loss at or above approximately two percent in context",
+        "layer": "C_contextual_guidance",
+        "general_statement": "Treat approximately 2% measured body-mass loss as a context-sensitive review flag, not a universal diagnosis or guaranteed impairment threshold.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "during_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Monitoring flag whose interpretation varies with environment, protocol, symptoms, training status, goals, and measurement quality."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Measured body-mass loss has reached or exceeded approximately 2%. Reassess fluid replacement, environment, symptoms, exercise demands, measurement quality, and athlete goals while avoiding overdrinking; do not interpret this value alone as a diagnosis or guaranteed performance impairment.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "parser_raw": "{\n  \"phase\": \"during_exercise\",\n  \"environment\": \"warm\",\n  \"pre_mass_kg\": 60.0,\n  \"post_mass_kg\": 58.8,\n  \"rule_themes\": [\"Hydration and Electrolyte Rules\"],\n  \"question_type\": \"risk_assessment\"\n}",
+  "parsed_variables": {
+    "phase": "during_exercise",
+    "environment": "warm",
+    "pre_mass_kg": 60.0,
+    "post_mass_kg": 58.8,
+    "rule_themes": [
+      "Hydration and Electrolyte Rules"
+    ],
+    "question_type": "risk_assessment"
+  },
+  "structured_state": {
+    "question": "A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?",
+    "question_type": "risk_assessment",
+    "extracted": {
+      "phase": "during_exercise",
+      "environment": "warm",
+      "pre_mass_kg": 60.0,
+      "post_mass_kg": 58.8
+    },
+    "state": {
+      "body_mass_change_pct": {
+        "value": -2.0,
+        "source": "计算",
+        "unit": "%"
+      },
+      "body_mass_loss_kg": {
+        "value": 1.2,
+        "source": "计算",
+        "unit": "kg"
+      },
+      "body_mass_loss_pct": {
+        "value": 2.0,
+        "source": "计算",
+        "unit": "%"
+      },
+      "environment": {
+        "value": "warm",
+        "source": "实测",
+        "unit": ""
+      },
+      "exercise_induced_dehydration": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "meaningful_sweat_loss": {
+        "value": true,
+        "source": "计算",
+        "unit": ""
+      },
+      "phase": {
+        "value": "during_exercise",
+        "source": "实测",
+        "unit": ""
+      },
+      "post_mass_kg": {
+        "value": 58.8,
+        "source": "实测",
+        "unit": ""
+      },
+      "pre_mass_kg": {
+        "value": 60.0,
+        "source": "实测",
+        "unit": ""
+      },
+      "unavoidable_pre_exercise_fluid_deficit": {
+        "value": false,
+        "source": "计算",
+        "unit": ""
+      }
+    },
+    "activated_rule_ids": [
+      "HYE-031",
+      "HYE-032"
+    ],
+    "rule_outputs": [
+      {
+        "rule_id": "HYE-031",
+        "name": "Calculate measured exercise-associated body-mass loss",
+        "layer": "B_measurement_and_calculation",
+        "general_statement": "Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "as_specified_by_trigger"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Apply the executable trigger only when the stated measurements and context are available."
+        },
+        "type": "HARD",
+        "kind": "formula",
+        "effect": "INFO",
+        "message": "Calculate measured body-mass loss relative to pre-exercise body mass.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "body_mass_loss_pct",
+        "op": "=",
+        "violation_op": "",
+        "threshold": 2.0,
+        "unit": "%",
+        "expression": "max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)"
+      },
+      {
+        "rule_id": "HYE-032",
+        "name": "Review measured body-mass loss at or above approximately two percent in context",
+        "layer": "C_contextual_guidance",
+        "general_statement": "Treat approximately 2% measured body-mass loss as a context-sensitive review flag, not a universal diagnosis or guaranteed impairment threshold.",
+        "applicability": {
+          "population": [
+            "physically_active_people"
+          ],
+          "exercise_context": [
+            "during_exercise"
+          ],
+          "environment": [
+            "any"
+          ],
+          "exclusions": [
+            "medical_fluid_restriction_requires_clinician_guidance"
+          ],
+          "scope_note": "Monitoring flag whose interpretation varies with environment, protocol, symptoms, training status, goals, and measurement quality."
+        },
+        "type": "HARD",
+        "kind": "advisory",
+        "effect": "WARN",
+        "message": "Measured body-mass loss has reached or exceeded approximately 2%. Reassess fluid replacement, environment, symptoms, exercise demands, measurement quality, and athlete goals while avoiding overdrinking; do not interpret this value alone as a diagnosis or guaranteed performance impairment.",
+        "rule_r_i": 0.0,
+        "value_risk": 0.0,
+        "rec_risk": 0.0,
+        "dep_details": [],
+        "source": "Hydration and Electrolyte Rules",
+        "var": "",
+        "op": "",
+        "violation_op": "",
+        "threshold": "",
+        "unit": ""
+      }
+    ],
+    "transfer_risk": 0.0
+  },
+  "prompt": "Write a natural, case-specific answer using the supplied case and deterministic structured result. Use supported calculations and activated advice relevant to the question. Preserve their necessary applicability boundaries.\nRESPONSE SCOPE AND RELEVANCE:\n- Begin with a direct answer to the question actually asked, then give only the explanation and limitations needed to understand that answer.\n- Base every statement on the supplied case and the information available to your method. Preserve explicit negations and uncertainty. Distinguish an unreported fact from an explicitly absent condition.\n- Request a missing measurement only if it is necessary for the user's requested calculation or decision. A routine question or a literature-table lookup does not require a generic checklist for personalized fluid or sodium dosing.\n- Discuss beverage categories, demographic restrictions, or measurement protocols only when relevant to this case and its question.\n- Give urgent-action guidance when the case establishes severe symptoms or a concrete safety concern. Routine asymptomatic situations should receive proportionate advice without unrelated hypothetical emergency scenarios.\n- Explain the limits of a table estimate when used, keeping personal measurement distinct from a population reference. Preserve a triggered safety concern even when a concise answer is possible.\n- Select relevant conclusions rather than reciting all intermediate fields, missing values, or generic precautions. Write a focused answer; add detail only when needed for the requested reasoning or safety.\n\nNUMERIC FIDELITY CONTRACT: Copy a number with a unit only when that same value and compatible unit already appear in the Case or Structured result. Do not perform new subtraction, multiplication, division, rounding, unit conversion, range construction, or threshold insertion during verbalization. If the structured result records only a qualitative relation, describe that relation without calculating its magnitude. Mention a body-mass-loss review flag only when the corresponding rule output is activated in Structured result.\n\nREQUIRED RESPONSE LANGUAGE: English.\nLANGUAGE CONTRACT: The language above was detected programmatically from the natural-language Case. Ignore the language of field names, provenance labels, enum values, or any other text inside Structured result. Write every heading, sentence, warning, unit explanation, and conclusion in English. Use no sentences or headings from another language.\n\nCase:\nA player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?\n\nStructured result:\n{\"question\": \"A player is still exercising in a warm environment. Measured body mass has decreased from 60.0 kg to 58.8 kg. How should the finding be interpreted?\", \"question_type\": \"risk_assessment\", \"extracted\": {\"phase\": \"during_exercise\", \"environment\": \"warm\", \"pre_mass_kg\": 60.0, \"post_mass_kg\": 58.8}, \"state\": {\"body_mass_change_pct\": {\"value\": -2.0, \"source\": \"计算\", \"unit\": \"%\"}, \"body_mass_loss_kg\": {\"value\": 1.2, \"source\": \"计算\", \"unit\": \"kg\"}, \"body_mass_loss_pct\": {\"value\": 2.0, \"source\": \"计算\", \"unit\": \"%\"}, \"environment\": {\"value\": \"warm\", \"source\": \"实测\", \"unit\": \"\"}, \"exercise_induced_dehydration\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"meaningful_sweat_loss\": {\"value\": true, \"source\": \"计算\", \"unit\": \"\"}, \"phase\": {\"value\": \"during_exercise\", \"source\": \"实测\", \"unit\": \"\"}, \"post_mass_kg\": {\"value\": 58.8, \"source\": \"实测\", \"unit\": \"\"}, \"pre_mass_kg\": {\"value\": 60.0, \"source\": \"实测\", \"unit\": \"\"}, \"unavoidable_pre_exercise_fluid_deficit\": {\"value\": false, \"source\": \"计算\", \"unit\": \"\"}}, \"activated_rule_ids\": [\"HYE-031\", \"HYE-032\"], \"rule_outputs\": [{\"rule_id\": \"HYE-031\", \"name\": \"Calculate measured exercise-associated body-mass loss\", \"layer\": \"B_measurement_and_calculation\", \"general_statement\": \"Use measured pre- and post-exercise body mass to calculate exercise-associated body-mass loss.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"as_specified_by_trigger\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Apply the executable trigger only when the stated measurements and context are available.\"}, \"type\": \"HARD\", \"kind\": \"formula\", \"effect\": \"INFO\", \"message\": \"Calculate measured body-mass loss relative to pre-exercise body mass.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"body_mass_loss_pct\", \"op\": \"=\", \"violation_op\": \"\", \"threshold\": 2.0, \"unit\": \"%\", \"expression\": \"max(0, (pre_mass_kg - post_mass_kg) / pre_mass_kg * 100)\"}, {\"rule_id\": \"HYE-032\", \"name\": \"Review measured body-mass loss at or above approximately two percent in context\", \"layer\": \"C_contextual_guidance\", \"general_statement\": \"Treat approximately 2% measured body-mass loss as a context-sensitive review flag, not a universal diagnosis or guaranteed impairment threshold.\", \"applicability\": {\"population\": [\"physically_active_people\"], \"exercise_context\": [\"during_exercise\"], \"environment\": [\"any\"], \"exclusions\": [\"medical_fluid_restriction_requires_clinician_guidance\"], \"scope_note\": \"Monitoring flag whose interpretation varies with environment, protocol, symptoms, training status, goals, and measurement quality.\"}, \"type\": \"HARD\", \"kind\": \"advisory\", \"effect\": \"WARN\", \"message\": \"Measured body-mass loss has reached or exceeded approximately 2%. Reassess fluid replacement, environment, symptoms, exercise demands, measurement quality, and athlete goals while avoiding overdrinking; do not interpret this value alone as a diagnosis or guaranteed performance impairment.\", \"rule_r_i\": 0.0, \"value_risk\": 0.0, \"rec_risk\": 0.0, \"dep_details\": [], \"source\": \"Hydration and Electrolyte Rules\", \"var\": \"\", \"op\": \"\", \"violation_op\": \"\", \"threshold\": \"\", \"unit\": \"\"}], \"transfer_risk\": 0.0}\n\nOUTPUT CONTRACT: Answer in English. Preserve case facts, applicable evidence limits, missing information and essential warnings. Numerical values must be supported by stated data, applicable evidence or valid calculations from those inputs. Do not guess missing measurements or expose internal rule IDs. The same numerical and language checker applies to every method.\n",
+  "initial_answer": "The finding should be interpreted as exercise-associated body-mass loss consistent with meaningful sweat loss/dehydration: body mass decreased from 60.0 kg to 58.8 kg, a 1.2 kg loss equal to 2.0% of pre-exercise body mass. Because this occurred during exercise in a warm environment and has reached approximately 2%, it is a context-sensitive review flag—not a diagnosis or guaranteed performance impairment by itself.\n\nIt warrants reassessing fluid replacement, the warm environment, symptoms, exercise demands, measurement quality, and athlete goals, while avoiding overdrinking. This applies to a physically active person during exercise; if there is a medical fluid restriction, clinician guidance is required.",
+  "initial_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 5,
+    "all_tokens": 5
+  },
+  "answer": "The finding should be interpreted as exercise-associated body-mass loss consistent with meaningful sweat loss/dehydration: body mass decreased from 60.0 kg to 58.8 kg, a 1.2 kg loss equal to 2.0% of pre-exercise body mass. Because this occurred during exercise in a warm environment and has reached approximately 2%, it is a context-sensitive review flag—not a diagnosis or guaranteed performance impairment by itself.\n\nIt warrants reassessing fluid replacement, the warm environment, symptoms, exercise demands, measurement quality, and athlete goals, while avoiding overdrinking. This applies to a physically active person during exercise; if there is a medical fluid restriction, clinician guidance is required.",
+  "final_check": {
+    "language": true,
+    "numeric": true,
+    "unsupported": [],
+    "supported_tokens": 5,
+    "all_tokens": 5
+  },
+  "answer_concepts_hit": true,
+  "warning_concepts_hit": true,
+  "rule_ids_disclosed": false
+}
